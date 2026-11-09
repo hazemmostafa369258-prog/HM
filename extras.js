@@ -112,8 +112,9 @@
   if (!full || full.length > 60) return;
   var i = 0, cur = "";
   el.style.minWidth = el.offsetWidth + "px";
+  el.style.minHeight = el.offsetHeight + "px";
   el.textContent = "";
-  function done() { el.style.minWidth = ""; }
+  function done() { el.style.minWidth = ""; el.style.minHeight = ""; }
   function step() {
     if (el.textContent !== cur) { done(); return; }
     i++;

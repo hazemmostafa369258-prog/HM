@@ -59,3 +59,5 @@ html::before {
   transform: translate3d(-999px, -999px, 0); will-change: transform;
 }
 @media (hover: none), (max-width: 760px), (prefers-reduced-motion: reduce) { .cursor-glow { display: none; } }
+
+.reveal { transition-delay: var(--d, 0s); }
