@@ -44,3 +44,18 @@ html::before {
 .hero__side { perspective: 900px; }
 .photo { --ax: 0; --ay: 1; --ang: 0deg; rotate: var(--ax) var(--ay) 0 var(--ang); transition: rotate .15s ease-out; }
 @media (max-width: 760px) { .net, .cube, .bg-dots { display: none; } }
+
+/* ---------- حركات واضحة (transform و opacity بس) ---------- */
+.reveal { transition: opacity .8s ease, transform .8s cubic-bezier(.2, .9, .3, 1.15); }
+.skill-card.reveal { transform: translateY(40px) scale(.86) rotate(-2deg); }
+.project-card.reveal { transform: translateY(70px) scale(.94); }
+.section__head.reveal { transform: translateY(36px); }
+.skill-card.reveal.is-visible, .project-card.reveal.is-visible, .section__head.reveal.is-visible { transform: none; }
+
+.cursor-glow {
+  position: fixed; z-index: -1; top: 0; left: 0; width: 520px; height: 520px;
+  margin: -260px 0 0 -260px; pointer-events: none; border-radius: 50%;
+  background: radial-gradient(circle, rgba(16, 185, 129, .16), transparent 65%);
+  transform: translate3d(-999px, -999px, 0); will-change: transform;
+}
+@media (hover: none), (max-width: 760px), (prefers-reduced-motion: reduce) { .cursor-glow { display: none; } }

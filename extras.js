@@ -102,3 +102,42 @@
     init(); start();
   }
 })();
+
+(function () {
+  "use strict";
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var el = document.querySelector(".hero .tag");
+  if (!el) return;
+  var full = el.textContent.trim();
+  if (!full || full.length > 60) return;
+  var i = 0, cur = "";
+  el.style.minWidth = el.offsetWidth + "px";
+  el.textContent = "";
+  function done() { el.style.minWidth = ""; }
+  function step() {
+    if (el.textContent !== cur) { done(); return; }
+    i++;
+    cur = full.slice(0, i);
+    el.textContent = cur;
+    if (i < full.length) setTimeout(step, 55); else done();
+  }
+  setTimeout(step, 350);
+})();
+
+(function () {
+  "use strict";
+  if (!matchMedia("(hover: hover)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches || window.innerWidth < 760) return;
+  var g = document.createElement("div");
+  g.className = "cursor-glow";
+  g.setAttribute("aria-hidden", "true");
+  document.body.appendChild(g);
+  var x = -999, y = -999, raf = 0;
+  document.addEventListener("pointermove", function (e) {
+    x = e.clientX; y = e.clientY;
+    if (raf) return;
+    raf = requestAnimationFrame(function () {
+      raf = 0;
+      g.style.transform = "translate3d(" + x + "px," + y + "px,0)";
+    });
+  }, { passive: true });
+})();
