@@ -308,6 +308,13 @@ h1, h2, h3, p { margin: 0; }
   .nav a { padding: 12px 0; border-bottom: 1px solid var(--border); }
   .hero__cta .btn { flex: 1 1 100%; }
   .projects-grid { grid-template-columns: 1fr; }
+  /* لمسات الموبايل: أهداف لمس أكبر + منع أي إزاحة أفقية */
+  .btn-icon, .btn-chip { height: 44px; }
+  .btn-icon { width: 44px; }
+  .btn-chip { padding-inline: 16px; }
+  .wa-fab::before { inset: 6px; }
+  .hero__bio, .project-card__desc, .skill-card__desc, .contact-link__value { overflow-wrap: anywhere; }
+  .form input, .form textarea { font-size: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -357,10 +364,8 @@ html { -webkit-tap-highlight-color: transparent; }
 /* اتجاهات دخول مختلفة للعناصر */
 .skill-card.reveal { transform: translateY(14px) scale(.94); }
 .project-card.reveal { transform: translateY(32px); }
-.contact-link.reveal { transform: translateX(-24px); }
-.form.reveal { transform: translateX(24px); }
-[dir="rtl"] .contact-link.reveal { transform: translateX(24px); }
-[dir="rtl"] .form.reveal { transform: translateX(-24px); }
+/* عمودي بدل أفقي: ما يسببش تمرير جانبي على الموبايل */
+.contact-link.reveal, .form.reveal { transform: translateY(18px); }
 .skill-card.reveal.is-visible, .project-card.reveal.is-visible,
 .contact-link.reveal.is-visible, .form.reveal.is-visible { transform: none; }
 

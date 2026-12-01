@@ -6,17 +6,17 @@
 .nav a:active, .footer a:active { color: var(--accent-text); }
 .contact-link:active { background: var(--accent-soft); border-color: var(--accent); }
 .project-card__links a:active { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
-body { overflow-x: clip; }
+html, body { overflow-x: clip; max-width: 100%; }
 
 /* خلفية حية */
 html::before {
-  content: ""; position: fixed; inset: -25%; z-index: -1; pointer-events: none;
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background:
     radial-gradient(40% 35% at 20% 25%, rgba(16,185,129,.10), transparent 70%),
     radial-gradient(35% 30% at 80% 70%, rgba(52,211,153,.07), transparent 70%);
   animation: aurora 28s ease-in-out infinite alternate;
 }
-@keyframes aurora { to { transform: translate3d(5%, 4%, 0) scale(1.08); } }
+@keyframes aurora { to { transform: translate3d(3%, 3%, 0) scale(1.05); } }
 .bg-dots { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
 .bg-dots i {
   position: absolute; bottom: -12px; left: var(--x); width: var(--s); height: var(--s);
