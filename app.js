@@ -21,7 +21,7 @@
 			done: "منتهي", progress: "قيد التنفيذ", live: "المعاينة", repo: "الكود", unit: "ي",
 			sending: "جاري الإرسال...", sent: "تم الإرسال، شكراً ليك!", err: "حصل خطأ، جرّب تاني.",
 			invalid: "من فضلك املأ كل الحقول بشكل صحيح.", noContact: "بيانات التواصل لسه متحطتش.",
-			whatsapp: "واتساب", email: "البريد الإلكتروني"
+			whatsapp: "واتساب", email: "البريد الإلكتروني", copy: "نسخ", copied: "تم النسخ"
 		},
 		en: {
 			skip: "Skip to content", nav_home: "Home", nav_skills: "Skills", nav_projects: "Projects", nav_contact: "Contact",
@@ -32,7 +32,7 @@
 			done: "Completed", progress: "In progress", live: "Live demo", repo: "Source", unit: "d",
 			sending: "Sending...", sent: "Sent, thank you!", err: "Something went wrong, try again.",
 			invalid: "Please fill in all fields correctly.", noContact: "Contact details are not set yet.",
-			whatsapp: "WhatsApp", email: "Email"
+			whatsapp: "WhatsApp", email: "Email", copy: "Copy", copied: "Copied"
 		}
 	};
 
@@ -111,6 +111,8 @@
 		var src = safeUrl(C.profile.photo, "image");
 		if (src) {
 			var img = el("img"); img.src = src; img.alt = L(C.profile.name); img.width = 320; img.height = 320;
+			img.loading = "eager"; img.decoding = "async";
+			if ("fetchPriority" in img) img.fetchPriority = "high";
 			img.onerror = function () { box.textContent = ""; box.appendChild(initials()); };
 			box.appendChild(img);
 		} else { box.appendChild(initials()); }
@@ -177,6 +179,22 @@
 		if (key === "email") return url.replace(/^mailto:/i, "").split("?")[0];
 		return url.replace(/^https?:\/\/(www\.)?/i, "").replace(/\/$/, "");
 	}
+	function copyEmail(value, btn) {
+		function done() {
+			btn.textContent = t("copied");
+			setTimeout(function () { btn.textContent = t("copy"); }, 1600);
+		}
+		function fallback() {
+			var ta = el("textarea"); ta.value = value; ta.setAttribute("readonly", "");
+			ta.style.cssText = "position:fixed;opacity:0;pointer-events:none";
+			document.body.appendChild(ta); ta.select();
+			try { document.execCommand("copy"); done(); } catch (e) {}
+			ta.remove();
+		}
+		if (navigator.clipboard && navigator.clipboard.writeText) {
+			navigator.clipboard.writeText(value).then(done).catch(fallback);
+		} else fallback();
+	}
 	function renderContactLinks() {
 		var box = $("contactLinks"); box.textContent = "";
 		["whatsapp", "email", "github", "linkedin"].forEach(function (k) {
@@ -186,7 +204,13 @@
 			var ic = el("span", "contact-link__icon"); ic.innerHTML = ICONS[k];
 			var tx = el("span"); tx.appendChild(el("span", "contact-link__label", k === "github" ? "GitHub" : k === "linkedin" ? "LinkedIn" : t(k)));
 			tx.appendChild(el("span", "contact-link__value", shown(k, url)));
-			a.appendChild(ic); a.appendChild(tx); box.appendChild(a);
+			a.appendChild(ic); a.appendChild(tx);
+			if (k === "email") {
+				var row = el("div", "contact-row"), btn = el("button", "copy-btn", t("copy"));
+				btn.type = "button";
+				btn.addEventListener("click", function () { copyEmail(shown("email", url), btn); });
+				row.appendChild(a); row.appendChild(btn); box.appendChild(row);
+			} else box.appendChild(a);
 		});
 		box.hidden = !box.children.length;
 	}
@@ -225,7 +249,11 @@
 		timers = [];
 		renderStatus(); renderPhoto(); renderSkills(); renderProjects(); renderContactLinks(); renderSEO(); tick(); setupReveal(); renderFab();
 	}
-	function applyTheme() { root.setAttribute("data-theme", theme); }
+	function applyTheme() {
+		root.setAttribute("data-theme", theme);
+		var tc = document.querySelector('meta[name="theme-color"]');
+		if (tc) tc.setAttribute("content", theme === "dark" ? "#423C3C" : "#F4F1EC");
+	}
 
 	$("langBtn").addEventListener("click", function () {
 		lang = lang === "ar" ? "en" : "ar";

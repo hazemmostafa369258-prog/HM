@@ -1,4 +1,9 @@
-admin/
-config.backup.js
+# === أسرار/بيانات لوحة التحكم: لا ترفع أبداً ===
+admin/auth.json
+admin/.secret_key
+admin/data.json
+admin/__pycache__/
+
+# === أخرى ===
 dist/
-__pycache__/
+config.backup.js

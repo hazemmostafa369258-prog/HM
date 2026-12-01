@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>لوحة التحكم</title>
+<style>
+:root{--bg:#423C3C;--s:#4C4545;--s2:#383232;--b:rgba(255,255,255,.14);--t:#F4F0EB;--m:#CFC7BF;--a:#10b981}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.6 system-ui,"Segoe UI",Tahoma,sans-serif}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:12px 20px;background:var(--s2);border-bottom:1px solid var(--b)}
+header h1{font-size:1.1rem;margin:0;flex:1}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--b);background:var(--s);color:var(--t);padding:8px 14px}
+button.p{background:var(--a);color:#06251a;border-color:var(--a);font-weight:700}
+button.d{color:#f87171;justify-self:start}
+#tabs{display:flex;gap:8px;padding:14px 20px;overflow-x:auto;max-width:860px;margin:0 auto}
+#tabs button.on{border-color:var(--a);color:#34d399}
+main{max-width:860px;margin:0 auto;padding:0 20px 60px}
+section{display:none;gap:14px}section.on{display:grid}
+.card{background:var(--s);border:1px solid var(--b);border-radius:14px;padding:18px;display:grid;gap:12px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:grid;gap:4px;font-size:.9rem;color:var(--m)}
+input,textarea,select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--b);background:var(--s2);color:var(--t);font:inherit}
+textarea{min-height:80px}
+img.pv{width:120px;height:120px;object-fit:cover;border-radius:12px;border:2px solid var(--a);background:var(--s2)}
+#msg{font-size:.9rem}
+@media(max-width:600px){.row{grid-template-columns:1fr}}
+#cropCv{cursor:grab;touch-action:none}#cropCv:active{cursor:grabbing}
+</style></head><body>
+<div id="login" style="position:fixed;inset:0;z-index:50;background:#383232;display:none;place-items:center">
+<div class="card" style="width:min(92vw,360px)"><b>🔒 تسجيل الدخول</b>
+<input type="password" id="pw" autocomplete="current-password" placeholder="كلمة السر">
+<button class="p" id="loginBtn" type="button">دخول</button>
+<span id="loginMsg" style="color:#f87171"></span></div></div>
+<header><h1>لوحة التحكم</h1><span id="msg"></span><button id="logout" type="button">خروج</button><button class="p" id="save">💾 حفظ</button><button class="p" id="pub">🚀 نشر على الموقع</button><a href="https://vercel.com/hazem-73a5/portfolio/analytics" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:8px 14px;border-radius:10px;border:1px solid var(--b);background:var(--s);color:var(--t);text-decoration:none">📊 الزيارات</a></header>
+<div id="tabs"><button class="on" data-t="profile">بياناتي</button><button data-t="status">الحالة</button><button data-t="contact">التواصل</button><button data-t="skills">المهارات</button><button data-t="projects">المشاريع</button></div>
+<main>
+<section id="t-profile" class="on">
+  <div class="card"><b>صورتك</b><img class="pv" id="photoPv" alt=""><input type="file" id="photoFile" accept="image/*"></div>
+  <div class="card">
+    <div class="row"><label>الاسم (عربي)<input data-k="profile.name.ar"></label><label>Name (EN)<input dir="ltr" data-k="profile.name.en"></label></div>
+    <div class="row"><label>المسمى (عربي)<input data-k="profile.title.ar"></label><label>Title (EN)<input dir="ltr" data-k="profile.title.en"></label></div>
+    <div class="row"><label>نبذة (عربي)<textarea data-k="profile.bio.ar"></textarea></label><label>Bio (EN)<textarea dir="ltr" data-k="profile.bio.en"></textarea></label></div>
+  </div>
+  <div class="card"><b>الموقع و SEO</b>
+    <label>الدومين<input dir="ltr" data-k="site.domain" placeholder="https://example.com"></label>
+    <div class="row"><label>وصف الموقع (عربي)<textarea data-k="site.description.ar"></textarea></label><label>Description (EN)<textarea dir="ltr" data-k="site.description.en"></textarea></label></div>
+  </div>
+  <div class="card"><b>أيقونة الموقع (اللي بتظهر في تبويب المتصفح)</b>
+<img class="pv" id="icPv" alt="" style="width:64px;height:64px;object-fit:contain">
+<input type="file" id="icFile" accept="image/*">
+<small style="color:var(--m)">الأفضل صورة مربعة (192×192 أو أكبر) وخلفيتها واضحة. لو مش مربعة بتتقص من النص تلقائي.</small></div>
+</section>
+<section id="t-status"><div class="card">
+  <label>حالتك<select id="state"><option value="available">متاح للتطوير الآن</option><option value="busy">غير متاح حالياً</option></select></label>
+  <div id="busyBox" style="display:none;gap:12px">
+    <div class="row"><label>بعد كام؟<input type="number" id="hrs" min="1" value="24"></label><label>الوحدة<select id="unit"><option value="1">ساعة</option><option value="24">يوم</option></select></label></div>
+    <button id="apply">احسب موعد رجوعك</button>
+    <label>هكون متاح في<input type="datetime-local" id="again"></label>
+  </div>
+  <small style="color:var(--m)">"متاح للتواصل والاستفسارات" بتفضل شغالة دايماً من غير عداد.</small>
+</div></section>
+<section id="t-contact"><div class="card">
+  <label>رقم الواتساب (بالصيغة الدولية، أرقام بس)<input dir="ltr" id="wa" placeholder="20xxxxxxxxxx"></label>
+  <label>البريد الإلكتروني<input dir="ltr" id="em" placeholder="you@example.com"></label>
+  <label>GitHub (رابط كامل)<input dir="ltr" id="gh"></label>
+  <label>LinkedIn (رابط كامل)<input dir="ltr" id="li"></label>
+  <small style="color:var(--m)">أي خانة فاضية الزرار بتاعها بيختفي من الموقع.</small>
+</div></section>
+<section id="t-skills"><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="p" id="addS">+ مهارة</button><button id="addWP">+ WordPress</button><button id="addPHP">+ PHP</button></div><div id="slist" style="display:grid;gap:14px"></div></section>
+<section id="t-projects"><button class="p" id="addP">+ مشروع جديد</button><div id="plist" style="display:grid;gap:14px"></div></section>
+</main>
+<div id="crop" style="position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.72);display:none;place-items:center">
+  <div class="card" style="width:min(94vw,380px)"><b>اختار الجزء اللي هيظهر</b>
+    <canvas id="cropCv" style="width:100%;border-radius:12px;border:2px solid var(--a)"></canvas>
+    <label>تكبير<input type="range" id="cropZ" min="1" max="3" step="0.01" value="1"></label>
+    <small style="color:var(--m)">اسحب الصورة لتحريكها واستخدم الشريط للتكبير.</small>
+    <div style="display:flex;gap:10px"><button class="p" id="cropOk">تأكيد ورفع</button><button id="cropNo">إلغاء</button></div>
+  </div>
+</div>
+<script>
+window.CSRF = '';
+const _origFetch = window.fetch.bind(window);
+window.fetch = function (url, opt) {
+  opt = opt || {};
+  const u = String(url);
+  if (u.charAt(0) === '/') {
+    opt.credentials = 'same-origin';
+    if ((opt.method || 'GET').toUpperCase() !== 'GET') {
+      opt.headers = Object.assign({}, opt.headers, { 'X-CSRF-Token': window.CSRF });
+    }
+  }
+  return _origFetch(u, opt).then(function (r) {
+    if (r.status === 401 && !/\/api\/(login|me)/.test(u)) showLogin();
+    return r;
+  });
+};
+function showLogin() { document.getElementById('login').style.display = 'grid'; }
+function hideLogin() { document.getElementById('login').style.display = 'none'; }
+
+let D;const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const get=(o,p)=>p.split('.').reduce((a,k)=>a&&a[k],o);
+const set=(o,p,v)=>{const a=p.split('.'),l=a.pop();a.reduce((x,k)=>x[k],o)[l]=v};
+const toLocal=i=>{const d=new Date(i);return i&&!isNaN(d)?new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16):''};
+const fromLocal=v=>v?new Date(v).toISOString():'';
+const say=(t,bad)=>{$('#msg').textContent=t;$('#msg').style.color=bad?'#f87171':'#34d399'};
+async function upload(file,kind){const f=new FormData();f.append('file',file);const r=await fetch('/api/upload?kind='+kind,{method:'POST',body:f});const j=await r.json();if(!r.ok)throw new Error(j.error||'فشل الرفع');return j.path}
+const NEWP=()=>({title:{ar:'',en:''},description:{ar:'',en:''},image:'',tech:[],status:'in-progress',finishAt:'',links:{live:'',repo:''}});
+
+function cropImage(file,ratio){return new Promise(function(resolve,reject){
+  const rd=new FileReader();
+  rd.onerror=()=>reject(new Error('مقدرتش أقرأ الملف'));
+  rd.onload=()=>{const im=new Image();im.onerror=()=>reject(new Error('الملف مش صورة صالحة'));im.onload=()=>open(im);im.src=rd.result};
+  rd.readAsDataURL(file);
+  function open(im){
+    const W=320,H=Math.round(W/ratio),m=$('#crop'),cv=$('#cropCv'),z=$('#cropZ'),ctx=cv.getContext('2d');
+    cv.width=W;cv.height=H;z.value=1;
+    const min=Math.max(W/im.width,H/im.height);let sc=min,ox=(W-im.width*sc)/2,oy=(H-im.height*sc)/2;
+    const clamp=()=>{ox=Math.min(0,Math.max(W-im.width*sc,ox));oy=Math.min(0,Math.max(H-im.height*sc,oy))};
+    const draw=()=>{ctx.fillStyle='#383232';ctx.fillRect(0,0,W,H);ctx.drawImage(im,ox,oy,im.width*sc,im.height*sc)};
+    z.oninput=()=>{const cx=(W/2-ox)/sc,cy=(H/2-oy)/sc;sc=min*z.value;ox=W/2-cx*sc;oy=H/2-cy*sc;clamp();draw()};
+    let drag=false,lx=0,ly=0;
+    cv.onpointerdown=e=>{drag=true;lx=e.clientX;ly=e.clientY;cv.setPointerCapture(e.pointerId)};
+    cv.onpointermove=e=>{if(!drag)return;const k=W/cv.getBoundingClientRect().width;ox+=(e.clientX-lx)*k;oy+=(e.clientY-ly)*k;lx=e.clientX;ly=e.clientY;clamp();draw()};
+    cv.onpointerup=cv.onpointercancel=()=>{drag=false};
+    const close=()=>{m.style.display='none'};
+    $('#cropNo').onclick=()=>{close();reject(new Error('اتلغى الرفع'))};
+    $('#cropOk').onclick=()=>{
+      const ow=ratio>=1.2?960:800,oh=Math.round(ow/ratio),f=ow/W,oc=document.createElement('canvas');
+      oc.width=ow;oc.height=oh;
+      oc.getContext('2d').drawImage(im,ox*f,oy*f,im.width*sc*f,im.height*sc*f);
+      oc.toBlob(b=>{close();b?resolve(new File([b],'img.jpg',{type:'image/jpeg'})):reject(new Error('فشل القص'))},'image/jpeg',0.9)};
+    clamp();draw();m.style.display='grid';
+  }
+})}
+const slugOf=s=>{const m=/skills\/([a-z0-9]+)\.svg/.exec(s.icon||'');return m?m[1]:''};
+const iconOf=g=>g?`images/skills/${g}.svg`:'';
+const NEWS=(name,slug,ar,en)=>({name,icon:iconOf(slug),desc:{ar,en}});
+function drawS(){
+  $('#slist').innerHTML=D.skills.map((s,i)=>`<div class="card" data-i="${i}">
+  <div class="row"><label>الاسم<input dir="ltr" data-s="name" value="${esc(s.name)}"></label><label>اسم اللوجو (Devicon)<input dir="ltr" data-s="slug" value="${esc(slugOf(s))}" placeholder="python"></label></div>
+  <div class="row"><label>الوصف (عربي)<input data-s="desc.ar" value="${esc(s.desc.ar)}"></label><label>Description (EN)<input dir="ltr" data-s="desc.en" value="${esc(s.desc.en)}"></label></div>
+  <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" style="width:auto" data-s="inv"${s.darkInvert?' checked':''}> اللوجو أسود (اعكسه في الوضع المظلم)</label>
+  <button class="d" data-sdel>حذف</button></div>`).join('')||'<div class="card">مفيش مهارات.</div>';
+}
+$('#slist').addEventListener('input',e=>{
+  const f=e.target.dataset.s;if(!f)return;
+  const s=D.skills[e.target.closest('[data-i]').dataset.i];
+  if(f==='slug')s.icon=iconOf(e.target.value.trim().toLowerCase().replace(/[^a-z0-9]/g,''));
+  else if(f==='inv'){if(e.target.checked)s.darkInvert=true;else delete s.darkInvert}
+  else set(s,f,e.target.value)});
+$('#slist').addEventListener('click',e=>{if(e.target.dataset.sdel!==undefined&&confirm('تحذف المهارة؟')){D.skills.splice(e.target.closest('[data-i]').dataset.i,1);drawS()}});
+$('#addS').onclick=()=>{D.skills.push({name:'',icon:'',desc:{ar:'',en:''}});drawS()};
+$('#addWP').onclick=()=>{D.skills.push(NEWS('WordPress','wordpress','تطوير وتخصيص مواقع ووردبريس','WordPress development & customization'));drawS()};
+$('#addPHP').onclick=()=>{D.skills.push(NEWS('PHP','php','أساسيات PHP لتخصيص ووردبريس','PHP basics for WordPress work'));drawS()};
+
+async function init(){
+  D=await (await fetch('/api/data')).json();
+  document.querySelectorAll('[data-k]').forEach(e=>e.value=get(D,e.dataset.k)||'');
+  $('#photoPv').src=D.profile.photo?'/'+D.profile.photo:'';
+  $('#state').value=D.status.state;$('#again').value=toLocal(D.status.availableAgainAt);showBusy();
+  $('#wa').value=(D.links.whatsapp||'').replace(/\D/g,'');$('#em').value=(D.links.email||'').replace(/^mailto:/i,'');
+  $('#gh').value=D.links.github||'';$('#li').value=D.links.linkedin||'';
+  drawP();
+  drawS();
+}
+function showBusy(){$('#busyBox').style.display=D.status.state==='busy'?'grid':'none'}
+document.addEventListener('input',e=>{const k=e.target.dataset.k;if(k)set(D,k,e.target.value)});
+$('#state').onchange=e=>{D.status.state=e.target.value;showBusy()};
+$('#again').oninput=e=>{D.status.availableAgainAt=fromLocal(e.target.value)};
+$('#apply').onclick=()=>{const t=new Date(Date.now()+(+$('#hrs').value||0)*(+$('#unit').value)*36e5);$('#again').value=toLocal(t);D.status.availableAgainAt=t.toISOString()};
+$('#photoFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const c=await cropImage(f,1);const p=await upload(c,'photo');D.profile.photo=p;$('#photoPv').src='/'+p;say('اترفعت الصورة، دوس حفظ')}catch(x){say(x.message,1)}};
+
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#tabs button,section').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');$('#t-'+b.dataset.t).classList.add('on')});
+
+function drawP(){
+  $('#plist').innerHTML=D.projects.map((p,i)=>`<div class="card" data-i="${i}">
+  <div style="display:flex;gap:12px;align-items:center"><img class="pv" src="${p.image?'/'+esc(p.image):''}" alt=""><input type="file" accept="image/*" data-f="_img"></div>
+  <div class="row"><label>الاسم (عربي)<input data-f="title.ar" value="${esc(p.title.ar)}"></label><label>Title (EN)<input dir="ltr" data-f="title.en" value="${esc(p.title.en)}"></label></div>
+  <div class="row"><label>الوصف (عربي)<textarea data-f="description.ar">${esc(p.description.ar)}</textarea></label><label>Description (EN)<textarea dir="ltr" data-f="description.en">${esc(p.description.en)}</textarea></label></div>
+  <label>التقنيات (افصل بفاصلة)<input dir="ltr" data-f="tech" value="${esc((p.tech||[]).join(', '))}" placeholder="Python, Next.js"></label>
+  <div class="row"><label>الحالة<select data-f="status"><option value="done"${p.status==='done'?' selected':''}>منتهي</option><option value="in-progress"${p.status!=='done'?' selected':''}>قيد التنفيذ</option></select></label>
+  <label style="${p.status==='done'?'display:none':''}">ينتهي في (عداد)<input type="datetime-local" data-f="finishAt" value="${toLocal(p.finishAt)}"></label></div>
+  <div class="row"><label>رابط المعاينة<input dir="ltr" data-f="links.live" value="${esc(p.links.live)}"></label><label>رابط الكود<input dir="ltr" data-f="links.repo" value="${esc(p.links.repo)}"></label></div>
+  <button class="d" data-del>حذف المشروع</button></div>`).join('')||'<div class="card">مفيش مشاريع لسه.</div>';
+}
+$('#plist').addEventListener('input',e=>{
+  const f=e.target.dataset.f;if(!f||f==='_img'||f==='status')return;
+  const p=D.projects[e.target.closest('[data-i]').dataset.i];let v=e.target.value;
+  if(f==='tech')v=v.split(',').map(s=>s.trim()).filter(Boolean);
+  if(f==='finishAt')v=fromLocal(v);
+  set(p,f,v)});
+$('#plist').addEventListener('change',async e=>{
+  const f=e.target.dataset.f;if(!f)return;
+  const p=D.projects[e.target.closest('[data-i]').dataset.i];
+  if(f==='status'){p.status=e.target.value;drawP()}
+  if(f==='_img'&&e.target.files[0]){const file=e.target.files[0];e.target.value='';try{const c=await cropImage(file,1.6);p.image=await upload(c,'project');drawP();say('اترفعت الصورة، دوس حفظ')}catch(x){say(x.message,1)}}});
+$('#plist').addEventListener('click',e=>{
+  if(e.target.dataset.del!==undefined&&confirm('تحذف المشروع؟')){D.projects.splice(e.target.closest('[data-i]').dataset.i,1);drawP()}});
+$('#addP').onclick=()=>{D.projects.push(NEWP());drawP()};
+
+$('#save').onclick=async()=>{
+  const w=$('#wa').value.replace(/\D/g,'');D.links.whatsapp=w?'https://wa.me/'+w:'';
+  const m=$('#em').value.trim();D.links.email=m?'mailto:'+m:'';
+  D.links.github=$('#gh').value.trim();D.links.linkedin=$('#li').value.trim();
+  try{const r=await fetch('/api/save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(D)});if(!r.ok)throw 0;say('تم الحفظ ✓ افتح الموقع واعمل Refresh')}catch(x){say('فشل الحفظ',1)}};
+$('#pub').onclick=async()=>{
+  say('جاري الحفظ والنشر...');
+  try{
+    await $('#save').onclick();
+    const call=(typeof api==='function')?api:fetch;
+    const r=await call('/api/publish',{method:'POST'});
+    const j=await r.json();
+    say(j.ok?'تم النشر ✓ الموقع هيتحدّث خلال دقيقة':(j.error||'فشل النشر'),!j.ok);
+  }catch(x){say('فشل النشر',1)}
+};
+$('#icPv').onerror=()=>{$('#icPv').style.visibility='hidden'};
+$('#icPv').onload=()=>{$('#icPv').style.visibility='visible'};
+$('#icPv').src='/images/favicon.png?'+Date.now();
+$('#icFile').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{
+    const fd=new FormData();fd.append('file',f);
+    const call=(typeof api==='function')?api:fetch;
+    const r=await call('/api/upload-icon',{method:'POST',body:fd});
+    const j=await r.json();
+    if(!r.ok)throw new Error(j.error||'فشل الرفع');
+    $('#icPv').src='/images/favicon.png?'+Date.now();
+    say('اترفعت الأيقونة، دوس 🚀 نشر على الموقع');
+  }catch(x){say(x.message,1)}
+};
+async function startPanel() {
+  try {
+    const r = await fetch('/api/me');
+    if (r.ok) { window.CSRF = (await r.json()).csrf; hideLogin(); if (!D) await init(); refreshPreviews(); }
+    else showLogin();
+  } catch (x) { showLogin(); document.getElementById('loginMsg').textContent = 'السيرفر مش شغال'; }
+}
+function refreshPreviews() {
+  const t = Date.now();
+  [['icPv', '/images/favicon.png?'], ['ogPv', '/images/og.jpg?']].forEach(function (p) {
+    const e = document.getElementById(p[0]);
+    if (e) e.src = p[1] + t;
+  });
+}
+document.getElementById('loginBtn').onclick = async function () {
+  const m = document.getElementById('loginMsg');
+  m.textContent = '';
+  try {
+    const r = await fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: document.getElementById('pw').value }) });
+    const j = await r.json();
+    if (!r.ok) { m.textContent = j.error || 'فشل الدخول'; return; }
+    window.CSRF = j.csrf;
+    document.getElementById('pw').value = '';
+    hideLogin();
+    if (!D) await init();
+    refreshPreviews();
+  } catch (x) { m.textContent = 'حصل خطأ'; }
+};
+document.getElementById('pw').addEventListener('keydown', function (e) { if (e.key === 'Enter') document.getElementById('loginBtn').click(); });
+document.getElementById('logout').onclick = async function () {
+  try { await fetch('/api/logout', { method: 'POST' }); } catch (x) {}
+  location.reload();
+};
+startPanel();
+</script></body></html>

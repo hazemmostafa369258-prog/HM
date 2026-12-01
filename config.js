@@ -73,7 +73,7 @@ const CONFIG = {
         "ar": "هيكلة الصفحات",
         "en": "Page structure"
       },
-      "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg",
+      "icon": "images/skills/html5.svg",
       "name": "HTML"
     },
     {
@@ -81,7 +81,7 @@ const CONFIG = {
         "ar": "برمجة الواجهات",
         "en": "Interactive front-end"
       },
-      "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
+      "icon": "images/skills/javascript.svg",
       "name": "JavaScript"
     },
     {
@@ -89,7 +89,7 @@ const CONFIG = {
         "ar": "أمان الأنواع",
         "en": "Type safety"
       },
-      "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg",
+      "icon": "images/skills/typescript.svg",
       "name": "TypeScript"
     },
     {
@@ -98,7 +98,7 @@ const CONFIG = {
         "ar": "تطبيقات ويب حديثة",
         "en": "Modern web apps"
       },
-      "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg",
+      "icon": "images/skills/nextjs.svg",
       "name": "Next.js"
     },
     {
@@ -106,7 +106,7 @@ const CONFIG = {
         "ar": "الخلفية والمنطق البرمجي",
         "en": "Backend & core logic"
       },
-      "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",
+      "icon": "images/skills/python.svg",
       "name": "Python"
     },
     {
@@ -114,7 +114,7 @@ const CONFIG = {
         "ar": "تطوير وتخصيص مواقع ووردبريس",
         "en": "WordPress development & customization."
       },
-      "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/wordpress/wordpress-original.svg",
+      "icon": "images/skills/wordpress.svg",
       "name": "WordPress"
     },
     {
@@ -122,7 +122,7 @@ const CONFIG = {
         "ar": "أساسيات PHP لتخصيص ووردبريس",
         "en": "PHP basics for WordPress work"
       },
-      "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg",
+      "icon": "images/skills/php.svg",
       "name": "PHP"
     }
   ],

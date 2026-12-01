@@ -62,11 +62,11 @@ const CONFIG = {
      icon: رابط لوجو أو مسار ملف عندك زي "images/skills/python.svg"
      darkInvert: true لو اللوجو أسود ومش بيبان في الوضع المظلم  */
   skills: [
-    { name: "HTML",       icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg",          desc: { ar: "هيكلة الصفحات",           en: "Page structure" } },
-    { name: "JavaScript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg", desc: { ar: "برمجة الواجهات",          en: "Interactive front-end" } },
-    { name: "TypeScript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg", desc: { ar: "أمان الأنواع",            en: "Type safety" } },
-    { name: "Next.js",    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg",         desc: { ar: "تطبيقات ويب حديثة",       en: "Modern web apps" }, darkInvert: true },
-    { name: "Python",     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",         desc: { ar: "الخلفية والمنطق البرمجي", en: "Backend & core logic" } },
+    { name: "HTML",       icon: "images/skills/html5.svg",          desc: { ar: "هيكلة الصفحات",           en: "Page structure" } },
+    { name: "JavaScript", icon: "images/skills/javascript.svg", desc: { ar: "برمجة الواجهات",          en: "Interactive front-end" } },
+    { name: "TypeScript", icon: "images/skills/typescript.svg", desc: { ar: "أمان الأنواع",            en: "Type safety" } },
+    { name: "Next.js",    icon: "images/skills/nextjs.svg",         desc: { ar: "تطبيقات ويب حديثة",       en: "Modern web apps" }, darkInvert: true },
+    { name: "Python",     icon: "images/skills/python.svg",         desc: { ar: "الخلفية والمنطق البرمجي", en: "Backend & core logic" } },
   ],
 
   /* ---------- 6) المشاريع (أنت اللي بتضيفها) ----------
