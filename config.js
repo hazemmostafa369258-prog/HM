@@ -23,7 +23,7 @@ const CONFIG = {
       "ar": "حازم مصطفي ",
       "en": "Hazem Mostafa"
     },
-    "photo": "images/me-57fba319.jpg",
+    "photo": "images/me-57fba319.webp",
     "title": {
       "ar": "مطور ويب | مهندس برمجيات ",
       "en": "Web Developer | Software Engineer"
@@ -36,7 +36,7 @@ const CONFIG = {
         "en": "Participated in the UI/UX design and e-commerce development for Twisted Lily, an independent niche perfumery in the US, focusing on performance optimization and a seamless shopping experience."
       },
       "finishAt": "",
-      "image": "images/projects/p-e3b83bb1.jpg",
+      "image": "images/projects/p-e3b83bb1.webp",
       "links": {
         "live": "https://twistedlily.com/",
         "repo": ""
@@ -59,7 +59,7 @@ const CONFIG = {
     "defaultTheme": "dark",
     "description": {
       "ar": "الموقع الرسمي والمعرض الشخصي للمهندس حازم مصطفى، مبرمج ومطور ويب ومهندس برمجة محترف. تصفح أحدث مشاريع البرمجة والحلول الرقمية وتواصل معي مباشرة.",
-      "en": "Official portfolio of Hazem Mostafa, professional Software Engineer and Web Developer. Explore my latest programming projects, digital solutions, and get in touch.\""
+      "en": "Official portfolio of Hazem Mostafa, professional Software Engineer and Web Developer. Explore my latest programming projects, digital solutions, and get in touch."
     },
     "domain": "https://hazemmostafa.vercel.app",
     "title": {

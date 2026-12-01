@@ -218,6 +218,8 @@
 	function applyLang() {
 		root.lang = lang; root.dir = lang === "ar" ? "rtl" : "ltr";
 		$("langBtn").textContent = lang === "ar" ? "EN" : "AR";
+		$("langBtn").setAttribute("aria-label", lang === "ar" ? "Switch to English (EN)" : "التبديل إلى العربية (AR)");
+		document.querySelector(".brand").setAttribute("aria-label", L(C.profile.name) + " — " + t("nav_home"));
 		document.querySelectorAll("[data-i18n]").forEach(function (n) { n.textContent = t(n.getAttribute("data-i18n")); });
 		document.querySelectorAll("[data-bind]").forEach(function (n) { n.textContent = L(C.profile[n.getAttribute("data-bind")]); });
 		timers = [];
@@ -406,7 +408,7 @@
 		if (!hero || document.querySelector(".marquee") || !C.skills.length) return;
 		var wrap = el("div", "marquee"), track = el("div", "marquee__track");
 		wrap.setAttribute("aria-hidden", "true");
-		for (var r = 0; r < 4; r++) {
+		for (var r = 0; r < 2; r++) { // نسختين بس كافيين لحركة translateX(-50%) بدون تكرار زايد
 			C.skills.forEach(function (s) {
 				var it = el("span", "marquee__item");
 				var icon = safeUrl(s.icon, "image");
