@@ -37,12 +37,33 @@
 	};
 
 	var lang = "ar", theme = "dark";
-	try { lang = localStorage.getItem("lang") || C.site.defaultLang || "ar"; theme = localStorage.getItem("theme2") || C.site.defaultTheme || "dark"; } catch (e) {}
+	try {
+		var savedLang = localStorage.getItem("lang"), savedTheme = localStorage.getItem("theme2");
+		lang = (savedLang === "ar" || savedLang === "en") ? savedLang : (C.site.defaultLang === "en" ? "en" : "ar");
+		theme = (savedTheme === "dark" || savedTheme === "light") ? savedTheme : (C.site.defaultTheme === "light" ? "light" : "dark");
+	} catch (e) {}
 
 	function t(k) { return T[lang][k] || k; }
 	function L(o) { return o ? (o[lang] || o.ar || o.en || "") : ""; }
 	function $(id) { return document.getElementById(id); }
 	function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; }
+
+	/* ---------- تحقق من الروابط القادمة من config.js ----------
+	   منع javascript: / data: / vbscript: (Stored XSS) حتى لو اتعدّل config من اللوحة. */
+	function safeUrl(v, mode) {
+		if (typeof v !== "string" || !v.trim()) return "";
+		var s = v.trim(), u;
+		try { u = new URL(s, location.href); } catch (e) { return ""; }
+		var p = u.protocol;
+		if (mode === "image") {
+			if ((p === "http:" || p === "https:") && (u.origin === location.origin || u.hostname === "cdn.jsdelivr.net")) return s;
+			if (p === "file:") return s; // للتجربة المحلية بس
+			return "";
+		}
+		if (mode === "mailto") return p === "mailto:" ? s : "";
+		if (p === "http:" || p === "https:") return s;
+		return "";
+	}
 
 	/* ---------- العدادات ---------- */
 	var timers = [];
@@ -87,8 +108,9 @@
 	/* ---------- الصورة ---------- */
 	function renderPhoto() {
 		var box = $("photo"); box.textContent = "";
-		if (C.profile.photo) {
-			var img = el("img"); img.src = C.profile.photo; img.alt = L(C.profile.name); img.width = 320; img.height = 320;
+		var src = safeUrl(C.profile.photo, "image");
+		if (src) {
+			var img = el("img"); img.src = src; img.alt = L(C.profile.name); img.width = 320; img.height = 320;
 			img.onerror = function () { box.textContent = ""; box.appendChild(initials()); };
 			box.appendChild(img);
 		} else { box.appendChild(initials()); }
@@ -103,8 +125,9 @@
 		var g = $("skillsGrid"); g.textContent = "";
 		C.skills.forEach(function (s) {
 			var card = el("article", "skill-card"), ic = el("div", "skill-card__icon"), img = el("img", s.darkInvert ? "invert-dark" : "");
-			iconFallback(img);
-			img.src = s.icon; img.alt = s.name; img.loading = "lazy"; img.width = 40; img.height = 40;
+			var icon = safeUrl(s.icon, "image");
+			if (icon) { iconFallback(img); img.src = icon; } else { img.style.visibility = "hidden"; }
+			img.alt = s.name; img.loading = "lazy"; img.width = 40; img.height = 40;
 			ic.appendChild(img);
 			card.appendChild(ic); card.appendChild(el("h3", "skill-card__name", s.name)); card.appendChild(el("p", "skill-card__desc", L(s.desc)));
 			g.appendChild(card);
@@ -112,13 +135,18 @@
 	}
 
 	/* ---------- المشاريع ---------- */
-	function link(href, text) { var a = el("a", "", text); a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer"; return a; }
+	function link(href, text) {
+		var safe = safeUrl(href, "link");
+		if (!safe) return null;
+		var a = el("a", "", text); a.href = safe; a.target = "_blank"; a.rel = "noopener noreferrer"; return a;
+	}
 	function renderProjects() {
 		var g = $("projectsGrid"); g.textContent = "";
 		$("projectsEmpty").hidden = C.projects.length > 0;
 		C.projects.forEach(function (p) {
 			var card = el("article", "project-card");
-			if (p.image) { var img = el("img", "project-card__img"); img.src = p.image; img.alt = L(p.title); img.loading = "lazy"; img.onerror = function () { img.remove(); }; card.appendChild(img); }
+			var imgSrc = safeUrl(p.image, "image");
+			if (imgSrc) { var img = el("img", "project-card__img"); img.src = imgSrc; img.alt = L(p.title); img.loading = "lazy"; img.onerror = function () { img.remove(); }; card.appendChild(img); }
 			var body = el("div", "project-card__body"), top = el("div", "project-card__top");
 			var prog = p.status === "in-progress", badge = el("span", "project-card__status", prog ? t("progress") : t("done"));
 			badge.dataset.state = prog ? "in-progress" : "done";
@@ -130,8 +158,8 @@
 				cd.appendChild(el("span", "", L(C.countdownProjectLabel))); cd.appendChild(tm); body.appendChild(cd); addTimer(tm, p.finishAt);
 			}
 			var ls = el("div", "project-card__links");
-			if (p.links && p.links.live) ls.appendChild(link(p.links.live, t("live")));
-			if (p.links && p.links.repo) ls.appendChild(link(p.links.repo, t("repo")));
+			var live = p.links && link(p.links.live, t("live")); if (live) ls.appendChild(live);
+			var repo = p.links && link(p.links.repo, t("repo")); if (repo) ls.appendChild(repo);
 			if (ls.children.length) body.appendChild(ls);
 			card.appendChild(body); g.appendChild(card);
 		});
@@ -152,7 +180,7 @@
 	function renderContactLinks() {
 		var box = $("contactLinks"); box.textContent = "";
 		["whatsapp", "email", "github", "linkedin"].forEach(function (k) {
-			var url = C.links[k]; if (!url) return;
+			var url = safeUrl(C.links[k], k === "email" ? "mailto" : "link"); if (!url) return;
 			var a = el("a", "contact-link"); a.href = url;
 			if (k !== "email") { a.target = "_blank"; a.rel = "noopener noreferrer"; }
 			var ic = el("span", "contact-link__icon"); ic.innerHTML = ICONS[k];
@@ -166,7 +194,9 @@
 	/* ---------- SEO ---------- */
 	function meta(sel, attr, val) { var n = document.querySelector(sel); if (n && val) n.setAttribute(attr, val); }
 	function renderSEO() {
-		var title = L(C.site.title), desc = L(C.site.description) || L(C.profile.bio), dom = (C.site.domain || "").replace(/\/$/, "");
+		var title = L(C.site.title), desc = L(C.site.description) || L(C.profile.bio);
+		var dom = safeUrl(C.site.domain, "link").replace(/\/$/, "");
+		var photo = safeUrl(C.profile.photo, "image");
 		document.title = title;
 		meta('meta[name="description"]', "content", desc);
 		meta('meta[property="og:title"]', "content", title);
@@ -174,13 +204,13 @@
 		if (dom) {
 			meta('link[rel="canonical"]', "href", dom + "/");
 			meta('meta[property="og:url"]', "content", dom + "/");
-			if (C.profile.photo) meta('meta[property="og:image"]', "content", dom + "/" + C.profile.photo.replace(/^\//, ""));
+			if (photo) meta('meta[property="og:image"]', "content", dom + "/" + photo.replace(/^\//, ""));
 		}
 		var same = [C.links.github, C.links.linkedin].filter(Boolean);
 		$("jsonld").textContent = JSON.stringify({
 			"@context": "https://schema.org", "@type": "Person",
 			name: L(C.profile.name), jobTitle: L(C.profile.title), url: dom || undefined,
-			image: dom && C.profile.photo ? dom + "/" + C.profile.photo.replace(/^\//, "") : undefined, sameAs: same
+			image: dom && photo ? dom + "/" + photo.replace(/^\//, "") : undefined, sameAs: same
 		});
 	}
 
@@ -228,9 +258,10 @@
 		if (!d.name || !d.message || !/^\S+@\S+\.\S+$/.test(d.email)) { say(t("invalid"), "is-error"); return; }
 
 		// فورمسبري: لو حطيت الرابط في config.js
-		if (C.contactForm.provider === "formspree" && C.contactForm.endpoint) {
+		var endpoint = safeUrl(C.contactForm.endpoint, "link");
+		if (C.contactForm.provider === "formspree" && endpoint) {
 			say(t("sending"));
-			fetch(C.contactForm.endpoint, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(d) })
+			fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(d) })
 				.then(function (r) { if (!r.ok) throw 0; form.reset(); say(t("sent"), "is-ok"); })
 				.catch(function () { say(t("err"), "is-error"); });
 			return;
@@ -246,8 +277,8 @@
 		  window.location.href = mailtoUrl;
 		} else {
 		  var g = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(to) + "&su=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body);
-		  var w = window.open(g, "_blank");
-		  if (w) { w.opener = null; } else { window.location.href = mailtoUrl; }
+		  var w = window.open(g, "_blank", "noopener,noreferrer");
+		  if (!w) { window.location.href = mailtoUrl; }
 		}
 		say(lang === "ar" ? "اتفتح Gmail برسالتك، دوس إرسال هناك." : "Gmail opened with your message, press Send there.", "is-ok");
 	});
@@ -278,7 +309,7 @@
 	/* ---------- زرار واتساب العائم (بيظهر بس لو حطيت رقم في اللوحة) ---------- */
 	var fab = null;
 	function renderFab() {
-		var url = C.links.whatsapp;
+		var url = safeUrl(C.links.whatsapp, "link");
 		if (!url) { if (fab) { fab.remove(); fab = null; } return; }
 		if (!fab) {
 			fab = el("a", "wa-fab");
@@ -378,10 +409,11 @@
 		for (var r = 0; r < 4; r++) {
 			C.skills.forEach(function (s) {
 				var it = el("span", "marquee__item");
-				if (s.icon) {
+				var icon = safeUrl(s.icon, "image");
+				if (icon) {
 					var im = el("img", s.darkInvert ? "invert-dark" : "");
 					iconFallback(im);
-					im.src = s.icon; im.alt = ""; im.loading = "lazy"; im.width = 26; im.height = 26;
+					im.src = icon; im.alt = ""; im.loading = "lazy"; im.width = 26; im.height = 26;
 					it.appendChild(im);
 				}
 				it.appendChild(document.createTextNode(s.name));
