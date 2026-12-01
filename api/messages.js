@@ -1,53 +1,51 @@
-import { list, get, del } from '@vercel/blob';
+const { list, get, del } = require('@vercel/blob');
 
 const TOKEN = process.env.ADMIN_TOKEN || '';
 
-function json(status, body) {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: {
-      'Content-Type': 'application/json; charset=utf-8',
-      'Cache-Control': 'no-store',
-      'X-Content-Type-Options': 'nosniff'
-    }
-  });
-}
+module.exports = async function handler(req, res) {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Cache-Control', 'no-store');
 
-function authorized(req) {
-  if (!TOKEN) return false;
-  const h = req.headers.get('authorization') || '';
-  return h === 'Bearer ' + TOKEN;
-}
-
-export default async function handler(req) {
-  if (!authorized(req)) return json(401, { error: 'unauthorized' });
+  if (!TOKEN || (req.headers.authorization || '') !== 'Bearer ' + TOKEN) {
+    return res.status(401).json({ error: 'unauthorized' });
+  }
 
   if (req.method === 'GET') {
-    const { blobs } = await list({ prefix: 'messages/', limit: 100 });
-    const messages = [];
-    for (const b of blobs) {
-      try {
-        const r = await get(b.url, { access: 'private' });
-        if (!r || !r.stream) continue;
-        const m = JSON.parse(await new Response(r.stream).text());
-        m.url = b.url;
-        messages.push(m);
-      } catch (e) {
-        // تجاهل أي ملف تالف
+    try {
+      const { blobs } = await list({ prefix: 'messages/', limit: 100 });
+      const messages = [];
+      for (const b of blobs) {
+        try {
+          const r = await get(b.url, { access: 'private' });
+          if (!r || !r.stream) continue;
+          const chunks = [];
+          for await (const chunk of r.stream) chunks.push(chunk);
+          const m = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+          m.url = b.url;
+          messages.push(m);
+        } catch (e) {
+          // تجاهل أي ملف تالف
+        }
       }
+      messages.sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+      return res.status(200).json({ messages });
+    } catch (e) {
+      return res.status(502).json({ error: 'storage failed' });
     }
-    messages.sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
-    return json(200, { messages });
   }
 
   if (req.method === 'DELETE') {
-    const url = new URL(req.url).searchParams.get('url') || '';
+    const url = String((req.query && req.query.url) || '');
     if (!/^https:\/\/[a-z0-9-]+\.blob\.vercel-storage\.com\/messages\//i.test(url)) {
-      return json(400, { error: 'bad url' });
+      return res.status(400).json({ error: 'bad url' });
     }
-    await del(url);
-    return json(200, { ok: true });
+    try {
+      await del(url);
+      return res.status(200).json({ ok: true });
+    } catch (e) {
+      return res.status(502).json({ error: 'storage failed' });
+    }
   }
 
-  return json(405, { error: 'method' });
-}
+  return res.status(405).json({ error: 'method' });
+};
