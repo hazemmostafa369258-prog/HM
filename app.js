@@ -289,6 +289,21 @@
 
 		// فورمسبري: لو حطيت الرابط في config.js
 		var endpoint = safeUrl(C.contactForm.endpoint, "link");
+		// استقبال داخل الموقع: API على Vercel يخزّن الرسائل واللوحة تقرأها
+		if (C.contactForm.provider === "vercel" && endpoint) {
+			say(t("sending"));
+			fetch(endpoint, {
+				method: "POST",
+				headers: { "Content-Type": "application/json", "Accept": "application/json" },
+				body: JSON.stringify({
+					name: d.name, email: d.email, message: d.message,
+					website: form.website ? form.website.value : ""
+				})
+			})
+				.then(function (r) { if (!r.ok) throw 0; form.reset(); say(t("sent"), "is-ok"); })
+				.catch(function () { say(t("err"), "is-error"); });
+			return;
+		}
 		if (C.contactForm.provider === "formspree" && endpoint) {
 			say(t("sending"));
 			fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(d) })

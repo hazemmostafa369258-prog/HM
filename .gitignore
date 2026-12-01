@@ -2,8 +2,10 @@
 admin/auth.json
 admin/.secret_key
 admin/data.json
+admin/.admin_token
 admin/__pycache__/
 
 # === أخرى ===
 dist/
+node_modules/
 config.backup.js

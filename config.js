@@ -1,8 +1,8 @@
 /* ملف مُولَّد تلقائياً من لوحة التحكم (admin). عدّل من اللوحة مش من هنا. */
 const CONFIG = {
   "contactForm": {
-    "endpoint": "",
-    "provider": ""
+    "endpoint": "/api/contact",
+    "provider": "vercel"
   },
   "countdownProjectLabel": {
     "ar": "ينتهي بعد",

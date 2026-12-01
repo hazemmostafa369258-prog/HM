@@ -1,5 +1,6 @@
 import json, os, shutil, subprocess, uuid
 import secrets, hmac, time, getpass
+import urllib.request, urllib.error, urllib.parse
 from flask import Flask, request, jsonify, send_file, send_from_directory, session, abort
 from PIL import Image, ImageOps
 from werkzeug.security import generate_password_hash, check_password_hash
@@ -19,6 +20,10 @@ if not os.path.exists(_KEYF):
         _f.write(secrets.token_hex(32))
 with open(_KEYF) as _f:
     app.secret_key = _f.read().strip()
+_TOKF = os.path.join(_HERE, ".admin_token")
+if not os.path.exists(_TOKF):
+    with open(_TOKF, "w", encoding="utf-8") as _f:
+        _f.write(secrets.token_urlsafe(32))
 app.config.update(
     SESSION_COOKIE_NAME="admin_session",
     SESSION_COOKIE_HTTPONLY=True,
@@ -69,7 +74,7 @@ DEFAULTS = {
                S("Python", "python", "الخلفية والمنطق البرمجي", "Backend & core logic")],
     "projects": [],
     "countdownProjectLabel": {"ar": "ينتهي بعد", "en": "Finishes in"},
-    "contactForm": {"provider": "", "endpoint": ""},
+    "contactForm": {"provider": "vercel", "endpoint": "/api/contact"},
 }
 
 def load():
@@ -211,6 +216,63 @@ def _me():
     if not session.get("auth"):
         return jsonify(error="login"), 401
     return jsonify(csrf=session.get("csrf", ""))
+
+
+# ---------- الرسائل: جلبها من API على Vercel باستخدام توكن محلي ----------
+_TOKEN_FILE = _TOKF
+
+
+def _admin_token():
+    try:
+        with open(_TOKEN_FILE, encoding="utf-8") as f:
+            return f.read().strip()
+    except Exception:
+        return ""
+
+
+def _site_base():
+    try:
+        dom = (load().get("site", {}).get("domain") or "").strip()
+        if dom.startswith("http"):
+            return dom.rstrip("/")
+    except Exception:
+        pass
+    return "https://hazemmostafa.vercel.app"
+
+
+def _vercel_api(path, method="GET"):
+    tok = _admin_token()
+    if not tok:
+        raise RuntimeError("مافيش توكن. انسخ محتوى admin/.admin_token إلى ADMIN_TOKEN على Vercel.")
+    req = urllib.request.Request(
+        _site_base() + path,
+        method=method,
+        headers={"Authorization": "Bearer " + tok}
+    )
+    with urllib.request.urlopen(req, timeout=20) as r:
+        return json.load(r)
+
+
+@app.get("/api/messages")
+def get_messages():
+    try:
+        return jsonify(_vercel_api("/api/messages"))
+    except urllib.error.HTTPError as e:
+        return jsonify(error="فشل جلب الرسائل (%d). تأكد إن ADMIN_TOKEN مطابق على Vercel." % e.code), 502
+    except Exception as e:
+        return jsonify(error=str(e)), 502
+
+
+@app.delete("/api/messages")
+def delete_message():
+    url = request.args.get("url", "")
+    if not url:
+        return jsonify(error="رابط الرسالة مفقود"), 400
+    try:
+        _vercel_api("/api/messages?url=" + urllib.parse.quote(url, safe=""), method="DELETE")
+        return jsonify(ok=True)
+    except Exception as e:
+        return jsonify(error=str(e)), 502
 
 
 @app.post("/api/login")

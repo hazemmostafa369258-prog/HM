@@ -28,7 +28,7 @@ img.pv{width:120px;height:120px;object-fit:cover;border-radius:12px;border:2px s
 <button class="p" id="loginBtn" type="button">دخول</button>
 <span id="loginMsg" style="color:#f87171"></span></div></div>
 <header><h1>لوحة التحكم</h1><span id="msg"></span><button id="logout" type="button">خروج</button><button class="p" id="save">💾 حفظ</button><button class="p" id="pub">🚀 نشر على الموقع</button><a href="https://vercel.com/hazem-73a5/portfolio/analytics" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:8px 14px;border-radius:10px;border:1px solid var(--b);background:var(--s);color:var(--t);text-decoration:none">📊 الزيارات</a></header>
-<div id="tabs"><button class="on" data-t="profile">بياناتي</button><button data-t="status">الحالة</button><button data-t="contact">التواصل</button><button data-t="skills">المهارات</button><button data-t="projects">المشاريع</button></div>
+<div id="tabs"><button class="on" data-t="profile">بياناتي</button><button data-t="status">الحالة</button><button data-t="contact">التواصل</button><button data-t="skills">المهارات</button><button data-t="projects">المشاريع</button><button data-t="messages">الرسائل</button></div>
 <main>
 <section id="t-profile" class="on">
   <div class="card"><b>صورتك</b><img class="pv" id="photoPv" alt=""><input type="file" id="photoFile" accept="image/*"></div>
@@ -60,10 +60,16 @@ img.pv{width:120px;height:120px;object-fit:cover;border-radius:12px;border:2px s
   <label>البريد الإلكتروني<input dir="ltr" id="em" placeholder="you@example.com"></label>
   <label>GitHub (رابط كامل)<input dir="ltr" id="gh"></label>
   <label>LinkedIn (رابط كامل)<input dir="ltr" id="li"></label>
+  <label>استقبال الرسائل<select id="cfProvider"><option value="vercel">داخل الموقع (Vercel)</option><option value="formspree">Formspree</option><option value="">فتح Gmail</option></select></label>
+  <label>رابط الإرسال<input dir="ltr" id="cfEndpoint" placeholder="/api/contact"></label>
   <small style="color:var(--m)">أي خانة فاضية الزرار بتاعها بيختفي من الموقع.</small>
 </div></section>
 <section id="t-skills"><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="p" id="addS">+ مهارة</button><button id="addWP">+ WordPress</button><button id="addPHP">+ PHP</button></div><div id="slist" style="display:grid;gap:14px"></div></section>
 <section id="t-projects"><button class="p" id="addP">+ مشروع جديد</button><div id="plist" style="display:grid;gap:14px"></div></section>
+<section id="t-messages"><div class="card">
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button id="msgRefresh" type="button">⟳ تحديث الرسائل</button><span id="msgNote" style="color:var(--m);font-size:.85rem"></span></div>
+  <div id="msgList" style="display:grid;gap:10px"></div>
+</div></section>
 </main>
 <div id="crop" style="position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.72);display:none;place-items:center">
   <div class="card" style="width:min(94vw,380px)"><b>اختار الجزء اللي هيظهر</b>
@@ -157,6 +163,7 @@ async function init(){
   $('#state').value=D.status.state;$('#again').value=toLocal(D.status.availableAgainAt);showBusy();
   $('#wa').value=(D.links.whatsapp||'').replace(/\D/g,'');$('#em').value=(D.links.email||'').replace(/^mailto:/i,'');
   $('#gh').value=D.links.github||'';$('#li').value=D.links.linkedin||'';
+  $('#cfProvider').value=(D.contactForm&&D.contactForm.provider)||'';$('#cfEndpoint').value=(D.contactForm&&D.contactForm.endpoint)||'';
   drawP();
   drawS();
 }
@@ -169,7 +176,7 @@ $('#photoFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';i
 
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('#tabs button,section').forEach(x=>x.classList.remove('on'));
-  b.classList.add('on');$('#t-'+b.dataset.t).classList.add('on')});
+  b.classList.add('on');$('#t-'+b.dataset.t).classList.add('on');if(b.dataset.t==='messages')loadMessages()});
 
 function drawP(){
   $('#plist').innerHTML=D.projects.map((p,i)=>`<div class="card" data-i="${i}">
@@ -201,6 +208,7 @@ $('#save').onclick=async()=>{
   const w=$('#wa').value.replace(/\D/g,'');D.links.whatsapp=w?'https://wa.me/'+w:'';
   const m=$('#em').value.trim();D.links.email=m?'mailto:'+m:'';
   D.links.github=$('#gh').value.trim();D.links.linkedin=$('#li').value.trim();
+  D.contactForm={provider:$('#cfProvider').value,endpoint:$('#cfEndpoint').value.trim()};
   try{const r=await fetch('/api/save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(D)});if(!r.ok)throw 0;say('تم الحفظ ✓ افتح الموقع واعمل Refresh')}catch(x){say('فشل الحفظ',1)}};
 $('#pub').onclick=async()=>{
   say('جاري الحفظ والنشر...');
@@ -227,6 +235,27 @@ $('#icFile').onchange=async e=>{
     say('اترفعت الأيقونة، دوس 🚀 نشر على الموقع');
   }catch(x){say(x.message,1)}
 };
+async function loadMessages(){
+  const box=$('#msgList'),note=$('#msgNote');box.textContent='';note.textContent='';
+  try{
+    const r=await fetch('/api/messages'),j=await r.json();
+    if(!r.ok)throw new Error(j.error||'فشل جلب الرسائل');
+    if(!j.messages||!j.messages.length){box.textContent='مفيش رسائل لسه.';return;}
+    j.messages.forEach(m=>{
+      const d=document.createElement('div');d.className='card';
+      d.innerHTML='<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>'+esc(m.name)+'</b><small>'+esc(new Date(m.createdAt).toLocaleString('ar-EG'))+'</small></div>'
+        +'<div style="color:var(--m);direction:ltr;unicode-bidi:plaintext">'+esc(m.email)+'</div>'
+        +'<p style="white-space:pre-wrap;margin-top:8px">'+esc(m.message)+'</p>'
+        +'<button type="button" class="d" data-msgdel="'+esc(m.url)+'">حذف الرسالة</button>';
+      box.appendChild(d);
+    });
+  }catch(x){note.textContent=x.message||'فشل جلب الرسائل'}
+}
+$('#msgRefresh').onclick=loadMessages;
+$('#msgList').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-msgdel]');if(!b||!confirm('تحذف الرسالة؟'))return;
+  try{const r=await fetch('/api/messages?url='+encodeURIComponent(b.dataset.msgdel),{method:'DELETE'}),j=await r.json();if(!r.ok)throw new Error(j.error||'فشل');loadMessages();say('تم حذف الرسالة')}catch(x){say(x.message,1)}
+});
 async function startPanel() {
   try {
     const r = await fetch('/api/me');
