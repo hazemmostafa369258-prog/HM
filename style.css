@@ -188,6 +188,15 @@ h1, h2, h3, p { margin: 0; }
 }
 .section__head p { color: var(--muted); margin-top: 12px; }
 
+/* كلمات العنوان بتظهر واحدة ورا التانية */
+.section__head .word {
+  display: inline-block; opacity: 0; transform: translateY(16px) rotateX(-35deg);
+  transition: opacity .55s ease, transform .55s cubic-bezier(.2, .8, .25, 1);
+  transition-delay: calc(var(--i, 0) * 60ms);
+}
+.section__head.is-visible .word,
+.section__head.is-done .word { opacity: 1; transform: none; }
+
 /* ---------- المهارات ---------- */
 .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; }
 .skill-card {
@@ -213,7 +222,9 @@ h1, h2, h3, p { margin: 0; }
   transition: transform .25s, border-color .25s, box-shadow .25s;
 }
 .project-card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: var(--shadow); }
-.project-card__media { overflow: hidden; }
+.project-card__media { overflow: hidden; transition: transform .6s ease, clip-path .9s cubic-bezier(.2, .8, .25, 1); }
+.project-card.reveal .project-card__media { clip-path: inset(0 0 100% 0); }
+.project-card.reveal.is-visible .project-card__media { clip-path: inset(0 0 0 0); }
 .project-card__img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: var(--surface-2); display: block; }
 .project-card__body { display: flex; flex-direction: column; gap: 12px; padding: 20px; flex: 1; }
 .project-card__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
@@ -448,6 +459,7 @@ html { -webkit-tap-highlight-color: transparent; }
 }
 @media (hover: hover) {
   .skill-card:hover::before, .project-card:hover::before, .contact-link:hover::before { opacity: 1; }
+  .project-card:hover { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px); }
 }
 
 /* التقنيات بتتحرك واحدة ورا التانية */

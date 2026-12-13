@@ -243,7 +243,7 @@
 		document.querySelectorAll("[data-i18n]").forEach(function (n) { n.textContent = t(n.getAttribute("data-i18n")); });
 		document.querySelectorAll("[data-bind]").forEach(function (n) { n.textContent = L(C.profile[n.getAttribute("data-bind")]); });
 		timers = [];
-		renderStatus(); renderPhoto(); renderSkills(); renderProjects(); renderContactLinks(); renderSEO(); tick(); setupReveal(); renderFab();
+		renderStatus(); renderPhoto(); renderSkills(); renderProjects(); renderContactLinks(); renderSEO(); tick(); setupHeadings(); setupReveal(); renderFab();
 	}
 	function applyTheme() {
 		root.setAttribute("data-theme", theme);
@@ -275,6 +275,23 @@
 	document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
 	window.addEventListener("resize", function () { if (window.innerWidth > 760) setMenu(false); });
 
+	/* ---------- تقسيم عناوين الأقسام لكلمات ---------- */
+	function setupHeadings() {
+		if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+		document.querySelectorAll(".section__head h2").forEach(function (h) {
+			var text = h.textContent.trim();
+			if (!text || h.querySelector(".word")) return;
+			h.textContent = "";
+			text.split(/\s+/).forEach(function (w, i) {
+				var s = el("span", "word");
+				s.textContent = w;
+				s.style.setProperty("--i", i);
+				h.appendChild(s);
+				if (i < text.split(/\s+/).length - 1) h.appendChild(document.createTextNode(" "));
+			});
+		});
+	}
+
 	/* ---------- حركات الظهور عند النزول ---------- */
 	var io = null;
 	function setupReveal() {
@@ -284,7 +301,7 @@
 				entries.forEach(function (en) {
 					if (!en.isIntersecting) return;
 					var n = en.target; io.unobserve(n);
-					n.classList.add("is-visible");
+					n.classList.add("is-visible", "is-done");
 					setTimeout(function () { n.classList.remove("reveal", "is-visible"); n.style.removeProperty("--d"); }, 1600);
 				});
 			}, { threshold: 0.12 });
@@ -337,6 +354,36 @@
 		upd();
 	}
 
+	/* ---------- نور الكروت + ميل المشاريع 3D (للماوس بس) ---------- */
+	function setupPointerFx() {
+		if (!window.matchMedia("(hover: hover)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+		var raf = 0, ev = null;
+		document.addEventListener("pointermove", function (e) {
+			ev = e;
+			if (raf) return;
+			raf = requestAnimationFrame(function () {
+				raf = 0;
+				if (!ev.target || !ev.target.closest) return;
+				var card = ev.target.closest(".skill-card, .project-card, .contact-link");
+				if (!card) return;
+				var r = card.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top;
+				card.style.setProperty("--mx", x + "px");
+				card.style.setProperty("--my", y + "px");
+				if (card.classList.contains("project-card")) {
+					card.style.setProperty("--rx", ((0.5 - y / r.height) * 5).toFixed(2) + "deg");
+					card.style.setProperty("--ry", ((x / r.width - 0.5) * 5).toFixed(2) + "deg");
+				}
+			});
+		}, { passive: true });
+		document.addEventListener("pointerout", function (e) {
+			var c = e.target && e.target.closest ? e.target.closest(".project-card") : null;
+			if (c && !c.contains(e.relatedTarget)) {
+				c.style.removeProperty("--rx");
+				c.style.removeProperty("--ry");
+			}
+		});
+	}
+
 	/* ---------- حركة تبديل الوضع ---------- */
 	$("themeBtn").addEventListener("click", function () {
 		var b = this;
@@ -381,6 +428,6 @@
 
 	/* ---------- تشغيل ---------- */
 	$("year").textContent = new Date().getFullYear();
-	applyTheme(); applyLang(); setupSpy(); setupHeaderShadow(); setupMarquee();
+	applyTheme(); applyLang(); setupSpy(); setupHeaderShadow(); setupPointerFx(); setupMarquee();
 	setInterval(tick, 1000);
 })();
