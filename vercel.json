@@ -1,7 +1,5 @@
 {
   "redirects": [
-    { "source": "/", "destination": "/maintenance.html", "permanent": false },
-    { "source": "/index.html", "destination": "/maintenance.html", "permanent": false },
     { "source": "/admin", "destination": "/", "permanent": false },
     { "source": "/admin/", "destination": "/", "permanent": false },
     { "source": "/admin/:path*", "destination": "/", "permanent": false },
