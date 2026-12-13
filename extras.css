@@ -6,7 +6,8 @@
 .nav a:active, .footer a:active { color: var(--accent-text); }
 .contact-link:active { background: var(--accent-soft); border-color: var(--accent); }
 .project-card__links a:active { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
-html, body { overflow-x: clip; max-width: 100%; }
+html { background: var(--bg); }
+body { overflow-x: clip; max-width: 100%; }
 
 /* خلفية حية */
 html::before {

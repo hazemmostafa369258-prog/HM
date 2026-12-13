@@ -280,6 +280,7 @@ h1, h2, h3, p { margin: 0; }
 .copy-btn:hover, .copy-btn:active { border-color: var(--accent); background: var(--accent-soft); }
 
 .form {
+  position: relative;
   display: grid; gap: 16px; padding: 24px; border-radius: var(--radius);
   background: var(--surface); border: 1px solid var(--border);
 }
@@ -294,7 +295,11 @@ h1, h2, h3, p { margin: 0; }
 .form__msg { min-height: 1.4em; font-size: .95rem; }
 .form__msg.is-ok { color: var(--accent-text); }
 .form__msg.is-error { color: var(--danger); }
-.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.form .hp {
+  position: absolute; inset-inline-start: 0; top: 0; width: 1px; height: 1px;
+  margin: 0; padding: 0; border: 0; opacity: 0; pointer-events: none;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
 
 /* ---------- الفوتر ---------- */
 .footer { border-top: 1px solid var(--border); padding-block: 24px; color: var(--muted); font-size: .9rem; }
