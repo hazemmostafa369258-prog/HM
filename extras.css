@@ -233,16 +233,34 @@ html::before {
 .ribbon i { font-style: normal; font-size: 1.1rem; color: var(--accent); opacity: .65; }
 @keyframes ribbon-slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
+/* كروت المهارات بتلف شوية على محور Y وانت بتنزل (3D) */
+@supports (animation-timeline: view()) {
+  .skills-grid { perspective: 1400px; }
+  @keyframes card-swing {
+    from { rotate: y 14deg; }
+    50%  { rotate: y 0; }
+    to   { rotate: y -14deg; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .skill-card {
+      animation: card-swing linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+
 /* موبايل: نسخة أخف */
 @media (max-width: 760px) {
   .cursor-glow { display: none; }
   .bg-dots i:nth-child(n+6) { display: none; }
   .fl--5, .fl--7 { display: none; }
   .orbit { top: 8px; width: min(100%, 330px); }
+  .skill-card { animation-range: entry 0% cover 60%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fl, .orbit__ring, .bg-dots i { animation: none !important; }
+  .fl, .orbit__ring, .bg-dots i, .skill-card { animation: none !important; }
   .fl { opacity: .22; }
 }
 
