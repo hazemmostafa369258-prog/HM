@@ -66,7 +66,7 @@ html::before {
 /* مدارات 3D حوالين الصورة */
 .hero__side { position: relative; }
 .orbit {
-  position: absolute; top: -22px; inset-inline-start: 50%; width: min(100%, 410px);
+  position: absolute; top: -22px; left: 50%; width: min(100%, 410px);
   aspect-ratio: 1 / 1; translate: -50% 0; z-index: 0; pointer-events: none;
   perspective: 800px; transform-style: preserve-3d;
 }
