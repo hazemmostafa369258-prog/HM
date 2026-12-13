@@ -17,10 +17,8 @@
 			cta_contact: "تواصل معي مباشرة", cta_projects: "استعراض المشاريع",
 			skills_title: "المهارات والتقنيات", skills_sub: "الأدوات واللغات اللي بشتغل بيها.",
 			projects_title: "المشاريع والأعمال", projects_sub: "نماذج من اللي اشتغلت عليه.", projects_empty: "المشاريع هتتضاف قريباً.",
-			contact_title: "تواصل معي", f_name: "الاسم", f_email: "البريد الإلكتروني", f_message: "الرسالة", f_send: "إرسال", back_top: "للأعلى ↑",
+			contact_title: "تواصل معي", back_top: "للأعلى ↑",
 			done: "منتهي", progress: "قيد التنفيذ", live: "المعاينة", repo: "الكود", unit: "ي",
-			sending: "جاري الإرسال...", sent: "تم الإرسال، شكراً ليك!", err: "حصل خطأ، جرّب تاني.",
-			invalid: "من فضلك املأ كل الحقول بشكل صحيح.", noContact: "بيانات التواصل لسه متحطتش.",
 			whatsapp: "واتساب", email: "البريد الإلكتروني", copy: "نسخ", copied: "تم النسخ"
 		},
 		en: {
@@ -28,10 +26,8 @@
 			cta_contact: "Contact me directly", cta_projects: "View projects",
 			skills_title: "Skills & Technologies", skills_sub: "The tools and languages I work with.",
 			projects_title: "Projects & Work", projects_sub: "Selected things I've built.", projects_empty: "Projects coming soon.",
-			contact_title: "Contact me", f_name: "Name", f_email: "Email", f_message: "Message", f_send: "Send", back_top: "Back to top ↑",
+			contact_title: "Contact me", back_top: "Back to top ↑",
 			done: "Completed", progress: "In progress", live: "Live demo", repo: "Source", unit: "d",
-			sending: "Sending...", sent: "Sent, thank you!", err: "Something went wrong, try again.",
-			invalid: "Please fill in all fields correctly.", noContact: "Contact details are not set yet.",
 			whatsapp: "WhatsApp", email: "Email", copy: "Copy", copied: "Copied"
 		}
 	};
@@ -279,55 +275,6 @@
 	document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
 	window.addEventListener("resize", function () { if (window.innerWidth > 760) setMenu(false); });
 
-	/* ---------- فورم التواصل ---------- */
-	var form = $("contactForm"), msg = $("formMsg");
-	function say(text, cls) { msg.textContent = text; msg.className = "form__msg" + (cls ? " " + cls : ""); }
-	form.addEventListener("submit", function (e) {
-		e.preventDefault();
-		var d = { name: form.name.value.trim(), email: form.email.value.trim(), message: form.message.value.trim() };
-		if (!d.name || !d.message || !/^\S+@\S+\.\S+$/.test(d.email)) { say(t("invalid"), "is-error"); return; }
-
-		// فورمسبري: لو حطيت الرابط في config.js
-		var endpoint = safeUrl(C.contactForm.endpoint, "link");
-		// استقبال داخل الموقع: API على Vercel يخزّن الرسائل واللوحة تقرأها
-		if (C.contactForm.provider === "vercel" && endpoint) {
-			say(t("sending"));
-			fetch(endpoint, {
-				method: "POST",
-				headers: { "Content-Type": "application/json", "Accept": "application/json" },
-				body: JSON.stringify({
-					name: d.name, email: d.email, message: d.message,
-					website: form.website ? form.website.value : ""
-				})
-			})
-				.then(function (r) { if (!r.ok) throw 0; form.reset(); say(t("sent"), "is-ok"); })
-				.catch(function () { say(t("err"), "is-error"); });
-			return;
-		}
-		if (C.contactForm.provider === "formspree" && endpoint) {
-			say(t("sending"));
-			fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(d) })
-				.then(function (r) { if (!r.ok) throw 0; form.reset(); say(t("sent"), "is-ok"); })
-				.catch(function () { say(t("err"), "is-error"); });
-			return;
-		}
-		// الافتراضي: يفتح تطبيق الإيميل على رابط الإيميل اللي في config.js (EmailJS هنضيفه لما نقرر)
-		var to = (C.links.email || "").replace(/^mailto:/i, "").split("?")[0];
-		if (!to) { say(t("noContact"), "is-error"); return; }
-		var subj = "Portfolio: " + d.name;
-		var body = d.message + "\n\n— " + d.name + " (" + d.email + ")";
-		var mailtoUrl = "mailto:" + to + "?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body);
-		var isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
-		if (isMobile) {
-		  window.location.href = mailtoUrl;
-		} else {
-		  var g = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(to) + "&su=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body);
-		  var w = window.open(g, "_blank", "noopener,noreferrer");
-		  if (!w) { window.location.href = mailtoUrl; }
-		}
-		say(lang === "ar" ? "اتفتح Gmail برسالتك، دوس إرسال هناك." : "Gmail opened with your message, press Send there.", "is-ok");
-	});
-
 	/* ---------- حركات الظهور عند النزول ---------- */
 	var io = null;
 	function setupReveal() {
@@ -342,7 +289,7 @@
 				});
 			}, { threshold: 0.12 });
 		}
-		document.querySelectorAll(".section__head, .skill-card, .project-card, .contact-link, .form, .empty").forEach(function (n) {
+		document.querySelectorAll(".section__head, .skill-card, .project-card, .contact-link, .empty").forEach(function (n) {
 			if (n.dataset.seen) return;
 			n.dataset.seen = "1";
 			var i = Array.prototype.indexOf.call(n.parentNode.children, n);

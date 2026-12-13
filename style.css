@@ -253,8 +253,8 @@ h1, h2, h3, p { margin: 0; }
 /* ---------- التواصل ---------- */
 .contact-status { display: inline-flex; align-items: center; gap: 10px; }
 .status__dot--on { background: var(--accent); }
-.contact { display: grid; grid-template-columns: 1fr 1.2fr; gap: 32px; align-items: start; }
-.contact__links { display: flex; flex-direction: column; gap: 12px; }
+.contact { display: block; }
+.contact__links { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; }
 .contact-link {
   display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 12px;
   background: var(--surface); border: 1px solid var(--border);
@@ -279,28 +279,6 @@ h1, h2, h3, p { margin: 0; }
 }
 .copy-btn:hover, .copy-btn:active { border-color: var(--accent); background: var(--accent-soft); }
 
-.form {
-  position: relative;
-  display: grid; gap: 16px; padding: 24px; border-radius: var(--radius);
-  background: var(--surface); border: 1px solid var(--border);
-}
-.form label span { display: block; margin-bottom: 6px; font-weight: 600; font-size: .9rem; }
-.form input, .form textarea {
-  width: 100%; padding: 12px 14px; border-radius: 10px; font: inherit;
-  color: var(--text); background: var(--surface-2); border: 1px solid var(--border);
-}
-.form textarea { resize: vertical; min-height: 120px; }
-.form input:focus, .form textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-.form .btn { justify-self: start; }
-.form__msg { min-height: 1.4em; font-size: .95rem; }
-.form__msg.is-ok { color: var(--accent-text); }
-.form__msg.is-error { color: var(--danger); }
-.form .hp {
-  position: absolute; inset-inline-start: 0; top: 0; width: 1px; height: 1px;
-  margin: 0; padding: 0; border: 0; opacity: 0; pointer-events: none;
-  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
-}
-
 /* ---------- الفوتر ---------- */
 .footer { border-top: 1px solid var(--border); padding-block: 24px; color: var(--muted); font-size: .9rem; }
 .footer__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
@@ -311,7 +289,6 @@ h1, h2, h3, p { margin: 0; }
   .hero__inner { grid-template-columns: 1fr; gap: 32px; }
   .hero__side { order: -1; }
   .photo { width: min(100%, 240px); }
-  .contact { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
   .menu-btn { display: grid; }
@@ -330,7 +307,6 @@ h1, h2, h3, p { margin: 0; }
   .btn-chip { padding-inline: 16px; }
   .wa-fab::before { inset: 6px; }
   .hero__bio, .project-card__desc, .skill-card__desc, .contact-link__value { overflow-wrap: anywhere; }
-  .form input, .form textarea { font-size: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
