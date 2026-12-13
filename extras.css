@@ -22,6 +22,10 @@ html::before {
 /* ميل صورة الرئيسية مع الماوس */
 .hero__side { perspective: 900px; }
 .photo { --ax: 0; --ay: 1; --ang: 0deg; rotate: var(--ax) var(--ay) 0 var(--ang); transition: rotate .15s ease-out; }
+@keyframes photo-float { 50% { transform: translate3d(0, -8px, 0); } }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .photo { animation: photo-float 7s ease-in-out infinite; }
+}
 
 /* ---------- حركات واضحة (transform و opacity بس) ---------- */
 .reveal { transition: opacity .8s ease, transform .8s cubic-bezier(.2, .9, .3, 1.15); }
@@ -130,7 +134,8 @@ html::before {
 
 /* وقف الحركات برّه الشاشة */
 .hero.is-paused .fl,
-.hero.is-paused .orbit__ring { animation-play-state: paused; }
+.hero.is-paused .orbit__ring,
+.hero.is-paused .photo { animation-play-state: paused; }
 .marquee.is-paused .marquee__track { animation-play-state: paused; }
 
 /* موبايل: نسخة أخف */
