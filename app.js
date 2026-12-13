@@ -308,6 +308,8 @@
 		}
 		document.querySelectorAll(".section__head, .skill-card, .project-card, .contact-link, .empty").forEach(function (n) {
 			if (n.dataset.seen) return;
+			/* كروت المشاريع عندها Scroll Timeline native، مش محتاجة reveal من JS */
+			if (n.classList.contains("project-card") && window.CSS && CSS.supports && CSS.supports("animation-timeline: view()")) return;
 			n.dataset.seen = "1";
 			var i = Array.prototype.indexOf.call(n.parentNode.children, n);
 			n.style.setProperty("--d", Math.min(i * 0.08, 0.4) + "s");
@@ -369,14 +371,15 @@
 				var r = card.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top;
 				card.style.setProperty("--mx", x + "px");
 				card.style.setProperty("--my", y + "px");
-				if (card.classList.contains("project-card")) {
-					card.style.setProperty("--rx", ((0.5 - y / r.height) * 5).toFixed(2) + "deg");
-					card.style.setProperty("--ry", ((x / r.width - 0.5) * 5).toFixed(2) + "deg");
+				if (card.classList.contains("project-card") || card.classList.contains("skill-card")) {
+					var amp = card.classList.contains("skill-card") ? 7 : 5;
+					card.style.setProperty("--rx", ((0.5 - y / r.height) * amp).toFixed(2) + "deg");
+					card.style.setProperty("--ry", ((x / r.width - 0.5) * amp).toFixed(2) + "deg");
 				}
 			});
 		}, { passive: true });
 		document.addEventListener("pointerout", function (e) {
-			var c = e.target && e.target.closest ? e.target.closest(".project-card") : null;
+			var c = e.target && e.target.closest ? e.target.closest(".project-card, .skill-card") : null;
 			if (c && !c.contains(e.relatedTarget)) {
 				c.style.removeProperty("--rx");
 				c.style.removeProperty("--ry");

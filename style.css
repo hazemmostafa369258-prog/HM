@@ -222,7 +222,7 @@ h1, h2, h3, p { margin: 0; }
   transition: transform .25s, border-color .25s, box-shadow .25s;
 }
 .project-card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: var(--shadow); }
-.project-card__media { overflow: hidden; transition: transform .6s ease, clip-path .9s cubic-bezier(.2, .8, .25, 1); }
+.project-card__media { overflow: hidden; transition: transform .6s ease, scale .6s ease, clip-path .9s cubic-bezier(.2, .8, .25, 1); }
 .project-card.reveal .project-card__media { clip-path: inset(0 0 100% 0); }
 .project-card.reveal.is-visible .project-card__media { clip-path: inset(0 0 0 0); }
 .project-card__img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: var(--surface-2); display: block; }
@@ -382,7 +382,7 @@ html { -webkit-tap-highlight-color: transparent; }
 .skill-card__icon img { transition: transform .3s ease; }
 .skill-card:hover .skill-card__icon img { transform: scale(1.14) rotate(-4deg); }
 .project-card__media { transition: transform .6s ease; }
-.project-card:hover .project-card__media { transform: scale(1.04); }
+.project-card:hover .project-card__media { scale: 1.04; }
 .project-card:hover .chip { border-color: var(--accent); }
 .project-card__status[data-state="in-progress"]::before {
   content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%;
@@ -460,6 +460,7 @@ html { -webkit-tap-highlight-color: transparent; }
 @media (hover: hover) {
   .skill-card:hover::before, .project-card:hover::before, .contact-link:hover::before { opacity: 1; }
   .project-card:hover { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px); }
+  .skill-card:hover { transform: perspective(820px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px); }
 }
 
 /* التقنيات بتتحرك واحدة ورا التانية */
@@ -489,16 +490,40 @@ html { -webkit-tap-highlight-color: transparent; }
 .marquee__item img { width: 26px; height: 26px; object-fit: contain; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
-/* الرئيسية بتخفت وتتحرك بهدوء وانت بتنزل (من غير JavaScript) */
+/* الرئيسية بتخرج بشكل سينمائي وانت نازل (من غير JavaScript) */
 @supports (animation-timeline: view()) {
-  @keyframes exit-up { to { transform: translateY(-36px); opacity: .55; } }
-  .hero__side, .hero__text {
-    animation: exit-up linear both; animation-timeline: --hero; animation-range: exit 0% exit 100%;
+  @keyframes hero-exit {
+    from { transform: perspective(1200px) translateY(0) scale(1) rotateX(0deg); opacity: 1; }
+    to   { transform: perspective(1200px) translateY(-130px) scale(.82) rotateX(12deg); opacity: .08; }
   }
-  /* صور المشاريع بتتحرك بهدوء مع الاسكرول (زي أبل) */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__inner {
+      transform-origin: 50% 15%;
+      animation: hero-exit linear both; animation-timeline: --hero; animation-range: exit 0% exit 100%;
+    }
+  }
+
+  /* الكارت بيطلع ويكبر مع الاسكرول، والصورة بتتفتح بميل 3D */
+  @keyframes card-lift {
+    from { translate: 0 96px; scale: .9; opacity: .35; }
+    55%  { opacity: 1; }
+    to   { translate: 0 0; scale: 1; opacity: 1; }
+  }
+  @keyframes media-in {
+    from { transform: perspective(1200px) rotateX(22deg) scale(.68) translateY(50px); opacity: .3; }
+    to   { transform: none; opacity: 1; }
+  }
+  .project-card {
+    animation: card-lift linear both; animation-timeline: --card; animation-range: entry 0% cover 45%;
+  }
+  .project-card__media {
+    animation: media-in linear both; animation-timeline: --card; animation-range: entry 0% entry 60%;
+  }
+
+  /* صورة المشروع بتكبر مع الاسكرول (زي أبل) */
   @keyframes media-drift {
-    from { transform: scale(1.08) translateY(-2.5%); }
-    to { transform: scale(1.08) translateY(2.5%); }
+    from { transform: scale(1.42) translateY(-4%); }
+    to   { transform: scale(1.05) translateY(3%); }
   }
   .project-card__media img {
     animation: media-drift linear both; animation-timeline: --card; animation-range: entry 0% exit 100%;
