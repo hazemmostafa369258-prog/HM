@@ -112,7 +112,7 @@ h1, h2, h3, p { margin: 0; }
 .menu-btn { display: none; }
 
 /* ---------- الرئيسية ---------- */
-.hero { position: relative; padding-block: clamp(48px, 9vw, 110px); overflow: hidden; }
+.hero { position: relative; padding-block: clamp(48px, 9vw, 110px); overflow: hidden; view-timeline-name: --hero; }
 .hero::before {                           /* شبكة هندسية خفيفة في الخلفية */
   content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
   background-image:
@@ -167,14 +167,9 @@ h1, h2, h3, p { margin: 0; }
 .status__row { display: flex; align-items: center; gap: 10px; font-weight: 600; }
 .status__dot {
   flex: none; width: 10px; height: 10px; border-radius: 50%;
-  background: var(--accent); animation: pulse 2s infinite;
+  background: var(--accent);
 }
-.status[data-state="busy"] .status__dot { background: var(--warn); animation: none; }
-@keyframes pulse {
-  0%   { box-shadow: 0 0 0 0 rgba(16, 185, 129, .55); }
-  70%  { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-}
+.status[data-state="busy"] .status__dot { background: var(--warn); }
 .countdown {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
   margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border);
@@ -213,12 +208,13 @@ h1, h2, h3, p { margin: 0; }
 /* ---------- المشاريع ---------- */
 .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
 .project-card {
-  display: flex; flex-direction: column; overflow: hidden;
+  display: flex; flex-direction: column; overflow: hidden; view-timeline-name: --card;
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
   transition: transform .25s, border-color .25s, box-shadow .25s;
 }
 .project-card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: var(--shadow); }
-.project-card__img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: var(--surface-2); }
+.project-card__media { overflow: hidden; }
+.project-card__img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: var(--surface-2); display: block; }
 .project-card__body { display: flex; flex-direction: column; gap: 12px; padding: 20px; flex: 1; }
 .project-card__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
 .project-card__title { font-size: 1.2rem; font-weight: 700; line-height: 1.4; }
@@ -305,7 +301,6 @@ h1, h2, h3, p { margin: 0; }
   .btn-icon, .btn-chip { height: 44px; }
   .btn-icon { width: 44px; }
   .btn-chip { padding-inline: 16px; }
-  .wa-fab::before { inset: 6px; }
   .hero__bio, .project-card__desc, .skill-card__desc, .contact-link__value { overflow-wrap: anywhere; }
 }
 
@@ -322,9 +317,6 @@ h1, h2, h3, p { margin: 0; }
 .hero__text > *:nth-child(2) { animation-delay: .08s; }
 .hero__text > *:nth-child(3) { animation-delay: .16s; }
 .hero__text > *:nth-child(4) { animation-delay: .24s; }
-
-@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-.photo { animation: float 6s ease-in-out infinite; }
 
 /* ---------- إصلاح قائمة الموبايل ---------- */
 html { -webkit-tap-highlight-color: transparent; }
@@ -357,23 +349,14 @@ html { -webkit-tap-highlight-color: transparent; }
 .skill-card.reveal { transform: translateY(14px) scale(.94); }
 .project-card.reveal { transform: translateY(32px); }
 /* عمودي بدل أفقي: ما يسببش تمرير جانبي على الموبايل */
-.contact-link.reveal, .form.reveal { transform: translateY(18px); }
+.contact-link.reveal { transform: translateY(18px); }
 .skill-card.reveal.is-visible, .project-card.reveal.is-visible,
-.contact-link.reveal.is-visible, .form.reveal.is-visible { transform: none; }
+.contact-link.reveal.is-visible { transform: none; }
 
 /* خط تحت العنوان بيتمدد */
 .section__head h2::after { transition: transform .6s ease .25s; }
 .section__head.reveal h2::after { transform: scaleX(0); }
 .section__head.reveal.is-visible h2::after { transform: scaleX(1); }
-
-/* هالة خضرا ناعمة في الرئيسية */
-.hero::after {
-  content: ""; position: absolute; z-index: 0; pointer-events: none;
-  width: 520px; height: 520px; border-radius: 50%; top: -140px; inset-inline-end: -120px;
-  background: radial-gradient(circle, rgba(16, 185, 129, .16), transparent 68%);
-  animation: drift 16s ease-in-out infinite alternate;
-}
-@keyframes drift { to { transform: translate3d(-60px, 50px, 0); } }
 
 /* لمعة على الزرار الأخضر (عند الوقوف عليه بس) */
 .btn--primary { position: relative; overflow: hidden; }
@@ -387,8 +370,8 @@ html { -webkit-tap-highlight-color: transparent; }
 /* المهارات والمشاريع */
 .skill-card__icon img { transition: transform .3s ease; }
 .skill-card:hover .skill-card__icon img { transform: scale(1.14) rotate(-4deg); }
-.project-card__img { transition: transform .6s ease; }
-.project-card:hover .project-card__img { transform: scale(1.05); }
+.project-card__media { transition: transform .6s ease; }
+.project-card:hover .project-card__media { transform: scale(1.04); }
 .project-card:hover .chip { border-color: var(--accent); }
 .project-card__status[data-state="in-progress"]::before {
   content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%;
@@ -407,18 +390,9 @@ html { -webkit-tap-highlight-color: transparent; }
   animation: fab-in .5s ease .8s backwards; transition: transform .2s ease;
 }
 .wa-fab svg { width: 30px; height: 30px; position: relative; }
-.wa-fab::before {
-  content: ""; position: absolute; inset: 0; border-radius: 50%; background: #25D366;
-  animation: ring 2.8s ease-out infinite;
-}
 @keyframes fab-in { from { opacity: 0; transform: translateY(16px) scale(.8); } }
-@keyframes ring { from { transform: scale(1); opacity: .45; } to { transform: scale(1.7); opacity: 0; } }
 @media (hover: hover) { .wa-fab:hover { transform: scale(1.08); } }
 @media (max-width: 760px) { .footer { padding-bottom: 88px; } }
-
-/* توفير: بدون هالة على الموبايل ووضع توفير البيانات */
-@media (max-width: 760px), (prefers-reduced-data: reduce) { .hero::after { display: none; } }
-@media (prefers-reduced-data: reduce) { .photo, .wa-fab::before { animation: none; } }
 
 /* لو الجهاز مفعّل تقليل الحركة: وقف كل الحركات (بما فيها العناصر الوهمية) */
 @media (prefers-reduced-motion: reduce) {
@@ -450,8 +424,6 @@ html { -webkit-tap-highlight-color: transparent; }
 .contact-link__icon { transition: transform .25s ease; }
 .contact-link:hover .contact-link__icon { transform: scale(1.1) rotate(-6deg); }
 
-.form input, .form textarea { transition: border-color .2s, box-shadow .2s; }
-
 .footer a[href="#top"] { display: inline-block; transition: transform .2s ease, color .2s; }
 .footer a[href="#top"]:hover { transform: translateY(-3px); }
 
@@ -460,23 +432,12 @@ html { -webkit-tap-highlight-color: transparent; }
 }
 
 /* ---------- حركات إضافية 4 (خفيفة: transform و opacity بس) ---------- */
-@keyframes spin-slow { to { transform: rotate(360deg); } }
-@keyframes bob { 50% { transform: translateY(-6px); } }
 @keyframes header-in { from { opacity: 0; transform: translateY(-100%); } }
 @keyframes pop { from { opacity: 0; transform: scale(.96); } }
 
 .header { animation: header-in .5s ease both; }
 .status { animation: hero-in .7s ease .35s both; }
-.brand__dot:not([data-state="busy"]) { animation: pulse 2.4s infinite; }
 .countdown__time, .project-countdown__time { font-variant-numeric: tabular-nums; }
-
-/* أشكال هندسية عائمة في الرئيسية */
-.shapes { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
-.shape { position: absolute; border: 2px solid var(--accent); opacity: .18; }
-.shape--1 { width: 46px; height: 46px; top: 14%; inset-inline-start: 6%; animation: spin-slow 22s linear infinite; }
-.shape--2 { width: 22px; height: 22px; border-radius: 50%; top: 68%; inset-inline-start: 44%; animation: bob 7s ease-in-out infinite; }
-.shape--3 { width: 64px; height: 64px; border-radius: 12px; bottom: 10%; inset-inline-end: 8%; animation: spin-slow 30s linear infinite reverse; }
-@media (max-width: 760px), (prefers-reduced-data: reduce) { .shapes { display: none; } }
 
 /* نور ناعم بيتبع الماوس جوه الكروت */
 .skill-card, .project-card, .contact-link { position: relative; }
@@ -487,13 +448,7 @@ html { -webkit-tap-highlight-color: transparent; }
 }
 @media (hover: hover) {
   .skill-card:hover::before, .project-card:hover::before, .contact-link:hover::before { opacity: 1; }
-  .project-card:hover { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px); }
 }
-
-/* أيقونات المهارات بتطفو بهدوء */
-.skill-card__icon { animation: bob 5s ease-in-out infinite; }
-.skill-card:nth-child(2n) .skill-card__icon { animation-delay: -1.7s; }
-.skill-card:nth-child(3n) .skill-card__icon { animation-delay: -3.1s; }
 
 /* التقنيات بتتحرك واحدة ورا التانية */
 .chip { transition: transform .2s ease, border-color .2s ease; }
@@ -501,9 +456,6 @@ html { -webkit-tap-highlight-color: transparent; }
 .project-card:hover .chip:nth-child(2) { transition-delay: .05s; }
 .project-card:hover .chip:nth-child(3) { transition-delay: .1s; }
 .project-card:hover .chip:nth-child(4) { transition-delay: .15s; }
-
-/* رسالة الفورم */
-.form__msg.is-ok, .form__msg.is-error { animation: pop .35s ease; }
 
 /* ---------- حركات إضافية 5 ---------- */
 .photo { aspect-ratio: 1 / 1; }
@@ -529,7 +481,15 @@ html { -webkit-tap-highlight-color: transparent; }
 @supports (animation-timeline: view()) {
   @keyframes exit-up { to { transform: translateY(-36px); opacity: .55; } }
   .hero__side, .hero__text {
-    animation: exit-up linear both; animation-timeline: view(); animation-range: exit 0% exit 100%;
+    animation: exit-up linear both; animation-timeline: --hero; animation-range: exit 0% exit 100%;
+  }
+  /* صور المشاريع بتتحرك بهدوء مع الاسكرول (زي أبل) */
+  @keyframes media-drift {
+    from { transform: scale(1.08) translateY(-2.5%); }
+    to { transform: scale(1.08) translateY(2.5%); }
+  }
+  .project-card__media img {
+    animation: media-drift linear both; animation-timeline: --card; animation-range: entry 0% exit 100%;
   }
 }
 
@@ -541,15 +501,6 @@ html { -webkit-tap-highlight-color: transparent; }
 }
 @media (hover: hover) { .btn--ghost:hover { background-size: 100% 100%; } }
 
-/* لمعة على عنوان الوظيفة */
-.tag { position: relative; overflow: hidden; }
-.tag::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(100deg, transparent 35%, rgba(255, 255, 255, .22) 50%, transparent 65%);
-  transform: translateX(-120%); animation: shine 5s ease-in-out 1.5s infinite;
-}
-@keyframes shine { 0%, 60% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
-
 /* لمعة على كارت المشروع */
 .project-card::after {
   content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
@@ -557,13 +508,6 @@ html { -webkit-tap-highlight-color: transparent; }
   transform: translateX(-120%);
 }
 @media (hover: hover) { .project-card:hover::after { transform: translateX(120%); transition: transform .8s ease; } }
-
-/* هزة صغيرة لزرار الواتساب */
-@keyframes wiggle {
-  0%, 88%, 100% { transform: rotate(0); }
-  91% { transform: rotate(-14deg); } 94% { transform: rotate(12deg); } 97% { transform: rotate(-8deg); }
-}
-.wa-fab svg { animation: wiggle 7s ease-in-out 4s infinite; }
 
 /* ---------- أداء: ظهور سريع لنص الرئيسية ---------- */
 @keyframes hero-slide { from { transform: translateY(14px); } to { transform: none; } }

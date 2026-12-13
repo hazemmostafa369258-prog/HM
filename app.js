@@ -144,7 +144,7 @@
 		C.projects.forEach(function (p) {
 			var card = el("article", "project-card");
 			var imgSrc = safeUrl(p.image, "image");
-			if (imgSrc) { var img = el("img", "project-card__img"); img.src = imgSrc; img.alt = L(p.title); img.loading = "lazy"; img.onerror = function () { img.remove(); }; card.appendChild(img); }
+			if (imgSrc) { var media = el("div", "project-card__media"), img = el("img", "project-card__img"); img.src = imgSrc; img.alt = L(p.title); img.loading = "lazy"; img.onerror = function () { media.remove(); }; media.appendChild(img); card.appendChild(media); }
 			var body = el("div", "project-card__body"), top = el("div", "project-card__top");
 			var prog = p.status === "in-progress", badge = el("span", "project-card__status", prog ? t("progress") : t("done"));
 			badge.dataset.state = prog ? "in-progress" : "done";
@@ -337,43 +337,6 @@
 		upd();
 	}
 
-	/* ---------- أشكال هندسية عائمة في الرئيسية ---------- */
-	function setupShapes() {
-		var hero = document.querySelector(".hero");
-		if (!hero || hero.querySelector(".shapes")) return;
-		var wrap = el("div", "shapes");
-		wrap.setAttribute("aria-hidden", "true");
-		for (var i = 1; i <= 3; i++) wrap.appendChild(el("span", "shape shape--" + i));
-		hero.appendChild(wrap);
-	}
-
-	/* ---------- نور الكروت + ميلة المشاريع (للماوس بس) ---------- */
-	function setupPointerFx() {
-		if (!window.matchMedia("(hover: hover)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-		var raf = 0, ev = null;
-		document.addEventListener("pointermove", function (e) {
-			ev = e;
-			if (raf) return;
-			raf = requestAnimationFrame(function () {
-				raf = 0;
-				if (!ev.target || !ev.target.closest) return;
-				var card = ev.target.closest(".skill-card, .project-card, .contact-link");
-				if (!card) return;
-				var r = card.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top;
-				card.style.setProperty("--mx", x + "px");
-				card.style.setProperty("--my", y + "px");
-				if (card.classList.contains("project-card")) {
-					card.style.setProperty("--rx", ((0.5 - y / r.height) * 6).toFixed(2) + "deg");
-					card.style.setProperty("--ry", ((x / r.width - 0.5) * 6).toFixed(2) + "deg");
-				}
-			});
-		}, { passive: true });
-		document.addEventListener("pointerout", function (e) {
-			var c = e.target && e.target.closest ? e.target.closest(".project-card") : null;
-			if (c && !c.contains(e.relatedTarget)) { c.style.removeProperty("--rx"); c.style.removeProperty("--ry"); }
-		});
-	}
-
 	/* ---------- حركة تبديل الوضع ---------- */
 	$("themeBtn").addEventListener("click", function () {
 		var b = this;
@@ -418,6 +381,6 @@
 
 	/* ---------- تشغيل ---------- */
 	$("year").textContent = new Date().getFullYear();
-	applyTheme(); applyLang(); setupSpy(); setupHeaderShadow(); setupShapes(); setupPointerFx(); setupMarquee();
+	applyTheme(); applyLang(); setupSpy(); setupHeaderShadow(); setupMarquee();
 	setInterval(tick, 1000);
 })();
