@@ -20,7 +20,7 @@
   if (!reduce && !doc.querySelector(".bg-dots")) {
     var dots = el("div", "bg-dots");
     dots.setAttribute("aria-hidden", "true");
-    for (var i = 0; i < 10; i++) dots.appendChild(el("i"));
+    for (var i = 0; i < 14; i++) dots.appendChild(el("i"));
     doc.body.insertBefore(dots, doc.body.firstChild);
   }
 
@@ -38,8 +38,19 @@
   if (!reduce && !hero.querySelector(".float-layer")) {
     var layer = el("div", "float-layer");
     layer.setAttribute("aria-hidden", "true");
-    for (var s = 1; s <= 8; s++) layer.appendChild(el("span", "fl fl--" + s));
+    for (var s = 1; s <= 12; s++) layer.appendChild(el("span", "fl fl--" + s));
     hero.insertBefore(layer, hero.firstChild);
+  }
+
+  /* ---------- مؤشر النزول المتحرك ---------- */
+  var heroInner = hero.querySelector(".hero__inner");
+  if (!reduce && heroInner && !hero.querySelector(".scroll-cue")) {
+    var cue = el("a", "scroll-cue");
+    cue.href = "#skills";
+    cue.tabIndex = -1;
+    cue.setAttribute("aria-hidden", "true");
+    cue.appendChild(el("span"));
+    heroInner.appendChild(cue);
   }
 
   /* ---------- شبكة Canvas خفيفة (ديسكتوب فقط) ---------- */
@@ -50,7 +61,7 @@
       cv.setAttribute("aria-hidden", "true");
       hero.insertBefore(cv, hero.firstChild);
 
-      var N = 26, pts = [], w = 0, h = 0, cx = 0, cy = 0, tx = 0, ty = 0;
+      var N = 34, pts = [], w = 0, h = 0, cx = 0, cy = 0, tx = 0, ty = 0;
       var mx = -999, my = -999, run = false, vis = true, last = 0, rt = 0;
       var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
@@ -92,13 +103,13 @@
             var q2 = pts[c];
             dd = Math.hypot(q1.px - q2.px, q1.py - q2.py);
             if (dd < 130) {
-              ctx.strokeStyle = "rgba(16,185,129," + ((1 - dd / 130) * 0.28 * Math.min(q1.z, q2.z)).toFixed(3) + ")";
+              ctx.strokeStyle = "rgba(16,185,129," + ((1 - dd / 130) * 0.42 * Math.min(q1.z, q2.z)).toFixed(3) + ")";
               ctx.beginPath(); ctx.moveTo(q1.px, q1.py); ctx.lineTo(q2.px, q2.py); ctx.stroke();
             }
           }
           dd = Math.hypot(q1.px - mx, q1.py - my);
           if (dd < 160) {
-            ctx.strokeStyle = "rgba(16,185,129," + ((1 - dd / 160) * 0.4).toFixed(3) + ")";
+            ctx.strokeStyle = "rgba(16,185,129," + ((1 - dd / 160) * 0.55).toFixed(3) + ")";
             ctx.beginPath(); ctx.moveTo(q1.px, q1.py); ctx.lineTo(mx, my); ctx.stroke();
           }
           ctx.fillStyle = "rgba(16,185,129," + (0.25 + q1.z * 0.45).toFixed(2) + ")";

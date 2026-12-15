@@ -264,3 +264,248 @@ html::before {
   .fl { opacity: .22; }
 }
 
+/* ============================================================
+   طبقة الحركة الواضحة (Vivid Motion)
+   حركة مستمرة ظاهرة + اسكرول سينمائي + 3D
+   ============================================================ */
+
+/* ---------- 1) خلفية أقوى وأسرع ---------- */
+html::before {
+  background:
+    radial-gradient(42% 38% at 18% 22%, rgba(16, 185, 129, .22), transparent 70%),
+    radial-gradient(38% 34% at 82% 72%, rgba(52, 211, 153, .16), transparent 70%),
+    radial-gradient(30% 28% at 60% 30%, rgba(45, 212, 191, .10), transparent 70%);
+  animation-duration: 16s;
+}
+
+/* ---------- 2) هيرو مثبّت سينمائي (Sticky) ---------- */
+.hero { min-height: 140vh; overflow: clip; }
+.hero__inner {
+  position: sticky;
+  top: calc(var(--header-h) + 8px);
+  min-height: calc(100vh - var(--header-h) - 16px);
+  align-content: center;
+}
+@supports (animation-timeline: view()) {
+  @keyframes side-zoom {
+    from { scale: 1; rotate: 0deg; }
+    to   { scale: .80; rotate: -3deg; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__side {
+      animation: hero-side-in 1.1s cubic-bezier(.16, 1, .3, 1) .2s both, side-zoom linear both;
+      animation-timeline: auto, --hero;
+      animation-range: normal, cover 42% cover 58%;
+    }
+  }
+}
+@keyframes hero-exit {
+  from { transform: perspective(1200px) translateY(0) scale(1) rotateX(0deg); opacity: 1; }
+  to   { transform: perspective(1200px) translateY(-140px) scale(.78) rotateX(14deg); opacity: 0; }
+}
+
+/* ---------- 3) هالة دوّارة حوالين الصورة (حركة مستمرة) ---------- */
+.hero__side { position: relative; }
+.hero__side::before {
+  content: ""; position: absolute; z-index: 0; top: -46px; left: 50%;
+  width: min(120vw, 470px); aspect-ratio: 1; translate: -50% 0;
+  border-radius: 50%; pointer-events: none;
+  background: conic-gradient(from 0deg,
+    transparent 0deg, rgba(16, 185, 129, .9) 70deg, transparent 145deg,
+    rgba(52, 211, 153, .65) 215deg, transparent 290deg, rgba(16, 185, 129, .9) 360deg);
+  filter: blur(36px); opacity: .55;
+  animation: aura-spin 10s linear infinite;
+}
+@keyframes aura-spin { to { transform: rotate(360deg); } }
+.hero__side .photo, .hero__side .status { position: relative; z-index: 2; }
+.orbit { z-index: 1; width: min(100%, 440px); top: -26px; }
+
+/* مدارات أوضح وألمع */
+.orbit__ring {
+  border-color: rgba(16, 185, 129, .55);
+  box-shadow: 0 0 34px rgba(16, 185, 129, .18), inset 0 0 34px rgba(16, 185, 129, .10);
+}
+.orbit__ring--2 { border-color: rgba(52, 211, 153, .45); }
+.orbit__ring--3 { border-color: rgba(16, 185, 129, .38); }
+.orbit__ring::after {
+  width: 12px; height: 12px; margin-left: -6px; top: -6px;
+  box-shadow: 0 0 22px 5px rgba(16, 185, 129, .9);
+}
+.orbit__ring--2::after { width: 9px; height: 9px; margin-left: -4.5px; top: -4.5px; }
+.orbit__ring--3::after { width: 7px; height: 7px; margin-left: -3.5px; top: -3.5px; opacity: .9; }
+.orbit__ring--1::before {
+  content: ""; position: absolute; bottom: -6px; left: 50%;
+  width: 10px; height: 10px; margin-left: -5px; border-radius: 50%;
+  background: var(--accent-text); box-shadow: 0 0 18px 4px rgba(52, 211, 153, .85);
+}
+
+/* ---------- 4) الاسم بلمعة متحركة مستمرة ---------- */
+.hero__name {
+  background: linear-gradient(100deg,
+    var(--text) 0%, var(--text) 28%, var(--accent-text) 46%, #6ee7b7 52%,
+    var(--accent-text) 58%, var(--text) 76%, var(--text) 100%);
+  background-size: 300% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent;
+  animation: name-shine 5s linear infinite;
+}
+.hero__text > .hero__name {
+  animation: hero-rise .95s cubic-bezier(.16, 1, .3, 1) both, name-shine 5s linear infinite;
+}
+.hero__name {
+  animation: hero-rise .95s cubic-bezier(.16, 1, .3, 1) both, name-shine 5s linear infinite;
+}
+@keyframes name-shine {
+  from { background-position: 100% 0; }
+  to   { background-position: -200% 0; }
+}
+
+/* ---------- 5) لمعة مستمرة على الزر الأخضر + نبض نقطة الحالة ---------- */
+.btn--primary::after {
+  inset: 0 auto 0 0; width: 45%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .65), transparent);
+  transform: translateX(-160%) skewX(-18deg);
+  animation: btn-shine 4s ease-in-out infinite;
+}
+@keyframes btn-shine {
+  0%, 55% { transform: translateX(-160%) skewX(-18deg); }
+  100%    { transform: translateX(360%) skewX(-18deg); }
+}
+.status__dot { position: relative; }
+.status[data-state="available"] .status__dot::after {
+  content: ""; position: absolute; inset: -4px; border-radius: 50%;
+  border: 2px solid var(--accent);
+  animation: dot-ping 1.8s ease-out infinite;
+}
+@keyframes dot-ping {
+  from { transform: scale(.6); opacity: .9; }
+  to   { transform: scale(2.6); opacity: 0; }
+}
+.brand__dot { position: relative; }
+.brand__dot::after {
+  content: ""; position: absolute; inset: -3px; border-radius: 50%;
+  border: 2px solid currentColor; opacity: 0;
+  animation: dot-ping 2.4s ease-out infinite;
+}
+
+/* ---------- 6) مؤشر النزول المتحرك ---------- */
+.scroll-cue {
+  position: absolute; left: 50%; bottom: 6px; translate: -50% 0;
+  width: 28px; height: 46px; border: 2px solid var(--accent); border-radius: 16px;
+  display: flex; justify-content: center; padding-top: 8px; z-index: 5;
+  opacity: .9; text-decoration: none;
+}
+.scroll-cue span {
+  width: 4px; height: 9px; border-radius: 2px; background: var(--accent);
+  animation: cue-drop 1.6s ease-in-out infinite;
+}
+@keyframes cue-drop {
+  0%   { transform: translateY(0); opacity: 1; }
+  70%  { transform: translateY(15px); opacity: 0; }
+  100% { transform: translateY(15px); opacity: 0; }
+}
+
+/* ---------- 7) أشكال عايمة أوضح وأكتر ---------- */
+.fl {
+  opacity: .58; border-width: 2px;
+  box-shadow: 0 0 18px rgba(16, 185, 129, .14);
+}
+@keyframes float-drift {
+  0%   { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  50%  { transform: translate3d(22px, -30px, 0) rotate(14deg) scale(1.08); }
+  100% { transform: translate3d(-18px, 24px, 0) rotate(-10deg) scale(.96); }
+}
+.fl--9  { width: 54px; height: 54px; border-radius: 50%; border-style: dashed; top: 52%; inset-inline-end: 26%; --t: 15s; --dl: -5s; opacity: .5; }
+.fl--10 { width: 14px; height: 14px; border: 0; border-radius: 4px; background: var(--accent-text); top: 34%; inset-inline-start: 44%; --t: 9s; --dl: -2s; box-shadow: 0 0 20px rgba(52, 211, 153, .9); }
+.fl--11 { width: 36px; height: 36px; border-radius: 8px; top: 82%; inset-inline-start: 72%; --t: 13s; --dl: -7s; }
+.fl--12 { width: 76px; height: 76px; border-radius: 24px; top: 20%; inset-inline-start: 22%; --t: 18s; --dl: -10s; opacity: .3; }
+
+/* جزيئات أكتر وألمع */
+.bg-dots i { background: var(--accent-text); box-shadow: 0 0 10px rgba(16, 185, 129, .55); }
+.bg-dots i:nth-child(11) { inset-inline-start: 12%; --s: 5px; --t: 19s; --dl: -8s;  --dx: 26px; }
+.bg-dots i:nth-child(12) { inset-inline-start: 33%; --s: 3px; --t: 26s; --dl: -3s;  --dx: -22px; }
+.bg-dots i:nth-child(13) { inset-inline-start: 66%; --s: 4px; --t: 21s; --dl: -15s; --dx: 20px; }
+.bg-dots i:nth-child(14) { inset-inline-start: 87%; --s: 5px; --t: 24s; --dl: -10s; --dx: -28px; }
+
+/* ---------- 8) عناوين الشبح أقوى وأوضح ---------- */
+.section__head::before {
+  inset-inline: -10px;
+  font-size: clamp(4rem, 15vw, 11rem);
+  -webkit-text-stroke: 2px rgba(16, 185, 129, .4);
+  filter: drop-shadow(0 0 14px rgba(16, 185, 129, .22));
+}
+@keyframes ghost-drift {
+  from { transform: translate3d(-110px, 40px, 0) rotate(-3deg); }
+  to   { transform: translate3d(110px, -40px, 0) rotate(3deg); }
+}
+
+/* ---------- 9) كروت المهارات: دخول 3D قوي مع الاسكرول + لفة مستمرة ---------- */
+@supports (animation-timeline: view()) {
+  @keyframes skill-in {
+    from { opacity: 0; transform: perspective(900px) translate3d(0, 120px, 0) rotateX(30deg) rotateY(-10deg) scale(.76); }
+    60%  { opacity: 1; }
+    to   { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .skill-card {
+      animation: skill-in linear both, card-swing linear both;
+      animation-timeline: view(), view();
+      animation-range: entry 0% cover 55%, entry 0% exit 100%;
+    }
+  }
+}
+
+/* ---------- 10) المشاريع: حركة أقوى ---------- */
+@keyframes card-lift {
+  from { translate: 0 140px; scale: .84; opacity: .2; }
+  55%  { opacity: 1; }
+  to   { translate: 0 0; scale: 1; opacity: 1; }
+}
+@keyframes media-in {
+  from { transform: perspective(1200px) rotateX(30deg) rotateY(-8deg) scale(.6) translateY(70px); opacity: .2; }
+  to   { transform: none; opacity: 1; }
+}
+@keyframes media-drift {
+  from { transform: scale(1.6) translateY(-6%); }
+  to   { transform: scale(1.03) translateY(4%); }
+}
+/* لو مشروع واحد بس: يبقى في النص وبحجم أكبر */
+.projects-grid:has(> .project-card:only-child) {
+  grid-template-columns: minmax(0, 780px); justify-content: center;
+}
+
+/* ---------- 11) روابط التواصل تدخل بشكل أوضح ---------- */
+.contact-link.reveal { transform: translate3d(0, 70px, 0) rotateX(20deg) scale(.9); }
+
+/* ---------- 12) الشريط الكبير أوضح وأعرض ---------- */
+.ribbon { padding-block: clamp(16px, 2.5vw, 28px); }
+.ribbon__track { gap: clamp(26px, 5vw, 70px); }
+.ribbon span {
+  font-size: clamp(2.2rem, 6.5vw, 5rem);
+  -webkit-text-stroke: 1.5px rgba(16, 185, 129, .7);
+}
+.ribbon i { font-size: 1.4rem; opacity: .85; }
+@keyframes ribbon-slide { from { transform: translateX(0); } to { transform: translateX(-60%); } }
+
+/* ---------- 13) شريط الأدوات المتحرك أسرع ---------- */
+.marquee__track { animation-duration: 22s; }
+.marquee__item { color: var(--text); }
+
+/* وقف الحركات المستمرة برّه الهيرو */
+.hero.is-paused .hero__side::before,
+.hero.is-paused .hero__name,
+.hero.is-paused .btn--primary::after,
+.hero.is-paused .status__dot::after,
+.hero.is-paused .scroll-cue span { animation-play-state: paused; }
+
+/* ---------- موبايل: أخف شوية مع الحفاظ على الوضوح ---------- */
+@media (max-width: 760px) {
+  .hero { min-height: 120vh; }
+  .hero__inner { top: calc(var(--header-h) + 4px); min-height: calc(100vh - var(--header-h) - 8px); }
+  .hero__side::before { width: min(120vw, 360px); filter: blur(28px); opacity: .5; }
+  .fl--9, .fl--12 { display: none; }
+  .section__head::before { -webkit-text-stroke-width: 1.5px; }
+  .ribbon span { -webkit-text-stroke-width: 1px; }
+  .scroll-cue { bottom: 2px; width: 24px; height: 40px; }
+}
+

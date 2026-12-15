@@ -308,8 +308,8 @@
 		}
 		document.querySelectorAll(".section__head, .skill-card, .project-card, .contact-link, .empty").forEach(function (n) {
 			if (n.dataset.seen) return;
-			/* كروت المشاريع عندها Scroll Timeline native، مش محتاجة reveal من JS */
-			if (n.classList.contains("project-card") && window.CSS && CSS.supports && CSS.supports("animation-timeline: view()")) return;
+			/* كروت المشاريع والمهارات عندها Scroll Timeline native، مش محتاجة reveal من JS */
+			if ((n.classList.contains("project-card") || n.classList.contains("skill-card")) && window.CSS && CSS.supports && CSS.supports("animation-timeline: view()")) return;
 			n.dataset.seen = "1";
 			var i = Array.prototype.indexOf.call(n.parentNode.children, n);
 			n.style.setProperty("--d", Math.min(i * 0.08, 0.4) + "s");
