@@ -85,7 +85,8 @@ h1, h2, h3, p { margin: 0; }
   height: var(--header-h);
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
 }
-.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.25rem; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.25rem; white-space: nowrap; min-width: 0; }
+.brand__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .brand__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
 .brand__dot[data-state="busy"] { background: var(--warn); }
 

@@ -265,13 +265,38 @@
   .term-grid { grid-template-columns: 1fr; }
   .terminal__body { height: 280px; }
 }
+/* الشريط العلوي: الاسم الإنجليزي الطويل ميتكسرش على سطرين */
+@media (max-width: 900px) {
+  .brand { font-size: 1.08rem; gap: 8px; }
+  .header.is-scrolled .brand { font-size: 1rem; }
+  .header__inner { gap: 12px; }
+  .nav { gap: 18px; }
+  .header__tools { gap: 8px; flex: none; }
+  .btn-chip { white-space: nowrap; }
+}
 @media (max-width: 760px) {
+  .brand { font-size: 1.05rem; }
+  .header.is-scrolled .brand { font-size: .98rem; }
   .cmd-trigger { display: none; } /* على الموبايل الدخول للوحة من زر التيرمينال */
   .ide { margin-top: 16px; }
   .ide__meta2 { display: none; }
   .cmdk { padding-top: 8vh; }
   .cmdk__foot { gap: 10px; }
   .cmdk__foot-end { margin-left: 0; }
+}
+@media (max-width: 380px) {
+  .brand { font-size: .95rem; gap: 6px; }
+  .header.is-scrolled .brand { font-size: .93rem; }
+}
+@media (max-width: 360px) {
+  .hero__name { font-size: clamp(1.95rem, 11vw, 2.6rem); }
+}
+@media (max-width: 340px) {
+  .header .container { width: calc(100% - 24px); }
+  .header__inner { gap: 8px; }
+  .brand { font-size: .9rem; gap: 0; }
+  .brand__dot { display: none; }
+  .btn-chip { padding-inline: 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
