@@ -12,10 +12,31 @@
 </head>
 <body>
   <main class="nf container">
-    <span class="nf__code" aria-hidden="true">404</span>
-    <h1>الصفحة مش موجودة</h1>
-    <p>الرابط غلط أو الصفحة اتنقلت. تقدر ترجع للرئيسية وتكمّل التصفّح من هناك.</p>
-    <a class="btn btn--primary" href="/">الرئيسية</a>
+    <div class="nf__card">
+      <div class="nf__bar">
+        <span class="nf__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>hazem@portfolio: ~/404</span>
+        <span class="nf__badge">exit 404</span>
+      </div>
+      <div class="nf__grid">
+        <div class="nf__main">
+          <div class="nf__ico" aria-hidden="true">!</div>
+          <h1 class="nf__title">Uncaught <span>Error</span>: 404 — PageNotFound</h1>
+          <p class="nf__sub">at GET /this-page-does-not-exist (0x404)</p>
+          <div class="nf__trace" aria-label="Stack trace">
+            <div><span class="at">at</span> <span class="fn">Router.resolve</span> (<span class="loc">/router.ts</span>:<span class="line">42</span>:<span class="line">13</span>)</div>
+            <div><span class="at">at</span> <span class="fn">App.navigate</span> (<span class="loc">/app.tsx</span>:<span class="line">118</span>:<span class="line">7</span>)</div>
+            <div><span class="at">at</span> <span class="fn">Window.onClick</span> (<span class="loc">/dom.ts</span>:<span class="line">9</span>:<span class="line">3</span>)</div>
+            <div><span class="at">at</span> <span class="fn">HTMLAnchorElement.dispatch</span> (<span class="loc">&lt;anonymous&gt;</span>:<span class="line">1</span>:<span class="line">1</span>)</div>
+          </div>
+        </div>
+        <div class="nf__side">
+          <p>الصفحة اللي بتدور عليها مش موجودة — بس الكود شغال والطريق للرئيسية قدامك.</p>
+          <a class="btn btn--primary nf__btn" href="/">cd ~/home</a>
+          <span class="nf__hint">$ exit code: <b>404</b> · dev humor ✓</span>
+        </div>
+      </div>
+    </div>
   </main>
 </body>
 </html>

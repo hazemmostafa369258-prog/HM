@@ -19,7 +19,18 @@
 			projects_title: "المشاريع والأعمال", projects_sub: "نماذج من اللي اشتغلت عليه.", projects_empty: "المشاريع هتتضاف قريباً.",
 			contact_title: "تواصل معي", back_top: "للأعلى ↑",
 			done: "منتهي", progress: "قيد التنفيذ", live: "المعاينة", repo: "الكود", unit: "ي",
-			whatsapp: "واتساب", email: "البريد الإلكتروني", copy: "نسخ", copied: "تم النسخ"
+			whatsapp: "واتساب", email: "البريد الإلكتروني", copy: "نسخ", copied: "تم النسخ",
+			term_title: "التيرمينال", term_sub: "أوامر سريعة تجيب لك اللي محتاجه في ثانية.",
+			term_try: "جرّب بنفسك", term_try_p: "دوس على أي أمر وشوف النتيجة فورًا — أو اكتبه بنفسك.",
+			term_keys: "اختصارات سريعة", term_keys_p: "افتح لوحة الأوامر من أي مكان في الصفحة.",
+			term_ph: "اكتب أمر… (help)",
+			term_help: "الأوامر: help · whoami · skills · projects · contact · sudo hire-me · theme · clear",
+			term_unknown: "أمر غير معروف — جرّب: help",
+			term_opening: "بفتح واتساب…",
+			term_no_contact: "رابط التواصل مش متضاف.",
+			term_theme_switched: "تم تبديل الوضع",
+			cmd_group: "أوامر", cmd_nav: "تنقّل", cmd_select: "اختيار", cmd_close: "إغلاق", cmd_open: "فتح",
+			cmd_ph: "اكتب أمر… مثال: hire", cmd_empty: "مفيش نتائج"
 		},
 		en: {
 			skip: "Skip to content", nav_home: "Home", nav_skills: "Skills", nav_projects: "Projects", nav_contact: "Contact",
@@ -28,7 +39,18 @@
 			projects_title: "Projects & Work", projects_sub: "Selected things I've built.", projects_empty: "Projects coming soon.",
 			contact_title: "Contact me", back_top: "Back to top ↑",
 			done: "Completed", progress: "In progress", live: "Live demo", repo: "Source", unit: "d",
-			whatsapp: "WhatsApp", email: "Email", copy: "Copy", copied: "Copied"
+			whatsapp: "WhatsApp", email: "Email", copy: "Copy", copied: "Copied",
+			term_title: "Terminal", term_sub: "Quick commands that get you what you need in a second.",
+			term_try: "Try it", term_try_p: "Click any command and see the result instantly — or type it yourself.",
+			term_keys: "Quick shortcuts", term_keys_p: "Open the command palette from anywhere on the page.",
+			term_ph: "Type a command… (help)",
+			term_help: "Commands: help · whoami · skills · projects · contact · sudo hire-me · theme · clear",
+			term_unknown: "Unknown command — try: help",
+			term_opening: "Opening WhatsApp…",
+			term_no_contact: "Contact link is not configured.",
+			term_theme_switched: "Theme toggled",
+			cmd_group: "Commands", cmd_nav: "Navigate", cmd_select: "Select", cmd_close: "Close", cmd_open: "Open",
+			cmd_ph: "Type a command… e.g. hire", cmd_empty: "No results"
 		}
 	};
 
@@ -175,21 +197,23 @@
 		if (key === "email") return url.replace(/^mailto:/i, "").split("?")[0];
 		return url.replace(/^https?:\/\/(www\.)?/i, "").replace(/\/$/, "");
 	}
-	function copyEmail(value, btn) {
-		function done() {
-			btn.textContent = t("copied");
-			setTimeout(function () { btn.textContent = t("copy"); }, 1600);
-		}
+	function copyText(value, cb) {
 		function fallback() {
 			var ta = el("textarea"); ta.value = value; ta.setAttribute("readonly", "");
 			ta.style.cssText = "position:fixed;opacity:0;pointer-events:none";
 			document.body.appendChild(ta); ta.select();
-			try { document.execCommand("copy"); done(); } catch (e) {}
+			try { document.execCommand("copy"); if (cb) cb(true); } catch (e) {}
 			ta.remove();
 		}
 		if (navigator.clipboard && navigator.clipboard.writeText) {
-			navigator.clipboard.writeText(value).then(done).catch(fallback);
+			navigator.clipboard.writeText(value).then(function () { if (cb) cb(true); }).catch(fallback);
 		} else fallback();
+	}
+	function copyEmail(value, btn) {
+		copyText(value, function () {
+			btn.textContent = t("copied");
+			setTimeout(function () { btn.textContent = t("copy"); }, 1600);
+		});
 	}
 	function renderContactLinks() {
 		var box = $("contactLinks"); box.textContent = "";
@@ -241,9 +265,11 @@
 		$("langBtn").setAttribute("aria-label", lang === "ar" ? "Switch to English (EN)" : "التبديل إلى العربية (AR)");
 		document.querySelector(".brand").setAttribute("aria-label", L(C.profile.name) + " — " + t("nav_home"));
 		document.querySelectorAll("[data-i18n]").forEach(function (n) { n.textContent = t(n.getAttribute("data-i18n")); });
+		document.querySelectorAll("[data-i18n-ph]").forEach(function (n) { n.setAttribute("placeholder", t(n.getAttribute("data-i18n-ph"))); });
 		document.querySelectorAll("[data-bind]").forEach(function (n) { n.textContent = L(C.profile[n.getAttribute("data-bind")]); });
 		timers = [];
 		renderStatus(); renderPhoto(); renderSkills(); renderProjects(); renderContactLinks(); renderSEO(); tick(); setupHeadings(); setupReveal(); renderFab();
+		if (palReady) renderPalette();
 	}
 	function applyTheme() {
 		root.setAttribute("data-theme", theme);
@@ -429,8 +455,196 @@
 		hero.insertAdjacentElement("afterend", wrap);
 	}
 
+	/* ---------- التيرمينال التفاعلي ---------- */
+	function termEcho(cmd) {
+		var d = el("div", "tl");
+		d.appendChild(el("span", "tl-p", "$"));
+		d.appendChild(document.createTextNode(" "));
+		d.appendChild(el("span", "tl-cmd", cmd));
+		return d;
+	}
+	function termLine(parts) {
+		var d = el("div", "tl-out");
+		if (typeof parts === "string") { d.textContent = parts; return d; }
+		parts.forEach(function (p) { d.appendChild(el("span", p[0], p[1])); });
+		return d;
+	}
+	function runTerm(raw) {
+		var box = $("termOut"); if (!box) return;
+		var cmd = raw.trim().replace(/^\$\s*/, "");
+		if (!cmd) return;
+		if (/^(clear|cls)$/i.test(cmd)) { box.textContent = ""; return; }
+		box.appendChild(termEcho(cmd));
+		var low = cmd.toLowerCase().replace(/\s+/g, " "), lines = [];
+		if (low === "help" || low === "?") {
+			lines.push([["tl-ok", t("term_help")]]);
+		} else if (low === "whoami") {
+			lines.push([["tl-ok", L(C.profile.name) + " — " + L(C.profile.title)]]);
+		} else if (low === "skills" || low === "cat skills.json" || low === "ls") {
+			lines.push([["tl-val", C.skills.map(function (s) { return s.name; }).join(" · ")]]);
+		} else if (low === "projects" || low === "ls projects") {
+			if (!C.projects.length) lines.push([["tl-dim", t("projects_empty")]]);
+			C.projects.forEach(function (p) { lines.push([["tl-ok", p.status === "in-progress" ? "… " : "✓ "], ["tl-val", L(p.title)]]); });
+		} else if (low === "contact") {
+			["whatsapp", "email", "linkedin"].forEach(function (k) {
+				var url = safeUrl(C.links[k], k === "email" ? "mailto" : "link"); if (!url) return;
+				lines.push([["tl-key", k], ["tl-dim", "  " + shown(k, url)]]);
+			});
+			if (!lines.length) lines.push([["tl-err", t("term_no_contact")]]);
+		} else if (low === "hire" || low === "sudo hire-me") {
+			var wa = safeUrl(C.links.whatsapp, "link");
+			if (wa) {
+				lines.push([["tl-ok", t("term_opening")]]);
+				setTimeout(function () { window.open(wa, "_blank", "noopener,noreferrer"); }, 220);
+			} else lines.push([["tl-err", t("term_no_contact")]]);
+		} else if (low === "theme" || low === "dark" || low === "light") {
+			$("themeBtn").click();
+			lines.push([["tl-ok", t("term_theme_switched")]]);
+		} else if (low === "lang" || low === "language") {
+			$("langBtn").click();
+		} else {
+			lines.push([["tl-err", t("term_unknown")]]);
+		}
+		lines.forEach(function (l) { box.appendChild(termLine(l)); });
+		box.scrollTop = box.scrollHeight;
+	}
+	function setupTerminal() {
+		var form = $("termForm"), input = $("termInput");
+		if (!form || !input) return;
+		form.addEventListener("submit", function (e) {
+			e.preventDefault();
+			var v = input.value; input.value = "";
+			runTerm(v);
+		});
+		document.querySelectorAll("[data-cmd]").forEach(function (btn) {
+			btn.addEventListener("click", function () { runTerm(btn.getAttribute("data-cmd")); });
+		});
+	}
+
+	/* ---------- لوحة الأوامر (Ctrl + K) ---------- */
+	var PAL = [
+		{ id: "hire", icon: "⚡", cmd: "sudo hire-me", sub: { ar: "تواصل معي عبر واتساب", en: "Message me on WhatsApp" }, keys: "hire whatsapp contact تواصل واتساب" },
+		{ id: "projects", icon: "▤", cmd: "open projects", sub: { ar: "استعرض المشاريع", en: "Browse projects" }, keys: "projects work open مشاريع أعمال" },
+		{ id: "skills", icon: "{ }", cmd: "cat skills.json", sub: { ar: "المهارات والتقنيات", en: "Skills & technologies" }, keys: "skills cat json مهارات تقنيات" },
+		{ id: "terminal", icon: ">_", cmd: "open terminal", sub: { ar: "جرّب التيرمينال", en: "Try the terminal" }, keys: "terminal shell cli تيرمينال" },
+		{ id: "email", icon: "@", cmd: "copy email", sub: { ar: "انسخ البريد الإلكتروني", en: "Copy my email address" }, keys: "email copy mail نسخ بريد" },
+		{ id: "theme", icon: "◐", cmd: "toggle theme", sub: { ar: "الوضع الليلي / الفاتح", en: "Dark / light mode" }, keys: "theme dark light وضع ليلي فاتح" }
+	];
+	var palReady = false, palFiltered = [], palIdx = 0, palLastFocus = null;
+	function toast(msg) {
+		var n = document.querySelector(".toast");
+		if (!n) { n = el("div", "toast"); n.setAttribute("role", "status"); n.setAttribute("aria-live", "polite"); document.body.appendChild(n); }
+		n.textContent = msg; n.classList.add("is-on");
+		clearTimeout(n._t); n._t = setTimeout(function () { n.classList.remove("is-on"); }, 1800);
+	}
+	function scrollToSection(id) {
+		var n = $(id); if (!n) return;
+		n.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+	}
+	function runAction(id) {
+		if (id === "hire") {
+			var wa = safeUrl(C.links.whatsapp, "link");
+			if (wa) window.open(wa, "_blank", "noopener,noreferrer");
+			else scrollToSection("contact");
+		} else if (id === "projects") scrollToSection("projects");
+		else if (id === "skills") scrollToSection("skills");
+		else if (id === "terminal") {
+			scrollToSection("terminal");
+			var ti = $("termInput"); if (ti) setTimeout(function () { try { ti.focus({ preventScroll: true }); } catch (e) { ti.focus(); } }, 450);
+		} else if (id === "email") {
+			var mail = safeUrl(C.links.email, "mailto").replace(/^mailto:/i, "").split("?")[0];
+			if (mail) copyText(mail, function () { toast(t("copied")); });
+		} else if (id === "theme") $("themeBtn").click();
+	}
+	function filteredPal() {
+		var q = ($("cmdkInput").value || "").trim().toLowerCase();
+		if (!q) return PAL.slice();
+		var words = q.split(/\s+/);
+		return PAL.filter(function (it) {
+			var hay = (it.cmd + " " + it.sub.ar + " " + it.sub.en + " " + it.keys).toLowerCase();
+			return words.every(function (w) { return hay.indexOf(w) > -1; });
+		});
+	}
+	function renderPalette() {
+		var list = $("cmdkList"); if (!list) return;
+		palFiltered = filteredPal();
+		if (palIdx >= palFiltered.length) palIdx = Math.max(0, palFiltered.length - 1);
+		list.textContent = "";
+		if (!palFiltered.length) { list.appendChild(el("div", "cmdk__empty", t("cmd_empty"))); return; }
+		palFiltered.forEach(function (it, i) {
+			var on = i === palIdx;
+			var b = el("button", "cmdk__item" + (on ? " is-sel" : ""));
+			b.type = "button"; b.setAttribute("role", "option"); b.dataset.idx = i;
+			b.setAttribute("aria-selected", on ? "true" : "false");
+			b.appendChild(el("span", "cmdk__ico", it.icon));
+			var tx = el("span"), ttl = el("span", "cmdk__txt", it.cmd);
+			ttl.dir = "ltr";
+			tx.appendChild(ttl); tx.appendChild(el("span", "cmdk__sub", L(it.sub)));
+			b.appendChild(tx); b.appendChild(el("span", "cmdk__enter", "↵"));
+			list.appendChild(b);
+		});
+	}
+	function palSelect(i, scroll) {
+		if (!palFiltered.length) return;
+		palIdx = (i + palFiltered.length) % palFiltered.length;
+		var items = $("cmdkList").querySelectorAll(".cmdk__item");
+		items.forEach(function (n, k) {
+			var on = k === palIdx;
+			n.classList.toggle("is-sel", on); n.setAttribute("aria-selected", on ? "true" : "false");
+		});
+		if (scroll && items[palIdx]) items[palIdx].scrollIntoView({ block: "nearest" });
+	}
+	function openPalette() {
+		var box = $("cmdk"); if (!palReady || !box || !box.hidden) return;
+		palLastFocus = document.activeElement;
+		box.hidden = false;
+		var inp = $("cmdkInput"); inp.value = ""; palIdx = 0; renderPalette();
+		setTimeout(function () { inp.focus(); }, 20);
+	}
+	function closePalette() {
+		var box = $("cmdk"); if (!box || box.hidden) return;
+		box.hidden = true;
+		if (palLastFocus && palLastFocus.focus) {
+			try { palLastFocus.focus({ preventScroll: true }); } catch (e) { palLastFocus.focus(); }
+		}
+		palLastFocus = null;
+	}
+	function pickPalette(i) {
+		var pick = palFiltered[i]; if (!pick) return;
+		closePalette(); runAction(pick.id);
+	}
+	function setupPalette() {
+		var box = $("cmdk"), inp = $("cmdkInput"), list = $("cmdkList"), btn = $("cmdBtn");
+		if (!box || !inp || !list) return;
+		palReady = true;
+		renderPalette();
+		if (btn) btn.addEventListener("click", openPalette);
+		inp.addEventListener("input", function () { palIdx = 0; renderPalette(); });
+		list.addEventListener("click", function (e) {
+			var it = e.target.closest ? e.target.closest(".cmdk__item") : null;
+			if (it) pickPalette(parseInt(it.dataset.idx, 10));
+		});
+		box.addEventListener("click", function (e) {
+			if (e.target.closest && e.target.closest("[data-cmdk-close]")) closePalette();
+		});
+		document.querySelectorAll("[data-cmdk-open]").forEach(function (n) { n.addEventListener("click", openPalette); });
+		document.addEventListener("keydown", function (e) {
+			if ((e.ctrlKey || e.metaKey) && (e.key === "k" || e.key === "K")) {
+				e.preventDefault();
+				if (box.hidden) openPalette(); else closePalette();
+				return;
+			}
+			if (box.hidden) return;
+			if (e.key === "Escape") { e.preventDefault(); closePalette(); }
+			else if (e.key === "ArrowDown") { e.preventDefault(); palSelect(palIdx + 1, true); }
+			else if (e.key === "ArrowUp") { e.preventDefault(); palSelect(palIdx - 1, true); }
+			else if (e.key === "Enter" && document.activeElement === inp) { e.preventDefault(); pickPalette(palIdx); }
+			else if (e.key === "Tab") { e.preventDefault(); inp.focus(); }
+		}, true);
+	}
+
 	/* ---------- تشغيل ---------- */
 	$("year").textContent = new Date().getFullYear();
-	applyTheme(); applyLang(); setupSpy(); setupHeaderShadow(); setupPointerFx(); setupMarquee();
+	applyTheme(); setupTerminal(); setupPalette(); applyLang(); setupSpy(); setupHeaderShadow(); setupPointerFx(); setupMarquee();
 	setInterval(tick, 1000);
 })();
