@@ -13,14 +13,14 @@
 	/* ---------- نصوص الواجهة ---------- */
 	var T = {
 		ar: {
-			skip: "تخطّي إلى المحتوى", nav_home: "الرئيسية", nav_skills: "المهارات", nav_projects: "المشاريع", nav_contact: "تواصل معي",
+			skip: "تخطّي إلى المحتوى", nav_home: "الرئيسية", nav_skills: "المهارات", nav_projects: "المشاريع", nav_terminal: "التيرمينال", nav_contact: "تواصل معي",
 			cta_contact: "تواصل معي مباشرة", cta_projects: "استعراض المشاريع",
 			skills_title: "المهارات والتقنيات", skills_sub: "الأدوات واللغات اللي بشتغل بيها.",
 			projects_title: "المشاريع والأعمال", projects_sub: "نماذج من اللي اشتغلت عليه.", projects_empty: "المشاريع هتتضاف قريباً.",
 			contact_title: "تواصل معي", back_top: "للأعلى ↑",
 			done: "منتهي", progress: "قيد التنفيذ", live: "المعاينة", repo: "الكود", unit: "ي",
 			whatsapp: "واتساب", email: "البريد الإلكتروني", copy: "نسخ", copied: "تم النسخ",
-			term_title: "التيرمينال", term_sub: "أوامر سريعة تجيب لك اللي محتاجه في ثانية.",
+			term_title: "وضع المطوّر", term_sub: "لو من مزاجك تكتشف بنفسك — التيرمينال تحت أمرك.",
 			term_try: "جرّب بنفسك", term_try_p: "دوس على أي أمر وشوف النتيجة فورًا — أو اكتبه بنفسك.",
 			term_keys: "اختصارات سريعة", term_keys_p: "افتح لوحة الأوامر من أي مكان في الصفحة.",
 			term_ph: "اكتب أمر… (help)",
@@ -30,17 +30,48 @@
 			term_no_contact: "رابط التواصل مش متضاف.",
 			term_theme_switched: "تم تبديل الوضع",
 			cmd_group: "أوامر", cmd_nav: "تنقّل", cmd_select: "اختيار", cmd_close: "إغلاق", cmd_open: "فتح",
-			cmd_ph: "اكتب أمر… مثال: hire", cmd_empty: "مفيش نتائج"
+			cmd_ph: "اكتب أمر… مثال: hire", cmd_empty: "مفيش نتائج",
+			hero_st_eyebrow: "ليس مجرد بورتفوليو",
+			hero_big_a: "كود يُكتب بهدوء.",
+			hero_big_b: "تجربة تُحس كالسحر.",
+			hero_st_sub: "Full-Stack · UI/UX · Performance",
+			idea_chapter: "المبدأ",
+			idea_line1: "التقنية لما تتحس إنها",
+			idea_em: "بديهية.",
+			idea_line2: "وقتها بتبقى سحر.",
+			idea_text: "من أول ضغطة زر لآخر تفصيلة في الأداء — كل سطر كود وكل حركة ليها سبب: تجربة سريعة، واضحة، ومريحة.",
+			p1_title: "تجربة أولًا", p1_desc: "تصميم نظيف وواضح، بيفهم المستخدم من غير ما يفكّر.",
+			p2_title: "أداء محسوب", p2_desc: "سرعة حقيقية وإحساس فوري — مش مجرد أرقام في تقرير.",
+			p3_title: "كود قابل للتوسع", p3_desc: "أساس منظم يسهل تطويره وتوسيعه مع نمو المشروع.",
+			skills_chapter: "01 — الترسانة",
+			projects_chapter: "02 — مختارات",
+			highlights_kicker: "داخل المشروع",
+			highlights_title: "تفاصيل بتفرق.",
+			hl1_title: "تصميم يفهم المستخدم", hl1_desc: "واجهة وتجربة تسوق واضحة بتخلّي اختيار العطر أسهل وأمتع.",
+			hl2_title: "أداء بلا انتظار", hl2_desc: "تحسين السرعة وتجربة التصفح عشان كل نقرة تحس إنها فورية.",
+			hl3_title: "رحلة تسوق متكاملة", hl3_desc: "من استكشاف المنتجات لحد إتمام الشراء — تجربة سلسة على كل المقاسات.",
+			process_chapter: "03 — الطريقة",
+			process_title: "من الفكرة للإطلاق.",
+			process_sub: "أربع خطوات واضحة، من غير تعقيد.",
+			step1_title: "الفكرة", step1_desc: "أبدأ بفهم المشكلة والهدف: مين المستخدم وإيه اللي محتاجه فعلًا؟ وبعدها برسم خطة واضحة قبل أول سطر كود.",
+			step2_title: "التصميم", step2_desc: "واجهة نظيفة وبديهية وتسلسل بصري مرتاح — تفاصيل صغيرة بتخلي التجربة تحس إنها طبيعية من أول نظرة.",
+			step3_title: "البناء", step3_desc: "كود منظم وقابل للتوسع، مكوّنات قابلة لإعادة الاستخدام، وأداء محسوب من البداية مش حل بعدين.",
+			step4_title: "الإطلاق", step4_desc: "اختبار على كل المقاسات، تحسين سرعة حقيقي، ثم متابعة وتطوير مستمر بعد النشر.",
+			term_chapter: "04 — وضع المطوّر",
+			contact_chapter: "05 — لنبدأ",
+			contact_title: "خلينا نبني حاجة استثنائية.",
+			contact_lead: "عندك فكرة أو مشروع؟ ابعت رسالة وهرد عليك في أسرع وقت.",
+			role_frontend: "الواجهة", role_framework: "إطار عمل", role_backend: "الخلفية", role_cms: "إدارة محتوى", role_tech: "تقنية"
 		},
 		en: {
-			skip: "Skip to content", nav_home: "Home", nav_skills: "Skills", nav_projects: "Projects", nav_contact: "Contact",
+			skip: "Skip to content", nav_home: "Home", nav_skills: "Skills", nav_projects: "Projects", nav_terminal: "Terminal", nav_contact: "Contact",
 			cta_contact: "Contact me directly", cta_projects: "View projects",
 			skills_title: "Skills & Technologies", skills_sub: "The tools and languages I work with.",
 			projects_title: "Projects & Work", projects_sub: "Selected things I've built.", projects_empty: "Projects coming soon.",
 			contact_title: "Contact me", back_top: "Back to top ↑",
 			done: "Completed", progress: "In progress", live: "Live demo", repo: "Source", unit: "d",
 			whatsapp: "WhatsApp", email: "Email", copy: "Copy", copied: "Copied",
-			term_title: "Terminal", term_sub: "Quick commands that get you what you need in a second.",
+			term_title: "Developer mode", term_sub: "Prefer to explore on your own? The terminal is all yours.",
 			term_try: "Try it", term_try_p: "Click any command and see the result instantly — or type it yourself.",
 			term_keys: "Quick shortcuts", term_keys_p: "Open the command palette from anywhere on the page.",
 			term_ph: "Type a command… (help)",
@@ -50,7 +81,38 @@
 			term_no_contact: "Contact link is not configured.",
 			term_theme_switched: "Theme toggled",
 			cmd_group: "Commands", cmd_nav: "Navigate", cmd_select: "Select", cmd_close: "Close", cmd_open: "Open",
-			cmd_ph: "Type a command… e.g. hire", cmd_empty: "No results"
+			cmd_ph: "Type a command… e.g. hire", cmd_empty: "No results",
+			hero_st_eyebrow: "Not just a portfolio",
+			hero_big_a: "Code written calmly.",
+			hero_big_b: "An experience that feels like magic.",
+			hero_st_sub: "Full-Stack · UI/UX · Performance",
+			idea_chapter: "The mindset",
+			idea_line1: "When technology feels",
+			idea_em: "effortless.",
+			idea_line2: "It becomes magic.",
+			idea_text: "From the first tap to the last performance detail — every line of code and every motion has a reason: fast, clear, and effortless.",
+			p1_title: "Experience first", p1_desc: "Clean, clear design that users understand without thinking.",
+			p2_title: "Performance by default", p2_desc: "Real speed and an instant feel — not just numbers in a report.",
+			p3_title: "Built to scale", p3_desc: "A tidy foundation that grows easily with the product.",
+			skills_chapter: "01 — The stack",
+			projects_chapter: "02 — Selected work",
+			highlights_kicker: "Inside the project",
+			highlights_title: "Details that matter.",
+			hl1_title: "Design that understands", hl1_desc: "A clear shopping UI/UX that makes discovering a fragrance easier and more enjoyable.",
+			hl2_title: "Performance without waiting", hl2_desc: "Speed and browsing optimizations so every click feels instant.",
+			hl3_title: "A seamless journey", hl3_desc: "From product discovery to checkout — smooth across every screen size.",
+			process_chapter: "03 — The process",
+			process_title: "From idea to launch.",
+			process_sub: "Four clear steps. No noise.",
+			step1_title: "The idea", step1_desc: "I start by understanding the problem and the goal: who is the user, and what do they really need? Then I map a clear plan before the first line of code.",
+			step2_title: "The design", step2_desc: "A clean, intuitive interface and comfortable visual rhythm — small details that make the experience feel natural at first glance.",
+			step3_title: "The build", step3_desc: "Organized, scalable code, reusable components, and performance engineered from day one — not patched later.",
+			step4_title: "The launch", step4_desc: "Testing on every screen, real speed optimization, then ongoing care and iteration after shipping.",
+			term_chapter: "04 — Developer mode",
+			contact_chapter: "05 — Let's talk",
+			contact_title: "Let's build something extraordinary.",
+			contact_lead: "Have an idea or a project? Send a message and I'll get back to you soon.",
+			role_frontend: "Frontend", role_framework: "Framework", role_backend: "Backend", role_cms: "CMS", role_tech: "Tech"
 		}
 	};
 
@@ -141,47 +203,84 @@
 	}
 
 	/* ---------- المهارات ---------- */
+	var SKILL_ROLES = { "html": "role_frontend", "javascript": "role_frontend", "typescript": "role_frontend", "next.js": "role_framework", "react": "role_frontend", "python": "role_backend", "wordpress": "role_cms", "php": "role_backend" };
 	function renderSkills() {
-		var g = $("skillsGrid"); g.textContent = "";
-		C.skills.forEach(function (s) {
-			var card = el("article", "skill-card"), ic = el("div", "skill-card__icon"), img = el("img", s.darkInvert ? "invert-dark" : "");
-			var icon = safeUrl(s.icon, "image");
+		var g = $("skillsTrack"); if (!g) return;
+		g.textContent = "";
+		C.skills.forEach(function (s, i) {
+			var card = el("article", "skill-panel"), icon = safeUrl(s.icon, "image");
+			if (icon) {
+				var gh = el("img", "skill-panel__ghost" + (s.darkInvert ? " invert-dark" : ""));
+				gh.src = icon; gh.alt = ""; gh.loading = "lazy"; gh.width = 260; gh.height = 260;
+				card.appendChild(gh);
+			}
+			var top = el("div", "skill-panel__top");
+			top.appendChild(el("span", "skill-panel__num", (i < 9 ? "0" : "") + (i + 1)));
+			top.appendChild(el("span", "skill-panel__role", t(SKILL_ROLES[s.name.toLowerCase()] || "role_tech")));
+			card.appendChild(top);
+			var ic = el("div", "skill-card__icon"), img = el("img", s.darkInvert ? "invert-dark" : "");
 			if (icon) { iconFallback(img); img.src = icon; } else { img.style.visibility = "hidden"; }
-			img.alt = s.name; img.loading = "lazy"; img.width = 40; img.height = 40;
-			ic.appendChild(img);
-			card.appendChild(ic); card.appendChild(el("h3", "skill-card__name", s.name)); card.appendChild(el("p", "skill-card__desc", L(s.desc)));
+			img.alt = s.name; img.loading = "lazy"; img.width = 48; img.height = 48;
+			ic.appendChild(img); card.appendChild(ic);
+			card.appendChild(el("h3", "skill-panel__name skill-card__name", s.name));
+			card.appendChild(el("p", "skill-panel__desc skill-card__desc", L(s.desc)));
 			g.appendChild(card);
 		});
 	}
 
 	/* ---------- المشاريع ---------- */
-	function link(href, text) {
+	function link(href, text, cls) {
 		var safe = safeUrl(href, "link");
 		if (!safe) return null;
-		var a = el("a", "", text); a.href = safe; a.target = "_blank"; a.rel = "noopener noreferrer"; return a;
+		var a = el("a", cls || "", text); a.href = safe; a.target = "_blank"; a.rel = "noopener noreferrer"; return a;
 	}
 	function renderProjects() {
 		var g = $("projectsGrid"); g.textContent = "";
 		$("projectsEmpty").hidden = C.projects.length > 0;
-		C.projects.forEach(function (p) {
-			var card = el("article", "project-card");
+		var hl = $("workHighlights"); if (hl) hl.hidden = C.projects.length === 0;
+		C.projects.forEach(function (p, idx) {
+			var card = el("article", "showcase");
 			var imgSrc = safeUrl(p.image, "image");
-			if (imgSrc) { var media = el("div", "project-card__media"), img = el("img", "project-card__img"); img.src = imgSrc; img.alt = L(p.title); img.loading = "lazy"; img.onerror = function () { media.remove(); }; media.appendChild(img); card.appendChild(media); }
-			var body = el("div", "project-card__body"), top = el("div", "project-card__top");
-			var prog = p.status === "in-progress", badge = el("span", "project-card__status", prog ? t("progress") : t("done"));
+			var liveUrl = p.links && safeUrl(p.links.live, "link");
+			var host = liveUrl ? liveUrl.replace(/^https?:\/\/(www\.)?/i, "").replace(/\/.*$/, "") : "";
+			var sticky = el("div", "showcase__sticky"), frame = el("div", "showcase__frame");
+			var chrome = el("div", "showcase__chrome"), dots = el("span", "ide__dots");
+			for (var d = 0; d < 3; d++) dots.appendChild(el("i"));
+			chrome.appendChild(dots);
+			chrome.appendChild(el("span", "showcase__url", host || "preview"));
+			chrome.appendChild(el("span", "showcase__chrome-dot"));
+			frame.appendChild(chrome);
+			var media = el("div", "showcase__media");
+			if (imgSrc) {
+				var img = el("img", "showcase__img"); img.src = imgSrc; img.alt = L(p.title); img.loading = "lazy";
+				img.onerror = function () { img.remove(); media.classList.add("is-empty"); };
+				media.appendChild(img);
+			} else media.classList.add("is-empty");
+			if (!imgSrc) media.appendChild(el("span", "showcase__ph", "< />"));
+			frame.appendChild(media); sticky.appendChild(frame); card.appendChild(sticky);
+
+			var info = el("div", "showcase__info");
+			info.appendChild(el("span", "showcase__index", "FEATURED — " + (idx < 9 ? "0" : "") + (idx + 1)));
+			var prog = p.status === "in-progress", badge = el("span", "showcase__status", prog ? t("progress") : t("done"));
 			badge.dataset.state = prog ? "in-progress" : "done";
-			top.appendChild(el("h3", "project-card__title", L(p.title))); top.appendChild(badge);
-			body.appendChild(top); body.appendChild(el("p", "project-card__desc", L(p.description)));
-			if (p.tech && p.tech.length) { var tech = el("div", "project-card__tech"); p.tech.forEach(function (x) { tech.appendChild(el("span", "chip", x)); }); body.appendChild(tech); }
+			var top = el("div", "showcase__top");
+			top.appendChild(el("h3", "showcase__title", L(p.title))); top.appendChild(badge);
+			info.appendChild(top);
+			info.appendChild(el("p", "showcase__desc", L(p.description)));
+			if (p.tech && p.tech.length) {
+				var tech = el("div", "showcase__tech");
+				p.tech.forEach(function (x) { tech.appendChild(el("span", "chip", x)); });
+				info.appendChild(tech);
+			}
 			if (prog && futureDate(p.finishAt)) {
 				var cd = el("div", "project-countdown"), tm = el("span", "project-countdown__time"); tm.dir = "ltr";
-				cd.appendChild(el("span", "", L(C.countdownProjectLabel))); cd.appendChild(tm); body.appendChild(cd); addTimer(tm, p.finishAt);
+				cd.appendChild(el("span", "", L(C.countdownProjectLabel))); cd.appendChild(tm); info.appendChild(cd); addTimer(tm, p.finishAt);
 			}
-			var ls = el("div", "project-card__links");
-			var live = p.links && link(p.links.live, t("live")); if (live) ls.appendChild(live);
-			var repo = p.links && link(p.links.repo, t("repo")); if (repo) ls.appendChild(repo);
-			if (ls.children.length) body.appendChild(ls);
-			card.appendChild(body); g.appendChild(card);
+			var ls = el("div", "showcase__links");
+			var live = p.links && link(p.links.live, t("live"), "showcase__link showcase__link--live"); if (live) ls.appendChild(live);
+			var repo = p.links && link(p.links.repo, t("repo"), "showcase__link"); if (repo) ls.appendChild(repo);
+			if (ls.children.length) info.appendChild(ls);
+			card.appendChild(info); g.appendChild(card);
 		});
 	}
 
@@ -371,7 +470,7 @@
 				if (a) a.setAttribute("aria-current", "true");
 			});
 		}, { rootMargin: "-45% 0px -50% 0px" });
-		["home", "skills", "projects", "contact"].forEach(function (id) { var s = $(id); if (s) spy.observe(s); });
+		Object.keys(links).forEach(function (id) { var s = $(id); if (s) spy.observe(s); });
 	}
 	/* ---------- ظل الشريط العلوي عند النزول ---------- */
 	function setupHeaderShadow() {
@@ -392,20 +491,20 @@
 			raf = requestAnimationFrame(function () {
 				raf = 0;
 				if (!ev.target || !ev.target.closest) return;
-				var card = ev.target.closest(".skill-card, .project-card, .contact-link");
+				var card = ev.target.closest(".skill-card, .project-card, .contact-link, .skill-panel, .highlight");
 				if (!card) return;
 				var r = card.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top;
 				card.style.setProperty("--mx", x + "px");
 				card.style.setProperty("--my", y + "px");
-				if (card.classList.contains("project-card") || card.classList.contains("skill-card")) {
-					var amp = card.classList.contains("skill-card") ? 7 : 5;
+				if (card.classList.contains("project-card") || card.classList.contains("skill-card") || card.classList.contains("skill-panel") || card.classList.contains("highlight")) {
+					var amp = (card.classList.contains("skill-card") || card.classList.contains("skill-panel")) ? 7 : 5;
 					card.style.setProperty("--rx", ((0.5 - y / r.height) * amp).toFixed(2) + "deg");
 					card.style.setProperty("--ry", ((x / r.width - 0.5) * amp).toFixed(2) + "deg");
 				}
 			});
 		}, { passive: true });
 		document.addEventListener("pointerout", function (e) {
-			var c = e.target && e.target.closest ? e.target.closest(".project-card, .skill-card") : null;
+			var c = e.target && e.target.closest ? e.target.closest(".project-card, .skill-card, .skill-panel, .highlight") : null;
 			if (c && !c.contains(e.relatedTarget)) {
 				c.style.removeProperty("--rx");
 				c.style.removeProperty("--ry");
@@ -526,7 +625,10 @@
 		{ id: "hire", icon: "⚡", cmd: "sudo hire-me", sub: { ar: "تواصل معي عبر واتساب", en: "Message me on WhatsApp" }, keys: "hire whatsapp contact تواصل واتساب" },
 		{ id: "projects", icon: "▤", cmd: "open projects", sub: { ar: "استعرض المشاريع", en: "Browse projects" }, keys: "projects work open مشاريع أعمال" },
 		{ id: "skills", icon: "{ }", cmd: "cat skills.json", sub: { ar: "المهارات والتقنيات", en: "Skills & technologies" }, keys: "skills cat json مهارات تقنيات" },
+		{ id: "process", icon: "◈", cmd: "open process", sub: { ar: "طريقة الشغل — من الفكرة للإطلاق", en: "How I work — idea to launch" }, keys: "process steps how work طريقة خطوات" },
+		{ id: "idea", icon: "✦", cmd: "open mindset", sub: { ar: "المبدأ — ليه التقنية تتحس سحر", en: "The mindset — why it should feel effortless" }, keys: "mindset idea about manifesto مبدأ فلسفة" },
 		{ id: "terminal", icon: ">_", cmd: "open terminal", sub: { ar: "جرّب التيرمينال", en: "Try the terminal" }, keys: "terminal shell cli تيرمينال" },
+		{ id: "contact", icon: "✉", cmd: "open contact", sub: { ar: "روابط التواصل", en: "Contact links" }, keys: "contact links تواصل روابط" },
 		{ id: "email", icon: "@", cmd: "copy email", sub: { ar: "انسخ البريد الإلكتروني", en: "Copy my email address" }, keys: "email copy mail نسخ بريد" },
 		{ id: "theme", icon: "◐", cmd: "toggle theme", sub: { ar: "الوضع الليلي / الفاتح", en: "Dark / light mode" }, keys: "theme dark light وضع ليلي فاتح" }
 	];
@@ -548,6 +650,9 @@
 			else scrollToSection("contact");
 		} else if (id === "projects") scrollToSection("projects");
 		else if (id === "skills") scrollToSection("skills");
+		else if (id === "process") scrollToSection("process");
+		else if (id === "idea") scrollToSection("idea");
+		else if (id === "contact") scrollToSection("contact");
 		else if (id === "terminal") {
 			scrollToSection("terminal");
 			var ti = $("termInput"); if (ti) setTimeout(function () { try { ti.focus({ preventScroll: true }); } catch (e) { ti.focus(); } }, 450);

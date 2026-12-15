@@ -35,6 +35,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="extras.css">
   <link rel="stylesheet" href="features.css">
+  <link rel="stylesheet" href="experience.css">
 
   <!-- يمنع وميض الوضع/اللغة قبل تحميل الصفحة (ملف خارجي عشان CSP يشتغل بدون unsafe-inline) -->
   <script src="boot.js"></script>
@@ -54,6 +55,7 @@
         <a href="#home"     data-i18n="nav_home">الرئيسية</a>
         <a href="#skills"   data-i18n="nav_skills">المهارات</a>
         <a href="#projects" data-i18n="nav_projects">المشاريع</a>
+        <a href="#terminal" data-i18n="nav_terminal">التيرمينال</a>
         <a href="#contact"  data-i18n="nav_contact">تواصل معي</a>
       </nav>
 
@@ -77,6 +79,7 @@
 
     <!-- ================= الرئيسية ================= -->
     <section class="hero" id="home">
+      <div class="hero__pin">
       <div class="container hero__inner">
         <div class="hero__text">
           <span class="tag" data-bind="title">مهندس برمجيات متكامل</span>
@@ -122,16 +125,143 @@
           </div>
         </div>
       </div>
+
+      <!-- جملة سينمائية بتظهر في نص السكرول -->
+      <div class="hero__statement" aria-hidden="true">
+        <span class="hero__eyebrow" data-i18n="hero_st_eyebrow">ليس مجرد بورتفوليو</span>
+        <p class="hero__big"><span data-i18n="hero_big_a">كود يُكتب بهدوء.</span><br><em data-i18n="hero_big_b">تجربة تُحس كالسحر.</em></p>
+        <span class="hero__st-sub" data-i18n="hero_st_sub">Full-Stack · UI/UX · Performance</span>
+      </div>
+      </div>
     </section>
 
-    <!-- ================= المهارات ================= -->
-    <section class="section" id="skills">
+    <!-- ================= المبدأ ================= -->
+    <section class="section manifesto" id="idea">
       <div class="container">
-        <header class="section__head" data-ghost="SKILLS">
-          <h2 data-i18n="skills_title">المهارات والتقنيات</h2>
-          <p data-i18n="skills_sub">الأدوات واللغات اللي بشتغل بيها.</p>
+        <span class="chapter" data-i18n="idea_chapter">المبدأ</span>
+        <h2 class="manifesto__big">
+          <span class="manifesto__line" data-i18n="idea_line1">التقنية لما تتحس إنها</span>
+          <span class="manifesto__line manifesto__line--em" data-i18n="idea_em">بديهية.</span>
+          <span class="manifesto__line" data-i18n="idea_line2">وقتها بتبقى سحر.</span>
+        </h2>
+        <p class="manifesto__text" data-i18n="idea_text">من أول ضغطة زر لآخر تفصيلة في الأداء — كل سطر كود وكل حركة ليها سبب: تجربة سريعة، واضحة، ومريحة.</p>
+        <div class="pillars">
+          <article class="pillar">
+            <span class="pillar__num" aria-hidden="true">01</span>
+            <h3 data-i18n="p1_title">تجربة أولًا</h3>
+            <p data-i18n="p1_desc">تصميم نظيف وواضح، بيفهم المستخدم من غير ما يفكّر.</p>
+          </article>
+          <article class="pillar">
+            <span class="pillar__num" aria-hidden="true">02</span>
+            <h3 data-i18n="p2_title">أداء محسوب</h3>
+            <p data-i18n="p2_desc">سرعة حقيقية وإحساس فوري — مش مجرد أرقام في تقرير.</p>
+          </article>
+          <article class="pillar">
+            <span class="pillar__num" aria-hidden="true">03</span>
+            <h3 data-i18n="p3_title">كود قابل للتوسع</h3>
+            <p data-i18n="p3_desc">أساس منظم يسهل تطويره وتوسيعه مع نمو المشروع.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= المهارات (ترسانة أفقية مثبتة) ================= -->
+    <section class="section skills-scene" id="skills">
+      <div class="skills-pin">
+        <div class="container">
+          <header class="section__head" data-ghost="SKILLS">
+            <span class="chapter" data-i18n="skills_chapter">01 — الترسانة</span>
+            <h2 data-i18n="skills_title">المهارات والتقنيات</h2>
+            <p data-i18n="skills_sub">الأدوات واللغات اللي بشتغل بيها.</p>
+          </header>
+        </div>
+        <div class="skills-viewport">
+          <div class="skills-track" id="skillsTrack"></div>
+        </div>
+        <div class="skills-progress" aria-hidden="true"><i></i></div>
+      </div>
+    </section>
+
+    <!-- ================= المشاريع ================= -->
+    <section class="section" id="projects">
+      <div class="container">
+        <header class="section__head" data-ghost="WORK">
+          <span class="chapter" data-i18n="projects_chapter">02 — مختارات</span>
+          <h2 data-i18n="projects_title">المشاريع والأعمال</h2>
+          <p data-i18n="projects_sub">نماذج من اللي اشتغلت عليه.</p>
         </header>
-        <div class="skills-grid" id="skillsGrid"></div>
+        <div class="showcases" id="projectsGrid"></div>
+        <p class="empty" id="projectsEmpty" hidden data-i18n="projects_empty">المشاريع هتتضاف قريباً.</p>
+
+        <!-- تفاصيل المشروع -->
+        <div class="work-highlights" id="workHighlights">
+          <div class="work-highlights__head">
+            <span class="chapter" data-i18n="highlights_kicker">داخل المشروع</span>
+            <h3 data-i18n="highlights_title">تفاصيل بتفرق.</h3>
+          </div>
+          <div class="highlights-grid">
+            <article class="highlight">
+              <span class="highlight__num" aria-hidden="true">01</span>
+              <h4 data-i18n="hl1_title">تصميم يفهم المستخدم</h4>
+              <p data-i18n="hl1_desc">واجهة وتجربة تسوق واضحة بتخلّي اختيار العطر أسهل وأمتع.</p>
+            </article>
+            <article class="highlight">
+              <span class="highlight__num" aria-hidden="true">02</span>
+              <h4 data-i18n="hl2_title">أداء بلا انتظار</h4>
+              <p data-i18n="hl2_desc">تحسين السرعة وتجربة التصفح عشان كل نقرة تحس إنها فورية.</p>
+            </article>
+            <article class="highlight">
+              <span class="highlight__num" aria-hidden="true">03</span>
+              <h4 data-i18n="hl3_title">رحلة تسوق متكاملة</h4>
+              <p data-i18n="hl3_desc">من استكشاف المنتجات لحد إتمام الشراء — تجربة سلسة على كل المقاسات.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= الطريقة (كروت بتتراكم مع السكرول) ================= -->
+    <section class="section process-scene" id="process">
+      <div class="container">
+        <header class="section__head" data-ghost="PROCESS">
+          <span class="chapter" data-i18n="process_chapter">03 — الطريقة</span>
+          <h2 data-i18n="process_title">من الفكرة للإطلاق.</h2>
+          <p data-i18n="process_sub">أربع خطوات واضحة، من غير تعقيد.</p>
+        </header>
+        <div class="steps">
+          <article class="step">
+            <span class="step__ghost" aria-hidden="true">01</span>
+            <div class="step__top"><span>STEP 01</span><span dir="ltr">01 / 04</span></div>
+            <div class="step__body">
+              <h3 data-i18n="step1_title">الفكرة</h3>
+              <p data-i18n="step1_desc">أبدأ بفهم المشكلة والهدف: مين المستخدم وإيه اللي محتاجه فعلًا؟ وبعدها برسم خطة واضحة قبل أول سطر كود.</p>
+            </div>
+          </article>
+          <article class="step">
+            <span class="step__ghost" aria-hidden="true">02</span>
+            <div class="step__top"><span>STEP 02</span><span dir="ltr">02 / 04</span></div>
+            <div class="step__body">
+              <h3 data-i18n="step2_title">التصميم</h3>
+              <p data-i18n="step2_desc">واجهة نظيفة وبديهية وتسلسل بصري مرتاح — تفاصيل صغيرة بتخلي التجربة تحس إنها طبيعية من أول نظرة.</p>
+            </div>
+          </article>
+          <article class="step">
+            <span class="step__ghost" aria-hidden="true">03</span>
+            <div class="step__top"><span>STEP 03</span><span dir="ltr">03 / 04</span></div>
+            <div class="step__body">
+              <h3 data-i18n="step3_title">البناء</h3>
+              <p data-i18n="step3_desc">كود منظم وقابل للتوسع، مكوّنات قابلة لإعادة الاستخدام، وأداء محسوب من البداية مش حل بعدين.</p>
+            </div>
+          </article>
+          <article class="step">
+            <span class="step__ghost" aria-hidden="true">04</span>
+            <div class="step__top"><span>STEP 04</span><span dir="ltr">04 / 04</span></div>
+            <div class="step__body">
+              <h3 data-i18n="step4_title">الإطلاق</h3>
+              <p data-i18n="step4_desc">اختبار على كل المقاسات، تحسين سرعة حقيقي، ثم متابعة وتطوير مستمر بعد النشر.</p>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -139,7 +269,8 @@
     <section class="section" id="terminal">
       <div class="container">
         <header class="section__head" data-ghost="TERMINAL">
-          <h2 data-i18n="term_title">التيرمينال</h2>
+          <span class="chapter" data-i18n="term_chapter">04 — وضع المطوّر</span>
+          <h2 data-i18n="term_title">وضع المطوّر</h2>
           <p data-i18n="term_sub">أوامر سريعة تجيب لك اللي محتاجه في ثانية.</p>
         </header>
         <div class="term-grid">
@@ -180,18 +311,6 @@
       </div>
     </section>
 
-    <!-- ================= المشاريع ================= -->
-    <section class="section" id="projects">
-      <div class="container">
-        <header class="section__head" data-ghost="WORK">
-          <h2 data-i18n="projects_title">المشاريع والأعمال</h2>
-          <p data-i18n="projects_sub">نماذج من اللي اشتغلت عليه.</p>
-        </header>
-        <div class="projects-grid" id="projectsGrid"></div>
-        <p class="empty" id="projectsEmpty" hidden data-i18n="projects_empty">المشاريع هتتضاف قريباً.</p>
-      </div>
-    </section>
-
     <!-- شريط متحرك مع الاسكرول -->
     <div class="ribbon" aria-hidden="true">
       <div class="ribbon__track">
@@ -207,10 +326,12 @@
     <!-- ================= التواصل ================= -->
     <section class="section" id="contact">
       <div class="container">
-        <header class="section__head" data-ghost="SAY HI">
-          <h2 data-i18n="contact_title">تواصل معي</h2>
+        <header class="section__head section__head--xl" data-ghost="SAY HI">
+          <span class="chapter" data-i18n="contact_chapter">05 — لنبدأ</span>
+          <h2 data-i18n="contact_title">خلينا نبني حاجة استثنائية.</h2>
           <p class="contact-status"><span class="status__dot status__dot--on" aria-hidden="true"></span><span id="contactStatusText"></span></p>
         </header>
+        <p class="contact__lead" data-i18n="contact_lead">عندك فكرة أو مشروع؟ ابعت رسالة وهرد عليك في أسرع وقت.</p>
 
         <div class="contact">
           <div class="contact__links" id="contactLinks"></div>
