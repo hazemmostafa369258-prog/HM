@@ -42,6 +42,30 @@
     hero.insertBefore(layer, hero.firstChild);
   }
 
+  /* ---------- أرضية شبكة 3D متحركة ---------- */
+  if (!reduce && !hero.querySelector(".floor")) {
+    var floor = el("div", "floor");
+    floor.setAttribute("aria-hidden", "true");
+    floor.appendChild(el("i"));
+    hero.insertBefore(floor, hero.firstChild);
+  }
+
+  /* ---------- شبات 3D عايمة حوالين الصورة (ديسكتوب) ---------- */
+  if (!reduce && desktop && side && !side.querySelector(".hero-chip")) {
+    var iconImgs = doc.querySelectorAll(".skill-card__icon img");
+    var iconNames = doc.querySelectorAll(".skill-card__name");
+    for (var c = 1; c <= 3; c++) {
+      var chip = el("div", "hero-chip hero-chip--" + c);
+      chip.setAttribute("aria-hidden", "true");
+      var src = iconImgs[c - 1] && iconImgs[c - 1].getAttribute("src");
+      if (src) { var im = el("img"); im.src = src; im.alt = ""; im.loading = "lazy"; chip.appendChild(im); }
+      var lbl = el("span");
+      lbl.textContent = iconNames[c - 1] ? iconNames[c - 1].textContent : "";
+      chip.appendChild(lbl);
+      side.appendChild(chip);
+    }
+  }
+
   /* ---------- مؤشر النزول المتحرك ---------- */
   var heroInner = hero.querySelector(".hero__inner");
   if (!reduce && heroInner && !hero.querySelector(".scroll-cue")) {
@@ -163,9 +187,17 @@
       var y = Math.max(-1, Math.min(1, (e.clientY - (box.top + box.height / 2)) / (box.height / 2)));
       photo.style.setProperty("--ax", (-y).toFixed(2));
       photo.style.setProperty("--ay", x.toFixed(2));
-      photo.style.setProperty("--ang", (Math.hypot(x, y) * 9).toFixed(1) + "deg");
+      photo.style.setProperty("--ang", (Math.hypot(x, y) * 15).toFixed(1) + "deg");
+      photo.style.setProperty("--gx", ((x * 0.5 + 0.5) * 100).toFixed(1) + "%");
+      photo.style.setProperty("--gy", ((y * 0.5 + 0.5) * 100).toFixed(1) + "%");
+      side.style.setProperty("--px", x.toFixed(2));
+      side.style.setProperty("--py", y.toFixed(2));
     }, { passive: true });
-    side.addEventListener("pointerleave", function () { photo.style.setProperty("--ang", "0deg"); });
+    side.addEventListener("pointerleave", function () {
+      photo.style.setProperty("--ang", "0deg");
+      side.style.setProperty("--px", "0");
+      side.style.setProperty("--py", "0");
+    });
   }
 
   /* ---------- إيقاف الحركات برّه الشاشة ---------- */
