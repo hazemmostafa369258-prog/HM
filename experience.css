@@ -107,6 +107,46 @@
   }
 }
 
+/* الهيرو المثبّت على الشاشات القصيرة: المحتوى لازم يدخل كله جوّه الـ pin
+   (خصوصًا الإنجليزي لأن البايو أطول) — من غير ما الاسم يتقص من فوق */
+@supports (animation-timeline: view()) {
+  @media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+    .hero__pin { place-items: safe center; }
+  }
+}
+@media (min-width: 901px) and (max-height: 850px) and (prefers-reduced-motion: no-preference) {
+  .hero__inner { gap: 36px; }
+  .hero__name { font-size: clamp(2.4rem, 4.6vw, 3.6rem); margin: 10px 0 6px; }
+  .hero__bio { font-size: 1rem; line-height: 1.7; }
+  .hero__cta { margin-top: 18px; }
+  .hero__cta .btn { padding-block: 12px; }
+  .hero .ide { margin-top: 12px; }
+  .hero__side { gap: 14px; }
+  .hero .photo { width: min(100%, 260px); }
+}
+@media (min-width: 901px) and (max-height: 750px) and (prefers-reduced-motion: no-preference) {
+  .hero__inner { gap: 32px; }
+  .hero__name { font-size: clamp(2.1rem, 4vw, 3rem); margin: 8px 0 4px; }
+  .hero__bio { font-size: .93rem; line-height: 1.6; }
+  .hero__cta { margin-top: 14px; gap: 10px; }
+  .hero__cta .btn { padding: 10px 20px; font-size: .92rem; }
+  .hero .ide { margin-top: 10px; }
+  .hero .ide__status { display: none; }
+  .hero .ide__code { padding: 6px 0; line-height: 1.42; }
+  .hero__side { gap: 12px; }
+  .hero .photo { width: min(100%, 224px); }
+  .hero .status { padding: 10px 12px; }
+}
+@media (min-width: 901px) and (max-height: 670px) and (prefers-reduced-motion: no-preference) {
+  .hero__name { font-size: clamp(1.9rem, 3.6vw, 2.6rem); margin: 6px 0 2px; }
+  .hero__bio { font-size: .86rem; line-height: 1.55; }
+  .hero .tag { font-size: .76rem; padding: 4px 10px; }
+  .hero__cta { margin-top: 10px; }
+  .hero .ide { margin-top: 8px; }
+  .hero .ide__row:nth-child(1) { display: none; }
+  .hero .photo { width: min(100%, 190px); }
+}
+
 /* ==========================================================
    2) المبدأ — بيان كبير + أعمدة
    ========================================================== */
