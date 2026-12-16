@@ -1,5 +1,5 @@
 ﻿/* ==========================================================
-   features.css — IDE hero + Terminal + Command Palette (Ctrl+K)
+   features.css — IDE hero + Command Palette (Ctrl+K)
    ========================================================== */
 
 /* ---------- زر لوحة الأوامر في الهيدر ---------- */
@@ -23,14 +23,14 @@
   background: #1b1717;
   border: 1px solid rgba(255, 255, 255, .12);
   border-radius: 14px; overflow: hidden;
-  box-shadow: 0 22px 48px rgba(0, 0, 0, .35), 0 0 0 1px rgba(129, 140, 248, .10);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, .35), 0 0 0 1px rgba(232, 180, 74, .14);
   font-family: var(--mono); text-align: left;
   transition: border-color .3s ease, box-shadow .3s ease;
 }
 @media (hover: hover) {
   .ide:hover {
-    border-color: rgba(129, 140, 248, .42);
-    box-shadow: 0 26px 54px rgba(0, 0, 0, .42), 0 0 0 1px rgba(129, 140, 248, .25);
+    border-color: rgba(232, 180, 74, .48);
+    box-shadow: 0 26px 54px rgba(0, 0, 0, .42), 0 0 0 1px rgba(232, 180, 74, .28);
   }
 }
 .ide__bar {
@@ -55,11 +55,11 @@
 }
 .ide__row { display: flex; gap: 11px; padding: 0 12px; }
 .ide__ln { width: 14px; flex: none; text-align: right; color: #5c5353; user-select: none; }
-.t-kw { color: #c4b5fd; }
-.t-fn { color: #7dd3fc; }
+.t-kw { color: #F6D27A; }
+.t-fn { color: #6EE7B7; }
 .t-type { color: #34d399; }
 .t-str { color: #fcd34d; }
-.t-prop { color: #93c5fd; }
+.t-prop { color: #F9E2A0; }
 .t-cm { color: #7a7070; }
 .t-num { color: #fca5a5; }
 .t-g { color: #34d399; }
@@ -71,101 +71,6 @@
 }
 .ide__meta2 { margin-left: auto; }
 .hero.is-paused .ide { animation-play-state: paused; }
-
-/* ==========================================================
-   2) التيرمينال التفاعلي
-   ========================================================== */
-.term-grid {
-  display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr);
-  gap: 20px; align-items: start;
-}
-.terminal {
-  background: #171414; border: 1px solid rgba(255, 255, 255, .13);
-  border-radius: 16px; overflow: hidden;
-  box-shadow: 0 26px 55px rgba(0, 0, 0, .38);
-  font-family: var(--mono); text-align: left;
-}
-.terminal__bar {
-  display: flex; align-items: center; gap: 10px;
-  padding: 10px 14px; background: #231e1e;
-  border-bottom: 1px solid rgba(255, 255, 255, .07);
-}
-.terminal__title { font-size: .66rem; color: #9c9191; }
-.terminal__badge {
-  margin-left: auto; font-size: .58rem; color: #34d399;
-  background: rgba(16, 185, 129, .12); border: 1px solid rgba(16, 185, 129, .25);
-  padding: 2px 7px; border-radius: 99px;
-}
-.terminal__body {
-  height: 320px; overflow-y: auto; padding: 14px 16px 10px;
-  font-size: clamp(.68rem, 1.15vw, .78rem); line-height: 1.85;
-  color: #d9d2cc; white-space: normal; word-break: break-word;
-  scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .18) transparent;
-}
-.tl, .tl-out { display: block; white-space: pre-wrap; }
-.tl-p { color: #34d399; font-weight: 700; }
-.tl-cmd { color: #fff; }
-.tl-out { color: #cfc7bf; }
-.tl-dim { color: #8b8080; }
-.tl-key { color: #93c5fd; }
-.tl-val { color: #fcd34d; }
-.tl-hash { color: #f59e0b; }
-.tl-err { color: #f87171; }
-.tl-ok { color: #34d399; }
-.tl-link { color: #7dd3fc; }
-.terminal__line {
-  display: flex; align-items: center; gap: 8px;
-  margin: 0; padding: 11px 16px; border-top: 1px solid rgba(255, 255, 255, .08);
-  background: #131010;
-}
-.terminal__prompt { color: #34d399; font-weight: 700; font-family: var(--mono); font-size: .8rem; }
-.terminal__input {
-  flex: 1; min-width: 0; background: transparent; border: 0; outline: 0;
-  color: #f4f0eb; font-family: var(--mono); font-size: .8rem;
-  caret-color: #34d399; padding: 0;
-}
-.terminal__input::placeholder { color: #7c7272; }
-
-.term-side { display: flex; flex-direction: column; gap: 14px; }
-.try-card {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: 16px; padding: 18px;
-}
-.try-card h3 {
-  display: flex; align-items: center; gap: 8px;
-  font-size: .96rem; margin-bottom: 8px;
-}
-.try-card h3::before {
-  content: ""; width: 8px; height: 8px; border-radius: 50%;
-  background: var(--accent-text); flex: none;
-  box-shadow: 0 0 0 3px var(--accent-soft);
-}
-.try-card p { color: var(--muted); font-size: .84rem; line-height: 1.7; margin-bottom: 12px; }
-.try-card--cmd {
-  border-color: rgba(129, 140, 248, .38);
-  background: linear-gradient(160deg, rgba(129, 140, 248, .13), transparent 70%), var(--surface);
-}
-.try-card--cmd h3::before { background: #818cf8; box-shadow: 0 0 0 3px rgba(129, 140, 248, .18); }
-.tchips { display: flex; flex-wrap: wrap; gap: 8px; }
-.tchip {
-  display: inline-flex; align-items: center; gap: 5px;
-  font-family: var(--mono); font-size: .7rem; line-height: 1.2;
-  padding: 7px 10px; border-radius: 9px;
-  background: var(--surface-2); border: 1px solid var(--border);
-  color: var(--text); cursor: pointer;
-  transition: border-color .2s ease, color .2s ease, transform .2s ease, background .2s ease;
-}
-.tchip b { color: var(--accent-text); font-weight: 500; }
-.tchip kbd {
-  font-family: var(--mono); font-size: .66rem; color: var(--text);
-  background: rgba(255, 255, 255, .06); border: 1px solid var(--border);
-  padding: 1px 5px; border-radius: 5px;
-}
-@media (hover: hover) {
-  .tchip:hover { border-color: var(--accent); color: var(--accent-text); transform: translateY(-1px); }
-}
-.tchip:active { transform: scale(.97); }
-.tchip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* ==========================================================
    3) لوحة الأوامر (Ctrl + K)
@@ -186,7 +91,7 @@
   position: relative; width: min(580px, 100%);
   background: var(--surface-2); color: var(--text);
   border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
-  box-shadow: 0 34px 80px rgba(0, 0, 0, .55), 0 0 0 1px rgba(129, 140, 248, .16);
+  box-shadow: 0 34px 80px rgba(0, 0, 0, .55), 0 0 0 1px rgba(232, 180, 74, .18);
   direction: ltr; text-align: left;
   animation: cmdk-in .2s cubic-bezier(.16, 1, .3, 1);
 }
@@ -262,8 +167,6 @@
    موبايل / شاشات أصغر
    ========================================================== */
 @media (max-width: 900px) {
-  .term-grid { grid-template-columns: 1fr; }
-  .terminal__body { height: 280px; }
 }
 /* الشريط العلوي: الاسم الإنجليزي الطويل ميتكسرش على سطرين */
 @media (max-width: 900px) {
@@ -277,7 +180,7 @@
 @media (max-width: 760px) {
   .brand { font-size: 1.05rem; }
   .header.is-scrolled .brand { font-size: .98rem; }
-  .cmd-trigger { display: none; } /* على الموبايل الدخول للوحة من زر التيرمينال */
+  .cmd-trigger { display: none; }
   .ide { margin-top: 16px; }
   .ide__meta2 { display: none; }
   .cmdk { padding-top: 8vh; }
@@ -301,5 +204,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .cmdk__box, .cmdk__backdrop { animation: none; }
-  .tchip, .cmd-trigger, .ide, .toast { transition: none; }
+  .cmd-trigger, .ide, .toast { transition: none; }
 }

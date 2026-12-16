@@ -36,6 +36,7 @@
   <link rel="stylesheet" href="extras.css">
   <link rel="stylesheet" href="features.css">
   <link rel="stylesheet" href="experience.css">
+  <link rel="stylesheet" href="stage.css">
 
   <!-- يمنع وميض الوضع/اللغة قبل تحميل الصفحة (ملف خارجي عشان CSP يشتغل بدون unsafe-inline) -->
   <script src="boot.js"></script>
@@ -55,7 +56,7 @@
         <a href="#home"     data-i18n="nav_home">الرئيسية</a>
         <a href="#skills"   data-i18n="nav_skills">المهارات</a>
         <a href="#projects" data-i18n="nav_projects">المشاريع</a>
-        <a href="#terminal" data-i18n="nav_terminal">التيرمينال</a>
+        <a href="#lab"      data-i18n="nav_lab">المختبر</a>
         <a href="#contact"  data-i18n="nav_contact">تواصل معي</a>
       </nav>
 
@@ -80,6 +81,7 @@
     <!-- ================= الرئيسية ================= -->
     <section class="hero" id="home">
       <div class="hero__pin">
+      <span class="hero__floor" aria-hidden="true"></span>
       <div class="container hero__inner">
         <div class="hero__text">
           <span class="tag" data-bind="title">مهندس برمجيات متكامل</span>
@@ -91,26 +93,31 @@
             <a class="btn btn--ghost" href="#projects" data-i18n="cta_projects">استعراض المشاريع</a>
           </div>
 
-          <!-- محرر كود صغير بيعرّف بحازم -->
-          <div class="ide" dir="ltr" aria-hidden="true">
+          <!-- محرر كود بيكتب نفسه -->
+          <div class="ide" id="heroIde" dir="ltr" aria-hidden="true">
             <div class="ide__bar">
               <span class="ide__dots"><i></i><i></i><i></i></span>
-              <span class="ide__tabs"><span class="is-on">hazem.ts</span><span>skills.ts</span></span>
-              <span class="ide__meta">TypeScript</span>
+              <span class="ide__tabs"><span class="is-on" data-file="0">hazem.ts</span><span data-file="1">skills.ts</span><span data-file="2">projects.ts</span></span>
+              <span class="ide__meta" id="ideMeta">TypeScript</span>
             </div>
-            <div class="ide__code">
+            <div class="ide__code" id="ideCode">
               <div class="ide__row"><span class="ide__ln">1</span><span><span class="t-kw">import</span> { <span class="t-type">Developer</span> } <span class="t-kw">from</span> <span class="t-str">"./types"</span>;</span></div>
               <div class="ide__row"><span class="ide__ln">2</span><span><span class="t-kw">const</span> <span class="t-fn">hazem</span>: <span class="t-type">Developer</span> = {</span></div>
               <div class="ide__row"><span class="ide__ln">3</span><span>&nbsp;&nbsp;<span class="t-prop">role</span>: <span class="t-str">"Full-Stack Web Developer"</span>,</span></div>
-              <div class="ide__row"><span class="ide__ln">4</span><span>&nbsp;&nbsp;<span class="t-prop">stack</span>: [<span class="t-str">"Next.js"</span>, <span class="t-str">"TypeScript"</span>, <span class="t-str">"Python"</span>, <span class="t-str">"PHP"</span>],</span></div>
+              <div class="ide__row"><span class="ide__ln">4</span><span>&nbsp;&nbsp;<span class="t-prop">stack</span>: [<span class="t-str">"Next.js"</span>, <span class="t-str">"TypeScript"</span>, <span class="t-str">"Python"</span>],</span></div>
               <div class="ide__row"><span class="ide__ln">5</span><span>&nbsp;&nbsp;<span class="t-prop">openToWork</span>: <span class="t-num">true</span>,</span></div>
               <div class="ide__row"><span class="ide__ln">6</span><span>}; <span class="t-cm">// 👋 let's build something</span></span></div>
             </div>
-            <div class="ide__status"><span class="t-g">⎇ main</span><span>Ln 6, Col 3</span><span class="ide__meta2">UTF-8 · Prettier ✓</span></div>
+            <div class="ide__status"><span class="t-g">⎇ main</span><span id="idePos">Ln 6, Col 1</span><span class="ide__meta2" id="ideStatus">UTF-8 · Prettier ✓</span></div>
           </div>
         </div>
 
         <div class="hero__side">
+          <div class="hero3d" aria-hidden="true">
+            <span class="hero3d__plate hero3d__plate--back"></span>
+            <span class="hero3d__plate hero3d__plate--mid"></span>
+            <span class="hero3d__ring"></span>
+          </div>
           <div class="photo" id="photo" aria-hidden="false"></div>
 
           <div class="status" id="status" data-state="available">
@@ -179,6 +186,7 @@
           <div class="skills-track" id="skillsTrack"></div>
         </div>
         <div class="skills-progress" aria-hidden="true"><i></i></div>
+        <p class="skills-swipe" data-i18n="skills_swipe">اسحب لاستكشاف المزيد ←</p>
       </div>
     </section>
 
@@ -265,48 +273,62 @@
       </div>
     </section>
 
-    <!-- ================= التيرمينال ================= -->
-    <section class="section" id="terminal">
+    <!-- ================= المختبر: Playground + مدار 3D ================= -->
+    <section class="section lab" id="lab">
       <div class="container">
-        <header class="section__head" data-ghost="TERMINAL">
-          <span class="chapter" data-i18n="term_chapter">04 — وضع المطوّر</span>
-          <h2 data-i18n="term_title">وضع المطوّر</h2>
-          <p data-i18n="term_sub">أوامر سريعة تجيب لك اللي محتاجه في ثانية.</p>
+        <header class="section__head section__head--xl" data-ghost="PLAYGROUND">
+          <span class="chapter" data-i18n="lab_chapter">04 — المختبر</span>
+          <h2 data-i18n="lab_title">جرّب السحر بنفسك.</h2>
+          <p data-i18n="lab_sub">مختبر صغير للواجهة: غيّر قيم التصميم وشوف النتيجة فورًا — من غير ما تسيب الصفحة.</p>
         </header>
-        <div class="term-grid">
-          <div class="terminal" dir="ltr">
-            <div class="terminal__bar">
+
+        <div class="lab__grid">
+          <div class="lab__editor">
+            <div class="lab__bar">
               <span class="ide__dots"><i></i><i></i><i></i></span>
-              <span class="terminal__title">hazem@portfolio: ~/about</span>
-              <span class="terminal__badge">zsh</span>
+              <span class="lab__file">theme.css</span>
+              <span class="lab__live" id="labLive"><i></i><span data-i18n="lab_live">مباشر</span></span>
             </div>
-            <div class="terminal__body" id="termOut" aria-live="polite"><div class="tl"><span class="tl-p">$</span> <span class="tl-cmd">whoami</span></div><div class="tl-out"><span class="t-g">hazem_mostafa</span> <span class="tl-dim">— Full-Stack Web Developer</span></div><div class="tl"><span class="tl-p">$</span> <span class="tl-cmd">git log --oneline --graph</span></div><div class="tl-out"><span class="tl-hash">*</span> 443d54a <span class="t-g">(HEAD -&gt; main)</span> feat: language icon rain &amp; neutral glow</div><div class="tl-out"><span class="tl-hash">*</span> 014b22a fix: keep 3D hero chips inside viewport</div><div class="tl-out"><span class="tl-hash">*</span> 2e1feec feat: 3D layer — floating tech chips</div><div class="tl-out"><span class="tl-hash">*</span> 3ac55c0 feat: vivid motion layer with scroll 3D</div><div class="tl-out"><span class="tl-hash">*</span> 17cda74 init: performance &amp; scroll foundations</div></div>
-            <form class="terminal__line" id="termForm">
-              <span class="terminal__prompt">$</span>
-              <input class="terminal__input" id="termInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-i18n-ph="term_ph" placeholder="اكتب أمر… (help)" aria-label="Terminal command">
-            </form>
+            <div class="lab__area">
+              <div class="lab__gutter" id="labGutter" aria-hidden="true"></div>
+              <textarea class="lab__code" id="labCode" dir="ltr" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="CSS variables playground">--card-radius: 26px;
+--gold: #F6D27A;
+--emerald: #34D399;
+--tilt: 14deg;
+--glow: 0.7;
+--depth: 46px;</textarea>
+            </div>
+            <div class="lab__foot">
+              <div class="lab__presets">
+                <button class="lab__preset is-on" type="button" data-preset="gold">Gold</button>
+                <button class="lab__preset" type="button" data-preset="emerald">Emerald</button>
+                <button class="lab__preset" type="button" data-preset="neon">Neon</button>
+              </div>
+              <button class="lab__reset" id="labReset" type="button" data-i18n="lab_reset">استرجاع</button>
+            </div>
+            <p class="lab__stat" id="labStat" role="status" aria-live="polite">✓ compiled</p>
           </div>
-          <aside class="term-side">
-            <div class="try-card">
-              <h3 data-i18n="term_try">جرّب بنفسك</h3>
-              <p data-i18n="term_try_p">دوس على أي أمر وشوف النتيجة فورًا — أو اكتبه بنفسك.</p>
-              <div class="tchips">
-                <button class="tchip" type="button" data-cmd="whoami"><b>$</b> whoami</button>
-                <button class="tchip" type="button" data-cmd="skills"><b>$</b> skills</button>
-                <button class="tchip" type="button" data-cmd="projects"><b>$</b> projects</button>
-                <button class="tchip" type="button" data-cmd="contact"><b>$</b> contact</button>
-                <button class="tchip" type="button" data-cmd="sudo hire-me"><b>$</b> sudo hire-me</button>
-                <button class="tchip" type="button" data-cmd="help"><b>$</b> help</button>
+
+          <div class="lab__stage">
+            <div class="lab__preview" id="labPreview">
+              <div class="lab__card">
+                <span class="lab__badge">✦ live preview</span>
+                <div class="lab__avatar"><img src="images/me-57fba319.webp" alt="" width="160" height="160" loading="lazy"></div>
+                <h3 class="lab__name">Hazem Mostafa</h3>
+                <p class="lab__role">Full-Stack Developer</p>
+                <div class="lab__tags"><span>Next.js</span><span>TypeScript</span><span>Python</span></div>
               </div>
+              <span class="lab__shadow" aria-hidden="true"></span>
             </div>
-            <div class="try-card try-card--cmd">
-              <h3 data-i18n="term_keys">اختصارات سريعة</h3>
-              <p data-i18n="term_keys_p">افتح لوحة الأوامر من أي مكان في الصفحة.</p>
-              <div class="tchips">
-                <button class="tchip tchip--open" type="button" data-cmdk-open><kbd>Ctrl</kbd> + <kbd>K</kbd> <span data-i18n="cmd_open">فتح</span></button>
-              </div>
-            </div>
-          </aside>
+          </div>
+        </div>
+
+        <div class="stack-orbit">
+          <span class="chapter" data-i18n="orbit_chapter">مدار التقنيات</span>
+          <div class="orbit3d-wrap">
+            <div class="orbit3d" id="orbit3d" aria-hidden="true"></div>
+          </div>
+          <p class="stack-orbit__hint" data-i18n="orbit_hint">حلقة 3D حية — بتلف لوحدها وبتقف لما تقف عليها.</p>
         </div>
       </div>
     </section>
@@ -373,6 +395,7 @@
   <script src="config.js"></script>
   <script src="app.js" defer></script>
   <script src="extras.js" defer></script>
+  <script src="stage.js" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

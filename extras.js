@@ -82,7 +82,7 @@
   /* ---------- شبات 3D عايمة حوالين الصورة (ديسكتوب) ---------- */
   if (!reduce && desktop && side && !side.querySelector(".hero-chip")) {
     var iconNames = doc.querySelectorAll(".skill-card__name");
-    for (var c = 1; c <= 3; c++) {
+    for (var c = 1; c <= 5; c++) {
       var chip = el("div", "hero-chip hero-chip--" + c);
       chip.setAttribute("aria-hidden", "true");
       var src = iconImgs[c - 1] && iconImgs[c - 1].getAttribute("src");

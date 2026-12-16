@@ -13,22 +13,21 @@
 	/* ---------- نصوص الواجهة ---------- */
 	var T = {
 		ar: {
-			skip: "تخطّي إلى المحتوى", nav_home: "الرئيسية", nav_skills: "المهارات", nav_projects: "المشاريع", nav_terminal: "التيرمينال", nav_contact: "تواصل معي",
+			skip: "تخطّي إلى المحتوى", nav_home: "الرئيسية", nav_skills: "المهارات", nav_projects: "المشاريع", nav_lab: "المختبر", nav_contact: "تواصل معي",
 			cta_contact: "تواصل معي مباشرة", cta_projects: "استعراض المشاريع",
 			skills_title: "المهارات والتقنيات", skills_sub: "الأدوات واللغات اللي بشتغل بيها.",
 			projects_title: "المشاريع والأعمال", projects_sub: "نماذج من اللي اشتغلت عليه.", projects_empty: "المشاريع هتتضاف قريباً.",
 			contact_title: "تواصل معي", back_top: "للأعلى ↑",
 			done: "منتهي", progress: "قيد التنفيذ", live: "المعاينة", repo: "الكود", unit: "ي",
 			whatsapp: "واتساب", email: "البريد الإلكتروني", copy: "نسخ", copied: "تم النسخ",
-			term_title: "وضع المطوّر", term_sub: "لو من مزاجك تكتشف بنفسك — التيرمينال تحت أمرك.",
-			term_try: "جرّب بنفسك", term_try_p: "دوس على أي أمر وشوف النتيجة فورًا — أو اكتبه بنفسك.",
-			term_keys: "اختصارات سريعة", term_keys_p: "افتح لوحة الأوامر من أي مكان في الصفحة.",
-			term_ph: "اكتب أمر… (help)",
-			term_help: "الأوامر: help · whoami · skills · projects · contact · sudo hire-me · theme · clear",
-			term_unknown: "أمر غير معروف — جرّب: help",
-			term_opening: "بفتح واتساب…",
-			term_no_contact: "رابط التواصل مش متضاف.",
-			term_theme_switched: "تم تبديل الوضع",
+			lab_chapter: "04 — المختبر",
+			lab_title: "جرّب السحر بنفسك.",
+			lab_sub: "مختبر صغير للواجهة: غيّر قيم التصميم وشوف النتيجة فورًا — من غير ما تسيب الصفحة.",
+			lab_live: "مباشر",
+			lab_reset: "استرجاع",
+			orbit_chapter: "مدار التقنيات",
+			orbit_hint: "حلقة 3D حية — بتلف لوحدها وبتقف لما تقف عليها.",
+			skills_swipe: "اسحب لاستكشاف المزيد ←",
 			cmd_group: "أوامر", cmd_nav: "تنقّل", cmd_select: "اختيار", cmd_close: "إغلاق", cmd_open: "فتح",
 			cmd_ph: "اكتب أمر… مثال: hire", cmd_empty: "مفيش نتائج",
 			hero_st_eyebrow: "ليس مجرد بورتفوليو",
@@ -57,29 +56,27 @@
 			step2_title: "التصميم", step2_desc: "واجهة نظيفة وبديهية وتسلسل بصري مرتاح — تفاصيل صغيرة بتخلي التجربة تحس إنها طبيعية من أول نظرة.",
 			step3_title: "البناء", step3_desc: "كود منظم وقابل للتوسع، مكوّنات قابلة لإعادة الاستخدام، وأداء محسوب من البداية مش حل بعدين.",
 			step4_title: "الإطلاق", step4_desc: "اختبار على كل المقاسات، تحسين سرعة حقيقي، ثم متابعة وتطوير مستمر بعد النشر.",
-			term_chapter: "04 — وضع المطوّر",
 			contact_chapter: "05 — لنبدأ",
 			contact_title: "خلينا نبني حاجة استثنائية.",
 			contact_lead: "عندك فكرة أو مشروع؟ ابعت رسالة وهرد عليك في أسرع وقت.",
 			role_frontend: "الواجهة", role_framework: "إطار عمل", role_backend: "الخلفية", role_cms: "إدارة محتوى", role_tech: "تقنية"
 		},
 		en: {
-			skip: "Skip to content", nav_home: "Home", nav_skills: "Skills", nav_projects: "Projects", nav_terminal: "Terminal", nav_contact: "Contact",
+			skip: "Skip to content", nav_home: "Home", nav_skills: "Skills", nav_projects: "Projects", nav_lab: "Lab", nav_contact: "Contact",
 			cta_contact: "Contact me directly", cta_projects: "View projects",
 			skills_title: "Skills & Technologies", skills_sub: "The tools and languages I work with.",
 			projects_title: "Projects & Work", projects_sub: "Selected things I've built.", projects_empty: "Projects coming soon.",
 			contact_title: "Contact me", back_top: "Back to top ↑",
 			done: "Completed", progress: "In progress", live: "Live demo", repo: "Source", unit: "d",
 			whatsapp: "WhatsApp", email: "Email", copy: "Copy", copied: "Copied",
-			term_title: "Developer mode", term_sub: "Prefer to explore on your own? The terminal is all yours.",
-			term_try: "Try it", term_try_p: "Click any command and see the result instantly — or type it yourself.",
-			term_keys: "Quick shortcuts", term_keys_p: "Open the command palette from anywhere on the page.",
-			term_ph: "Type a command… (help)",
-			term_help: "Commands: help · whoami · skills · projects · contact · sudo hire-me · theme · clear",
-			term_unknown: "Unknown command — try: help",
-			term_opening: "Opening WhatsApp…",
-			term_no_contact: "Contact link is not configured.",
-			term_theme_switched: "Theme toggled",
+			lab_chapter: "04 — The Lab",
+			lab_title: "Try the magic yourself.",
+			lab_sub: "A tiny UI lab: tweak the design tokens and watch the result update live — without leaving the page.",
+			lab_live: "Live",
+			lab_reset: "Reset",
+			orbit_chapter: "3D stack orbit",
+			orbit_hint: "A living 3D ring — it spins on its own and pauses when you hover it.",
+			skills_swipe: "Swipe to explore more →",
 			cmd_group: "Commands", cmd_nav: "Navigate", cmd_select: "Select", cmd_close: "Close", cmd_open: "Open",
 			cmd_ph: "Type a command… e.g. hire", cmd_empty: "No results",
 			hero_st_eyebrow: "Not just a portfolio",
@@ -108,7 +105,6 @@
 			step2_title: "The design", step2_desc: "A clean, intuitive interface and comfortable visual rhythm — small details that make the experience feel natural at first glance.",
 			step3_title: "The build", step3_desc: "Organized, scalable code, reusable components, and performance engineered from day one — not patched later.",
 			step4_title: "The launch", step4_desc: "Testing on every screen, real speed optimization, then ongoing care and iteration after shipping.",
-			term_chapter: "04 — Developer mode",
 			contact_chapter: "05 — Let's talk",
 			contact_title: "Let's build something extraordinary.",
 			contact_lead: "Have an idea or a project? Send a message and I'll get back to you soon.",
@@ -431,7 +427,7 @@
 				});
 			}, { threshold: 0.12 });
 		}
-		document.querySelectorAll(".section__head, .skill-card, .project-card, .contact-link, .empty").forEach(function (n) {
+		document.querySelectorAll(".contact-link, .empty").forEach(function (n) {
 			if (n.dataset.seen) return;
 			/* كروت المشاريع والمهارات عندها Scroll Timeline native، مش محتاجة reveal من JS */
 			if ((n.classList.contains("project-card") || n.classList.contains("skill-card")) && window.CSS && CSS.supports && CSS.supports("animation-timeline: view()")) return;
@@ -491,20 +487,20 @@
 			raf = requestAnimationFrame(function () {
 				raf = 0;
 				if (!ev.target || !ev.target.closest) return;
-				var card = ev.target.closest(".skill-card, .project-card, .contact-link, .skill-panel, .highlight");
+				var card = ev.target.closest(".skill-card, .project-card, .contact-link, .skill-panel, .highlight, .pillar");
 				if (!card) return;
 				var r = card.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top;
 				card.style.setProperty("--mx", x + "px");
 				card.style.setProperty("--my", y + "px");
-				if (card.classList.contains("project-card") || card.classList.contains("skill-card") || card.classList.contains("skill-panel") || card.classList.contains("highlight")) {
-					var amp = (card.classList.contains("skill-card") || card.classList.contains("skill-panel")) ? 7 : 5;
+				if (card.classList.contains("project-card") || card.classList.contains("skill-card") || card.classList.contains("skill-panel") || card.classList.contains("highlight") || card.classList.contains("pillar")) {
+					var amp = (card.classList.contains("skill-card") || card.classList.contains("skill-panel")) ? 7 : card.classList.contains("pillar") ? 4 : 5;
 					card.style.setProperty("--rx", ((0.5 - y / r.height) * amp).toFixed(2) + "deg");
 					card.style.setProperty("--ry", ((x / r.width - 0.5) * amp).toFixed(2) + "deg");
 				}
 			});
 		}, { passive: true });
 		document.addEventListener("pointerout", function (e) {
-			var c = e.target && e.target.closest ? e.target.closest(".project-card, .skill-card, .skill-panel, .highlight") : null;
+			var c = e.target && e.target.closest ? e.target.closest(".project-card, .skill-card, .skill-panel, .highlight, .pillar") : null;
 			if (c && !c.contains(e.relatedTarget)) {
 				c.style.removeProperty("--rx");
 				c.style.removeProperty("--ry");
@@ -554,72 +550,6 @@
 		hero.insertAdjacentElement("afterend", wrap);
 	}
 
-	/* ---------- التيرمينال التفاعلي ---------- */
-	function termEcho(cmd) {
-		var d = el("div", "tl");
-		d.appendChild(el("span", "tl-p", "$"));
-		d.appendChild(document.createTextNode(" "));
-		d.appendChild(el("span", "tl-cmd", cmd));
-		return d;
-	}
-	function termLine(parts) {
-		var d = el("div", "tl-out");
-		if (typeof parts === "string") { d.textContent = parts; return d; }
-		parts.forEach(function (p) { d.appendChild(el("span", p[0], p[1])); });
-		return d;
-	}
-	function runTerm(raw) {
-		var box = $("termOut"); if (!box) return;
-		var cmd = raw.trim().replace(/^\$\s*/, "");
-		if (!cmd) return;
-		if (/^(clear|cls)$/i.test(cmd)) { box.textContent = ""; return; }
-		box.appendChild(termEcho(cmd));
-		var low = cmd.toLowerCase().replace(/\s+/g, " "), lines = [];
-		if (low === "help" || low === "?") {
-			lines.push([["tl-ok", t("term_help")]]);
-		} else if (low === "whoami") {
-			lines.push([["tl-ok", L(C.profile.name) + " — " + L(C.profile.title)]]);
-		} else if (low === "skills" || low === "cat skills.json" || low === "ls") {
-			lines.push([["tl-val", C.skills.map(function (s) { return s.name; }).join(" · ")]]);
-		} else if (low === "projects" || low === "ls projects") {
-			if (!C.projects.length) lines.push([["tl-dim", t("projects_empty")]]);
-			C.projects.forEach(function (p) { lines.push([["tl-ok", p.status === "in-progress" ? "… " : "✓ "], ["tl-val", L(p.title)]]); });
-		} else if (low === "contact") {
-			["whatsapp", "email", "linkedin"].forEach(function (k) {
-				var url = safeUrl(C.links[k], k === "email" ? "mailto" : "link"); if (!url) return;
-				lines.push([["tl-key", k], ["tl-dim", "  " + shown(k, url)]]);
-			});
-			if (!lines.length) lines.push([["tl-err", t("term_no_contact")]]);
-		} else if (low === "hire" || low === "sudo hire-me") {
-			var wa = safeUrl(C.links.whatsapp, "link");
-			if (wa) {
-				lines.push([["tl-ok", t("term_opening")]]);
-				setTimeout(function () { window.open(wa, "_blank", "noopener,noreferrer"); }, 220);
-			} else lines.push([["tl-err", t("term_no_contact")]]);
-		} else if (low === "theme" || low === "dark" || low === "light") {
-			$("themeBtn").click();
-			lines.push([["tl-ok", t("term_theme_switched")]]);
-		} else if (low === "lang" || low === "language") {
-			$("langBtn").click();
-		} else {
-			lines.push([["tl-err", t("term_unknown")]]);
-		}
-		lines.forEach(function (l) { box.appendChild(termLine(l)); });
-		box.scrollTop = box.scrollHeight;
-	}
-	function setupTerminal() {
-		var form = $("termForm"), input = $("termInput");
-		if (!form || !input) return;
-		form.addEventListener("submit", function (e) {
-			e.preventDefault();
-			var v = input.value; input.value = "";
-			runTerm(v);
-		});
-		document.querySelectorAll("[data-cmd]").forEach(function (btn) {
-			btn.addEventListener("click", function () { runTerm(btn.getAttribute("data-cmd")); });
-		});
-	}
-
 	/* ---------- لوحة الأوامر (Ctrl + K) ---------- */
 	var PAL = [
 		{ id: "hire", icon: "⚡", cmd: "sudo hire-me", sub: { ar: "تواصل معي عبر واتساب", en: "Message me on WhatsApp" }, keys: "hire whatsapp contact تواصل واتساب" },
@@ -627,7 +557,8 @@
 		{ id: "skills", icon: "{ }", cmd: "cat skills.json", sub: { ar: "المهارات والتقنيات", en: "Skills & technologies" }, keys: "skills cat json مهارات تقنيات" },
 		{ id: "process", icon: "◈", cmd: "open process", sub: { ar: "طريقة الشغل — من الفكرة للإطلاق", en: "How I work — idea to launch" }, keys: "process steps how work طريقة خطوات" },
 		{ id: "idea", icon: "✦", cmd: "open mindset", sub: { ar: "المبدأ — ليه التقنية تتحس سحر", en: "The mindset — why it should feel effortless" }, keys: "mindset idea about manifesto مبدأ فلسفة" },
-		{ id: "terminal", icon: ">_", cmd: "open terminal", sub: { ar: "جرّب التيرمينال", en: "Try the terminal" }, keys: "terminal shell cli تيرمينال" },
+		{ id: "lab", icon: "✦", cmd: "open playground", sub: { ar: "المختبر — جرّب التصميم لايف + مدار 3D", en: "The Lab — live playground & 3D orbit" }, keys: "lab playground css live مختبر تجربة" },
+		{ id: "neon", icon: "◆", cmd: "toggle gold neon", sub: { ar: "وضع Gold Neon — مفاجأة المبرمجين", en: "Gold Neon mode — a developer surprise" }, keys: "gold neon easter egg secret ذهبي نيون سر" },
 		{ id: "contact", icon: "✉", cmd: "open contact", sub: { ar: "روابط التواصل", en: "Contact links" }, keys: "contact links تواصل روابط" },
 		{ id: "email", icon: "@", cmd: "copy email", sub: { ar: "انسخ البريد الإلكتروني", en: "Copy my email address" }, keys: "email copy mail نسخ بريد" },
 		{ id: "theme", icon: "◐", cmd: "toggle theme", sub: { ar: "الوضع الليلي / الفاتح", en: "Dark / light mode" }, keys: "theme dark light وضع ليلي فاتح" }
@@ -653,10 +584,9 @@
 		else if (id === "process") scrollToSection("process");
 		else if (id === "idea") scrollToSection("idea");
 		else if (id === "contact") scrollToSection("contact");
-		else if (id === "terminal") {
-			scrollToSection("terminal");
-			var ti = $("termInput"); if (ti) setTimeout(function () { try { ti.focus({ preventScroll: true }); } catch (e) { ti.focus(); } }, 450);
-		} else if (id === "email") {
+		else if (id === "lab") scrollToSection("lab");
+		else if (id === "neon") { if (window.__hmToggleNeon) window.__hmToggleNeon(); }
+		else if (id === "email") {
 			var mail = safeUrl(C.links.email, "mailto").replace(/^mailto:/i, "").split("?")[0];
 			if (mail) copyText(mail, function () { toast(t("copied")); });
 		} else if (id === "theme") $("themeBtn").click();
@@ -750,6 +680,6 @@
 
 	/* ---------- تشغيل ---------- */
 	$("year").textContent = new Date().getFullYear();
-	applyTheme(); setupTerminal(); setupPalette(); applyLang(); setupSpy(); setupHeaderShadow(); setupPointerFx(); setupMarquee();
+	applyTheme(); setupPalette(); applyLang(); setupSpy(); setupHeaderShadow(); setupPointerFx(); setupMarquee();
 	setInterval(tick, 1000);
 })();

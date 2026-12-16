@@ -13,8 +13,8 @@ body { overflow-x: clip; max-width: 100%; }
 html::before {
   content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background:
-    radial-gradient(40% 35% at 20% 25%, rgba(129,140,248,.10), transparent 70%),
-    radial-gradient(35% 30% at 80% 70%, rgba(244,114,182,.07), transparent 70%);
+    radial-gradient(40% 35% at 20% 25%, rgba(232,180,74,.08), transparent 70%),
+    radial-gradient(35% 30% at 80% 70%, rgba(16,185,129,.07), transparent 70%);
   animation: aurora 28s ease-in-out infinite alternate;
 }
 @keyframes aurora { to { transform: translate3d(3%, 3%, 0) scale(1.05); } }
@@ -140,7 +140,7 @@ html::before {
 }
 .orbit__glow {
   position: absolute; inset: 18%; border-radius: 50%;
-  background: radial-gradient(circle, rgba(129, 140, 248, .16), transparent 68%);
+  background: radial-gradient(circle, rgba(232, 180, 74, .16), transparent 68%);
   filter: blur(8px);
 }
 @keyframes orbit-a { to { transform: rotateX(74deg) rotateZ(360deg); } }
@@ -151,7 +151,7 @@ html::before {
 .cursor-glow {
   position: fixed; z-index: -1; top: 0; left: 0; width: 520px; height: 520px;
   margin: -260px 0 0 -260px; pointer-events: none; border-radius: 50%;
-  background: radial-gradient(circle, rgba(129, 140, 248, .13), transparent 65%);
+  background: radial-gradient(circle, rgba(232, 180, 74, .13), rgba(16, 185, 129, .07) 38%, transparent 66%);
   transform: translate3d(-999px, -999px, 0);
 }
 
@@ -215,9 +215,9 @@ html::before {
 /* ---------- 1) خلفية ألوان هادية بعيدة عن الأخضر ---------- */
 html::before {
   background:
-    radial-gradient(42% 38% at 18% 22%, rgba(129, 140, 248, .18), transparent 70%),
-    radial-gradient(38% 34% at 82% 72%, rgba(56, 189, 248, .13), transparent 70%),
-    radial-gradient(30% 28% at 60% 30%, rgba(244, 114, 182, .09), transparent 70%);
+    radial-gradient(42% 38% at 18% 22%, rgba(232, 180, 74, .11), transparent 70%),
+    radial-gradient(38% 34% at 82% 72%, rgba(16, 185, 129, .11), transparent 70%),
+    radial-gradient(30% 28% at 60% 30%, rgba(246, 210, 122, .06), transparent 70%);
   animation-duration: 16s;
 }
 
@@ -254,8 +254,8 @@ html::before {
   width: min(120vw, 470px); aspect-ratio: 1; translate: -50% 0;
   border-radius: 50%; pointer-events: none;
   background: conic-gradient(from 0deg,
-    transparent 0deg, rgba(129, 140, 248, .9) 70deg, transparent 145deg,
-    rgba(56, 189, 248, .65) 215deg, transparent 290deg, rgba(167, 139, 250, .9) 360deg);
+    transparent 0deg, rgba(232, 180, 74, .95) 70deg, transparent 145deg,
+    rgba(16, 185, 129, .75) 215deg, transparent 290deg, rgba(246, 210, 122, .95) 360deg);
   filter: blur(36px); opacity: .55;
   animation: aura-spin 10s linear infinite;
 }
@@ -265,28 +265,28 @@ html::before {
 
 /* مدارات أوضح وألمع */
 .orbit__ring {
-  border-color: rgba(129, 140, 248, .55);
-  box-shadow: 0 0 34px rgba(129, 140, 248, .18), inset 0 0 34px rgba(129, 140, 248, .10);
+  border-color: rgba(232, 180, 74, .55);
+  box-shadow: 0 0 34px rgba(232, 180, 74, .18), inset 0 0 34px rgba(232, 180, 74, .10);
 }
-.orbit__ring--2 { border-color: rgba(56, 189, 248, .45); }
-.orbit__ring--3 { border-color: rgba(167, 139, 250, .40); }
+.orbit__ring--2 { border-color: rgba(52, 211, 153, .45); }
+.orbit__ring--3 { border-color: rgba(246, 210, 122, .40); }
 .orbit__ring::after {
   width: 12px; height: 12px; margin-left: -6px; top: -6px;
-  box-shadow: 0 0 22px 5px rgba(129, 140, 248, .9);
+  box-shadow: 0 0 22px 5px rgba(232, 180, 74, .9);
 }
 .orbit__ring--2::after { width: 9px; height: 9px; margin-left: -4.5px; top: -4.5px; }
 .orbit__ring--3::after { width: 7px; height: 7px; margin-left: -3.5px; top: -3.5px; opacity: .9; }
 .orbit__ring--1::before {
   content: ""; position: absolute; bottom: -6px; left: 50%;
   width: 10px; height: 10px; margin-left: -5px; border-radius: 50%;
-  background: #a5b4fc; box-shadow: 0 0 18px 4px rgba(129, 140, 248, .85);
+  background: #F9E2A0; box-shadow: 0 0 18px 4px rgba(232, 180, 74, .85);
 }
 
 /* ---------- 4) الاسم بلمعة متحركة مستمرة ---------- */
 .hero__name {
   background: linear-gradient(100deg,
-    var(--text) 0%, var(--text) 28%, var(--accent-text) 46%, #6ee7b7 52%,
-    var(--accent-text) 58%, var(--text) 76%, var(--text) 100%);
+    var(--text) 0%, var(--text) 26%, #F9E2A0 44%, #6ee7b7 52%,
+    #E8B44A 58%, var(--text) 76%, var(--text) 100%);
   background-size: 300% 100%;
   -webkit-background-clip: text; background-clip: text;
   color: transparent; -webkit-text-fill-color: transparent;
@@ -349,7 +349,7 @@ html::before {
 .section__head::before {
   inset-inline: -10px;
   font-size: clamp(4rem, 15vw, 11rem);
-  -webkit-text-stroke: 2px rgba(16, 185, 129, .4);
+  -webkit-text-stroke: 1.5px rgba(232, 180, 74, .38);
   filter: drop-shadow(0 0 14px rgba(16, 185, 129, .22));
 }
 @keyframes ghost-drift {
@@ -457,7 +457,7 @@ main, .footer { position: relative; z-index: 1; }
 .photo::after {
   content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
   background: radial-gradient(180px circle at var(--gx, 30%) var(--gy, 20%),
-    rgba(255, 255, 255, .30), rgba(129, 140, 248, .14) 40%, transparent 68%);
+    rgba(255, 255, 255, .30), rgba(232, 180, 74, .18) 40%, transparent 68%);
   mix-blend-mode: screen; opacity: .85; transition: opacity .3s;
 }
 

@@ -1,0 +1,661 @@
+/* ==========================================================
+   stage.css — طبقة المسرح: هوية ذهبي × أخضر زمردي + 3D حقيقي
+   + سكرول 3D + المختبر (Playground) + مدار التقنيات + Gold Neon
+   (تُحمَّل بعد experience.css فبتاخد الأولوية)
+   ========================================================== */
+
+:root {
+  --gold-1: #F9E2A0;
+  --gold-2: #E8B44A;
+  --gold-3: #B8862B;
+  --em-1: #6EE7B7;
+  --em-2: #34D399;
+  --em-3: #10B981;
+  --grad-goldem: linear-gradient(100deg, #F9E2A0 0%, #E8B44A 30%, #34D399 68%, #10B981 100%);
+}
+@keyframes gold-em-shine {
+  from { background-position: 0% 50%; }
+  to   { background-position: 100% 50%; }
+}
+
+/* ==========================================================
+   1) العناوين البارزة: ذهبي مدموج بالأخضر — من غير أي بنفسجي
+   ========================================================== */
+/* التدرّج بيتطبّق على كل كلمة لوحدها — لأن background-clip:text على الأب
+   بيتعارض مع transform على الـ spans في Chrome وبتختفي الكتابة */
+.section__head--xl h2 { animation: none; }
+.section__head--xl h2 .word {
+  background: var(--grad-goldem);
+  background-size: 220% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent;
+  animation: gold-em-shine 7s ease-in-out infinite alternate;
+}
+.hero__big em, .manifesto__line--em {
+  filter: drop-shadow(0 0 22px rgba(232, 180, 74, .22));
+}
+.manifesto__big { perspective: 900px; }
+.manifesto__line { transform-origin: 50% 100%; }
+
+/* ==========================================================
+   2) الهيرو 3D: عناصر طالعة من الشاشة بعمق حقيقي
+   ========================================================== */
+.hero__pin { perspective: 1600px; perspective-origin: 62% 36%; }
+
+/* أرضية شبكية بمنظور 3D تحت الهيرو */
+.hero__floor {
+  position: absolute; z-index: 0; left: 50%; bottom: -4%;
+  width: 165%; height: 54%; translate: -50% 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(232, 180, 74, .20) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16, 185, 129, .16) 1px, transparent 1px);
+  background-size: 58px 58px;
+  transform: perspective(520px) rotateX(70deg);
+  transform-origin: 50% 100%;
+  -webkit-mask-image: linear-gradient(to top, #000 6%, transparent 86%);
+          mask-image: linear-gradient(to top, #000 6%, transparent 86%);
+  opacity: .8;
+}
+
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  .hero__inner, .hero__text, .hero__side { transform-style: preserve-3d; }
+
+  /* نصوص الهيرو على أعماق مختلفة */
+  .hero__text > .tag { translate: 0 0 16px; }
+  .hero__text > .hero__name { translate: 0 0 34px; }
+  .hero__text > .hero__bio { translate: 0 0 10px; }
+  .hero__text > .hero__cta { translate: 0 0 26px; }
+
+  /* محرر الأكواد طالع لقدّام الشاشة بميل 3D */
+  .hero__text > .ide {
+    translate: 0 -4px 58px;
+    rotate: y -13deg;
+    transform-origin: 0 50%;
+    transform-style: preserve-3d;
+    transition: rotate .45s cubic-bezier(.16, 1, .3, 1), translate .45s cubic-bezier(.16, 1, .3, 1);
+  }
+  [dir="rtl"] .hero__text > .ide { rotate: y 13deg; transform-origin: 100% 50%; }
+  @media (hover: hover) {
+    .hero__text > .ide:hover { rotate: y 0deg; translate: 0 -4px 84px; }
+  }
+
+  /* جانب الصورة: كارت بعمق + شرائح طايرة قدامه */
+  .hero__side .photo { translate: 0 0 46px; }
+  .hero__side .status  { translate: 0 0 76px; }
+
+  .hero3d {
+    position: absolute; z-index: 0; top: 0; left: 50%;
+    width: min(100%, 300px); aspect-ratio: 1 / 1;
+    translate: -50% 0;
+    pointer-events: none; transform-style: preserve-3d;
+  }
+  .hero3d__plate {
+    position: absolute; inset: 5% 0;
+    border-radius: 28px;
+    border: 1px solid rgba(232, 180, 74, .40);
+    background: linear-gradient(150deg, rgba(246, 210, 122, .20), rgba(16, 185, 129, .12));
+  }
+  .hero3d__plate--back { translate: 0 0 -96px; rotate: y 16deg; opacity: .5; filter: blur(1px); }
+  .hero3d__plate--mid  { translate: 0 0 -48px; rotate: y 9deg; opacity: .8; border-color: rgba(52, 211, 153, .40); }
+  .hero3d__ring {
+    position: absolute; inset: -7% -11%;
+    border-radius: 50%;
+    border: 1.5px solid rgba(246, 210, 122, .48);
+    translate: 0 0 86px; rotate: x 72deg;
+    box-shadow: 0 0 34px rgba(232, 180, 74, .24), inset 0 0 24px rgba(16, 185, 129, .16);
+  }
+
+  /* شرائح التقنيات: أعماق مختلفة عشان تخرج من الكادر */
+  .hero-chip {
+    translate: calc(var(--px, 0) * 26px) calc(var(--py, 0) * 26px) var(--z, 70px);
+    padding: 9px 13px 9px 9px; font-size: .8rem;
+    border-color: rgba(232, 180, 74, .32);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, .34), 0 0 0 1px rgba(246, 210, 122, .10) inset, 0 0 26px -10px rgba(232, 180, 74, .55);
+  }
+  .hero-chip img { width: 24px; height: 24px; }
+  .hero-chip--1 { --z: 120px; }
+  .hero-chip--2 { --z: 156px; }
+  .hero-chip--3 { --z: 92px; }
+  .hero-chip--2 { inset-inline-start: -6%; }
+  .hero-chip--4 {
+    top: 22%; inset-inline-start: auto; inset-inline-end: -14%;
+    --z: 138px;
+    animation: chip-float 7s ease-in-out -1.2s infinite;
+  }
+  .hero-chip--5 {
+    bottom: 16%; inset-inline-start: auto; inset-inline-end: -10%;
+    --z: 108px;
+    animation: chip-float 8.2s ease-in-out -3.4s infinite;
+  }
+  /* في العربي الناحية الخارجية للصورة هي الشمال — الشرائح تخرج بعيد عن النص
+     (القيم محسوبة مع تكبير البرسبكتيف فتبعد عن حدود الشاشة وعن عمود النص) */
+  [dir="rtl"] .hero-chip--1 { inset-inline-start: auto; inset-inline-end: -9%; }
+  [dir="rtl"] .hero-chip--2 { inset-inline-start: auto; inset-inline-end: -14%; }
+  [dir="rtl"] .hero-chip--3 { inset-inline-start: auto; inset-inline-end: -4%; }
+  [dir="rtl"] .hero-chip--4 { inset-inline-start: 4%; inset-inline-end: auto; }
+  [dir="rtl"] .hero-chip--5 { inset-inline-start: -8%; inset-inline-end: auto; }
+}
+@media (max-width: 1180px) {
+  .hero-chip--4, .hero-chip--5 { display: none; }
+}
+/* على الشاشات الأضيق: الشرائح تقرّب من الصورة عشان ما تتقصّش من حدود الشاشة */
+@media (min-width: 901px) and (max-width: 1380px) {
+  .hero-chip--1 { inset-inline-start: -2%; }
+  .hero-chip--2 { inset-inline-start: 7%; }
+  .hero-chip--3 { inset-inline-start: 3%; }
+  [dir="rtl"] .hero-chip--1 { inset-inline-start: auto; inset-inline-end: -2%; }
+  [dir="rtl"] .hero-chip--2 { inset-inline-start: auto; inset-inline-end: -1%; }
+  [dir="rtl"] .hero-chip--3 { inset-inline-start: auto; inset-inline-end: 4%; }
+  [dir="rtl"] .hero-chip--4 { inset-inline-start: 11%; inset-inline-end: auto; }
+  [dir="rtl"] .hero-chip--5 { inset-inline-start: 0%; inset-inline-end: auto; }
+}
+@media (min-width: 901px) and (max-width: 1180px) {
+  /* في العربي على الشاشات الضيقة: الشرائح تقعد جوّه حدود الشاشة فوق حرف الصورة */
+  [dir="rtl"] .hero-chip--1 { inset-inline-end: 4%; }
+  [dir="rtl"] .hero-chip--2 { inset-inline-end: 10%; }
+  [dir="rtl"] .hero-chip--3 { inset-inline-end: 12%; }
+}
+
+/* ==========================================================
+   3) محرر الأكواد الذاتي (Self-typing IDE)
+   ========================================================== */
+.ide {
+  box-shadow: 0 26px 60px rgba(0, 0, 0, .46), 0 0 0 1px rgba(232, 180, 74, .16), 0 0 46px -14px rgba(232, 180, 74, .42);
+}
+.ide__tabs span { opacity: .68; transition: background .25s ease, color .25s ease, opacity .25s ease; }
+.ide__tabs span.is-on {
+  opacity: 1; color: #F9E2A0;
+  border-color: rgba(232, 180, 74, .38);
+  box-shadow: 0 0 16px -6px rgba(232, 180, 74, .6);
+}
+.ide__row > span:last-child { display: inline-block; min-height: 1em; }
+.ide__row.is-active > span:last-child::after {
+  content: ""; display: inline-block;
+  width: 7px; height: 1.02em; margin-left: 2px;
+  vertical-align: text-bottom; border-radius: 1px;
+  background: #F6D27A; box-shadow: 0 0 10px rgba(232, 180, 74, .85);
+  animation: ide-caret 1s steps(1) infinite;
+}
+@keyframes ide-caret { 50% { opacity: 0; } }
+.ide__code { white-space: pre; }
+.ide__row { white-space: pre; }
+
+/* ==========================================================
+   4) سكرول 3D: حركة أعمق مع السكرول (من غير أي JS)
+   ========================================================== */
+@keyframes hero-main-out {
+  0%, 12% { opacity: 1; transform: perspective(1500px) translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) scale(1); }
+  44% { opacity: 0; transform: perspective(1500px) translate3d(0, -70px, -130px) rotateX(14deg) rotateY(-7deg) scale(.8); }
+  100% { opacity: 0; transform: perspective(1500px) translate3d(0, -110px, -190px) rotateX(18deg) rotateY(-9deg) scale(.74); }
+}
+@keyframes hero-statement {
+  0%, 40% { opacity: 0; transform: perspective(1200px) translate3d(0, 90px, -70px) scale(.9) rotateX(-14deg) rotateY(6deg); }
+  56%, 84% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: perspective(1200px) translate3d(0, -70px, 60px) scale(.93) rotateX(10deg) rotateY(-5deg); }
+}
+@keyframes line-in {
+  from { opacity: 0; translate: 0 84px; transform: perspective(900px) rotateX(-42deg) rotateY(8deg); }
+  to   { opacity: 1; translate: 0 0; transform: perspective(900px) rotateX(0deg) rotateY(0deg); }
+}
+@keyframes pillar-in {
+  from { opacity: 0; translate: 0 90px; scale: .9; transform: perspective(1000px) rotateX(24deg) rotateY(-6deg); }
+  55% { opacity: 1; }
+  to   { opacity: 1; translate: 0 0; scale: 1; transform: perspective(1000px) rotateX(0deg) rotateY(0deg); }
+}
+@keyframes showcase-in {
+  from { opacity: 0; translate: 0 74px; scale: .9; transform: perspective(1400px) rotateY(10deg) rotateX(9deg); }
+  55% { opacity: 1; }
+  to   { opacity: 1; translate: 0 0; scale: 1; transform: perspective(1400px) rotateY(0deg) rotateX(0deg); }
+}
+@keyframes hl-in {
+  from { opacity: 0; translate: 0 80px; scale: .9; transform: perspective(1100px) rotateX(28deg) rotateY(6deg); }
+  55% { opacity: 1; }
+  to   { opacity: 1; translate: 0 0; scale: 1; transform: perspective(1100px) rotateX(0deg) rotateY(0deg); }
+}
+
+/* عناوين الأقسام: الكلمات بتتقلب 3D مع السكرول (بدل ظهور JS) */
+.section__head { view-timeline-name: --mhead; view-timeline-axis: block; }
+.section__head .word { opacity: 1; transform: none; transition: none; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .section__head .word {
+      animation: word-in linear both;
+      animation-timeline: --mhead;
+      animation-range: entry 18% cover 55%;
+    }
+    @keyframes word-in {
+      from { opacity: 0; transform: perspective(700px) translateY(26px) rotateX(-48deg); }
+      to   { opacity: 1; transform: none; }
+    }
+    /* العناوين الكبيرة: حركة الدخول + لمعة الذهبي مع بعض */
+    .section__head--xl h2 .word {
+      animation: word-in linear both, gold-em-shine 7s ease-in-out infinite alternate;
+      animation-timeline: --mhead, auto;
+      animation-range: entry 18% cover 55%, normal;
+    }
+  }
+}
+
+/* تراك المهارات المثبت: perspective + ميل 3D مع السكرول */
+@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  .skills-viewport { perspective: 1800px; perspective-origin: 50% 38%; }
+  .skills-track { transform-style: preserve-3d; }
+  @supports (animation-timeline: view()) {
+    .skills-track {
+      animation: skills-move-ltr linear both, skills-tilt linear both;
+      animation-timeline: --skills, --skills;
+      animation-range: contain 0% contain 100%, contain 0% contain 100%;
+    }
+    [dir="rtl"] .skills-track { animation-name: skills-move-rtl, skills-tilt; }
+    @keyframes skills-tilt {
+      0%   { rotate: x 15deg; }
+      46%  { rotate: x 0deg; }
+      100% { rotate: x -9deg; }
+    }
+  }
+}
+
+/* كروت الطريقة: دخول 3D + تتراكم على بعضها مع السكرول */
+.step { view-timeline-name: --step; view-timeline-axis: block; transform-origin: 50% 0%; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .step {
+      animation: step-3d linear both;
+      animation-timeline: --step;
+      animation-range: entry 0% cover 38%;
+    }
+    @keyframes step-3d {
+      from { opacity: .35; translate: 0 72px; scale: .9; rotate: x 20deg; }
+      60%  { opacity: 1; }
+      to   { opacity: 1; translate: 0 0; scale: 1; rotate: x 0deg; }
+    }
+  }
+}
+
+/* الشريط الكبير: ذهبي وأخضر بالتناوب */
+.ribbon span { -webkit-text-stroke: 1.5px rgba(232, 180, 74, .74); }
+.ribbon span:nth-of-type(even) { -webkit-text-stroke-color: rgba(52, 211, 153, .66); }
+.ribbon i { color: var(--gold-2); }
+
+/* ==========================================================
+   5) المختبر: Playground تفاعلي + مدار تقنيات 3D
+   ========================================================== */
+.lab {
+  position: relative; overflow: clip;
+  padding-block: clamp(90px, 12vh, 140px);
+  background:
+    radial-gradient(52% 40% at 14% 12%, rgba(232, 180, 74, .10), transparent 70%),
+    radial-gradient(42% 36% at 88% 84%, rgba(16, 185, 129, .10), transparent 70%);
+}
+.lab__grid {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(18px, 2.6vw, 32px); align-items: stretch;
+}
+.lab__editor {
+  position: relative; display: flex; flex-direction: column; min-width: 0;
+  border-radius: 20px; overflow: hidden;
+  background: #151212;
+  border: 1px solid rgba(232, 180, 74, .24);
+  box-shadow: 0 30px 70px -34px rgba(0, 0, 0, .62), 0 0 0 1px rgba(232, 180, 74, .06), 0 0 54px -18px rgba(232, 180, 74, .30);
+  font-family: var(--mono); text-align: left;
+}
+.lab__editor::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(90% 60% at 0% 0%, rgba(246, 210, 122, .10), transparent 60%),
+    radial-gradient(80% 60% at 100% 100%, rgba(16, 185, 129, .10), transparent 60%);
+}
+.lab__bar {
+  position: relative; display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px; background: #1d1818; border-bottom: 1px solid rgba(255, 255, 255, .07);
+}
+.lab__file { font-size: .7rem; color: #9c9191; }
+.lab__live {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 6px;
+  font-size: .6rem; color: var(--gold-1); letter-spacing: .08em; text-transform: uppercase;
+}
+.lab__live i {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--em-2);
+  box-shadow: 0 0 10px rgba(52, 211, 153, .9);
+  animation: lab-pulse 1.6s ease-in-out infinite;
+}
+@keyframes lab-pulse { 50% { opacity: .35; } }
+.lab__area {
+  position: relative; display: flex; flex: 1; min-height: 232px;
+  padding: 14px 0; background: rgba(0, 0, 0, .16);
+}
+.lab__gutter {
+  flex: none; width: 42px; padding: 0 10px 0 0; text-align: right;
+  font-size: .78rem; line-height: 1.9; color: #5c5353;
+  border-right: 1px solid rgba(255, 255, 255, .06);
+  white-space: pre; overflow: hidden; user-select: none;
+}
+.lab__code {
+  flex: 1; min-width: 0; resize: none; border: 0; outline: 0; background: transparent;
+  color: #ece5da; font-family: inherit; font-size: .8rem; line-height: 1.9;
+  padding: 0 14px; white-space: pre; overflow: auto;
+  caret-color: var(--gold-1); tab-size: 2;
+}
+.lab__code::selection { background: rgba(232, 180, 74, .3); }
+.lab__foot {
+  position: relative; display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; flex-wrap: wrap; padding: 10px 14px;
+  border-top: 1px solid rgba(255, 255, 255, .07); background: #1a1515;
+}
+.lab__presets { display: flex; gap: 6px; flex-wrap: wrap; }
+.lab__preset, .lab__reset {
+  font-family: var(--mono); font-size: .68rem; padding: 6px 12px; border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .13); background: transparent; color: #cfc7bf;
+  cursor: pointer; transition: border-color .2s, color .2s, background .2s, box-shadow .2s;
+}
+.lab__preset:hover, .lab__reset:hover { border-color: var(--gold-2); color: var(--gold-1); }
+.lab__preset.is-on {
+  background: linear-gradient(100deg, #F6D27A, #34D399);
+  color: #1a1414; border-color: transparent; font-weight: 700;
+  box-shadow: 0 6px 18px -8px rgba(232, 180, 74, .7);
+}
+.lab__stat {
+  position: relative; margin: 0; padding: 0 14px 10px; background: #1a1515;
+  font-size: .62rem; color: var(--em-1);
+}
+.lab__stat.is-err { color: #fca5a5; }
+
+.lab__stage {
+  position: relative; display: grid; place-items: center; min-width: 0;
+  padding: clamp(22px, 4vw, 48px); border-radius: 20px; overflow: hidden;
+  border: 1px solid var(--border);
+  background:
+    radial-gradient(80% 70% at 50% 18%, rgba(232, 180, 74, .10), transparent 70%),
+    linear-gradient(160deg, var(--surface), var(--surface-2));
+  perspective: 1100px;
+}
+.lab__stage::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .05) 1px, transparent 1px);
+  background-size: 34px 34px;
+  -webkit-mask-image: radial-gradient(72% 72% at 50% 50%, #000, transparent 86%);
+          mask-image: radial-gradient(72% 72% at 50% 50%, #000, transparent 86%);
+}
+.lab__preview {
+  --card-radius: 26px; --gold: #F6D27A; --emerald: #34D399;
+  --tilt: 14deg; --glow: .7; --depth: 46px;
+  position: relative; width: min(100%, 300px); transform-style: preserve-3d;
+}
+.lab__card {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 26px 22px 24px; text-align: center; color: #f6f0e8;
+  border-radius: var(--card-radius);
+  border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
+  background: linear-gradient(155deg,
+    color-mix(in srgb, var(--gold) 24%, #1c1717) 0%,
+    #171313 46%,
+    color-mix(in srgb, var(--emerald) 30%, #14110f) 100%);
+  box-shadow:
+    0 18px 40px -18px rgba(0, 0, 0, .7),
+    0 0 44px color-mix(in srgb, var(--gold) calc(var(--glow) * 45%), transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--gold) 40%, transparent);
+  transform: perspective(900px)
+    rotateY(calc(var(--tilt) * -1 + var(--pry, 0deg)))
+    rotateX(calc(var(--tilt) * .45 + var(--prx, 0deg)))
+    translateZ(calc(var(--depth) * .35));
+  transition: box-shadow .35s ease, border-radius .25s ease, border-color .25s ease;
+}
+.lab__shadow {
+  position: absolute; z-index: 0; left: 50%; bottom: -28px;
+  width: 76%; height: 38px; translate: -50% 0; border-radius: 50%;
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--gold) calc(var(--glow) * 60%), transparent), transparent 70%);
+  filter: blur(10px); pointer-events: none;
+}
+.lab__badge {
+  font-family: var(--mono); font-size: .6rem; letter-spacing: .08em; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 999px;
+  color: var(--gold-1); background: rgba(232, 180, 74, .12); border: 1px solid rgba(232, 180, 74, .28);
+}
+.lab__avatar {
+  width: 84px; height: 84px; margin-top: 8px; border-radius: 50%; padding: 3px;
+  background: linear-gradient(135deg, var(--gold), var(--emerald));
+  box-shadow: 0 12px 28px -10px rgba(0, 0, 0, .6), 0 0 28px -8px color-mix(in srgb, var(--gold) 70%, transparent);
+}
+.lab__avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.lab__name { margin-top: 6px; font-size: 1.22rem; font-weight: 700; line-height: 1.3; }
+.lab__role { font-family: var(--mono); font-size: .68rem; color: var(--em-1); }
+.lab__tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 10px; }
+.lab__tags span {
+  font-family: var(--mono); font-size: .62rem; padding: 4px 9px; border-radius: 999px;
+  color: #ece3d6; background: rgba(0, 0, 0, .28);
+  border: 1px solid color-mix(in srgb, var(--gold) 30%, transparent);
+}
+
+/* مدار التقنيات 3D */
+.stack-orbit {
+  position: relative; margin-top: clamp(70px, 10vh, 120px);
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+}
+.stack-orbit__hint { margin-top: 2px; color: var(--muted); font-size: .85rem; text-align: center; }
+.orbit3d-wrap {
+  position: relative; width: 100%; height: clamp(300px, 40vh, 380px);
+  display: grid; place-items: center; overflow: hidden;
+  perspective: 1300px; perspective-origin: 50% 42%;
+  touch-action: pan-y; cursor: grab;
+}
+.orbit3d-wrap.is-drag { cursor: grabbing; }
+.orbit3d-wrap::before {
+  content: ""; position: absolute; left: 50%; top: 50%;
+  width: min(640px, 88vw); height: min(640px, 88vw); translate: -50% -50%;
+  border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(232, 180, 74, .15), rgba(16, 185, 129, .08) 42%, transparent 68%);
+  filter: blur(8px);
+}
+.orbit3d-wrap::after {
+  content: ""; position: absolute; left: 50%; bottom: 10%;
+  width: min(520px, 80vw); height: 46px; translate: -50% 0;
+  border-radius: 50%; pointer-events: none;
+  background: radial-gradient(ellipse, rgba(232, 180, 74, .32), rgba(16, 185, 129, .15) 45%, transparent 72%);
+  filter: blur(6px);
+}
+.orbit3d {
+  position: relative; width: 100px; height: 100px;
+  transform-style: preserve-3d;
+  animation: orbit3d-spin 32s linear infinite;
+  will-change: transform;
+}
+.orbit3d-wrap:hover .orbit3d { animation-play-state: paused; }
+.orbit3d.is-manual { animation-play-state: paused; }
+.orbit3d__item {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  transform-style: preserve-3d;
+  transform: rotateY(calc(var(--i) * 360deg / var(--n))) translateZ(clamp(150px, 21vw, 230px));
+}
+.orbit3d__in {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px;
+  width: 96px; height: 96px; padding: 8px; border-radius: 22px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--surface) 88%, transparent), color-mix(in srgb, var(--surface-2) 82%, transparent));
+  border: 1px solid rgba(232, 180, 74, .34);
+  box-shadow: 0 16px 36px -14px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(246, 210, 122, .25), 0 0 28px -10px rgba(232, 180, 74, .45);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  -webkit-backface-visibility: hidden; backface-visibility: hidden;
+}
+.orbit3d__in img { width: 36px; height: 36px; object-fit: contain; }
+.orbit3d__in b { font-family: var(--mono); font-size: .6rem; font-weight: 600; color: var(--muted); white-space: nowrap; }
+@keyframes orbit3d-spin {
+  from { transform: rotateX(-10deg) rotateY(0deg); }
+  to   { transform: rotateX(-10deg) rotateY(-360deg); }
+}
+
+/* ==========================================================
+   6) لمسات تفاعلية: مغناطيس + ميل + توهج
+   ========================================================== */
+.btn, .btn-chip, .btn-icon, .showcase__link, .lab__preset, .lab__reset, .copy-btn, .contact-link {
+  translate: var(--tx, 0px) var(--ty, 0px);
+}
+.btn, .showcase__link, .lab__preset, .lab__reset, .copy-btn {
+  transition: translate .28s cubic-bezier(.16, 1, .3, 1), transform .2s, box-shadow .25s, border-color .25s, color .25s, background .25s;
+}
+.contact-link { transition: translate .32s cubic-bezier(.16, 1, .3, 1), border-color .25s, background .25s, box-shadow .3s, transform .3s; }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .pillar { --mx: 50%; --my: 50%; }
+  .pillar::before {
+    content: ""; position: absolute; inset: 0; z-index: 0; border-radius: inherit; pointer-events: none;
+    opacity: 0; transition: opacity .3s ease;
+    background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(232, 180, 74, .16), transparent 70%);
+  }
+  .pillar:hover::before { opacity: 1; }
+  .pillar > * { position: relative; z-index: 1; }
+  .pillar:hover {
+    transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-5px);
+    border-color: rgba(232, 180, 74, .55);
+    box-shadow: var(--shadow), 0 0 44px -18px rgba(232, 180, 74, .5);
+  }
+  .contact-link:hover {
+    box-shadow: 0 18px 40px -24px rgba(0, 0, 0, .65), 0 0 0 1px rgba(232, 180, 74, .24);
+  }
+  .highlight:hover { box-shadow: var(--shadow), 0 0 44px -18px rgba(232, 180, 74, .45); }
+  .skill-panel:hover { box-shadow: 0 24px 60px -34px rgba(0, 0, 0, .55), 0 0 44px -18px rgba(232, 180, 74, .45); }
+}
+
+/* ==========================================================
+   7) وضع Gold Neon (مفاجأة المبرمجين: اكتب gold)
+   ========================================================== */
+html.gold-mode {
+  --accent: #E8B44A;
+  --accent-text: #F6D27A;
+  --accent-soft: rgba(232, 180, 74, .16);
+  --on-accent: #241a05;
+}
+html.gold-mode body {
+  background:
+    radial-gradient(60% 40% at 50% 0%, rgba(232, 180, 74, .10), transparent 70%),
+    radial-gradient(50% 40% at 85% 75%, rgba(16, 185, 129, .08), transparent 70%),
+    var(--bg);
+}
+html.gold-mode .photo {
+  border-color: #F9E2A0;
+  box-shadow: 0 0 0 2px rgba(246, 210, 122, .5), 0 0 60px rgba(232, 180, 74, .55), 0 0 120px rgba(16, 185, 129, .35);
+}
+html.gold-mode .hero__name { filter: drop-shadow(0 0 18px rgba(232, 180, 74, .5)); }
+html.gold-mode .hero__big em,
+html.gold-mode .manifesto__line--em,
+html.gold-mode .section__head--xl h2 { filter: drop-shadow(0 0 26px rgba(232, 180, 74, .45)); }
+html.gold-mode .pillar,
+html.gold-mode .skill-panel,
+html.gold-mode .highlight,
+html.gold-mode .contact-link,
+html.gold-mode .step,
+html.gold-mode .showcase__frame,
+html.gold-mode .lab__editor,
+html.gold-mode .lab__stage {
+  border-color: rgba(232, 180, 74, .5);
+  box-shadow: 0 0 0 1px rgba(232, 180, 74, .2), 0 0 46px -14px rgba(232, 180, 74, .48);
+}
+html.gold-mode .brand__dot,
+html.gold-mode .status__dot { box-shadow: 0 0 14px rgba(232, 180, 74, .85); }
+html.gold-mode .section__head::before {
+  -webkit-text-stroke-color: rgba(246, 210, 122, .5);
+  filter: drop-shadow(0 0 18px rgba(232, 180, 74, .4));
+}
+
+/* ==========================================================
+   8) الموبايل: مشاهد سكرول 3D أخف + أداء أنعم
+   ========================================================== */
+.skills-swipe { display: none; }
+
+@media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .hero { view-timeline-name: --hero; view-timeline-axis: block; }
+  .hero__statement { transform-origin: 50% 100%; }
+  @supports (animation-timeline: view()) {
+    .hero__statement {
+      animation: mstatement linear both;
+      animation-timeline: --hero;
+      animation-range: entry 6% cover 62%;
+    }
+    @keyframes mstatement {
+      from { opacity: 0; transform: perspective(900px) translateY(64px) rotateX(-24deg) scale(.94); }
+      46%, 100% { opacity: 1; transform: none; }
+    }
+  }
+}
+
+@media (max-width: 760px) {
+  /* أرضية أخف على الموبايل */
+  .hero__floor { width: 240%; height: 40%; bottom: 0; opacity: .5; background-size: 44px 44px; }
+
+  /* كروت الطريقة بتتراكم على بعضها زي الديسكتوب */
+  .steps { padding-bottom: 28px; }
+  .step {
+    position: sticky;
+    min-height: min(52vh, 330px); padding: 24px 20px; border-radius: 22px;
+    gap: 20px;
+  }
+  .step:nth-child(1) { top: calc(var(--header-h) + 10px); }
+  .step:nth-child(2) { top: calc(var(--header-h) + 16px); }
+  .step:nth-child(3) { top: calc(var(--header-h) + 22px); }
+  .step:nth-child(4) { top: calc(var(--header-h) + 28px); }
+  .step__ghost { font-size: clamp(5rem, 26vw, 8rem); top: -12px; }
+  .step__body h3 { font-size: clamp(1.5rem, 6vw, 2rem); margin-bottom: 8px; }
+  .step__body p { font-size: .92rem; line-height: 1.8; }
+
+  /* تراك المهارات: لمسة 3D لكل كارت مع السكرول الأفقي */
+  .skills-pin { padding-bottom: 40px; }
+  .skills-swipe {
+    display: block; margin: 16px 20px 0; text-align: center;
+    font-family: var(--mono); font-size: .72rem; letter-spacing: .04em; color: var(--muted);
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .skill-panel {
+        view-timeline-name: --mpanel; view-timeline-axis: inline;
+        animation: mpanel-in linear both;
+        animation-timeline: --mpanel;
+        animation-range: entry 0% cover 45%;
+      }
+      @keyframes mpanel-in {
+        from { opacity: .5; scale: .9; rotate: y 18deg; }
+        to   { opacity: 1; scale: 1; rotate: y 0deg; }
+      }
+    }
+  }
+
+  /* تخفيف الحركات المستمرة التقيلة عشان السكرول يبقى أنعم */
+  .lang:nth-child(n+5) { display: none; }
+  .lang__in { animation: none !important; }
+  .hero__side::before { animation: none; opacity: .42; filter: blur(34px); }
+  html::before { animation: none; }
+  .btn--primary::after { animation: none; }
+  .hero__name, .hero__text > .hero__name { animation: none; background-position: 50% 0; }
+
+  /* المختبر على الموبايل */
+  .lab__grid { grid-template-columns: 1fr; }
+  .lab__area { min-height: 196px; }
+  .lab__code { font-size: .74rem; }
+  .lab__stage { padding: 28px 18px 34px; }
+  .orbit3d-wrap { height: 270px; perspective: 900px; }
+  .orbit3d { width: 78px; height: 78px; }
+  .orbit3d__item { transform: rotateY(calc(var(--i) * 360deg / var(--n))) translateZ(clamp(106px, 31vw, 150px)); }
+  .orbit3d__in { width: 74px; height: 74px; border-radius: 18px; gap: 4px; padding: 6px; }
+  .orbit3d__in img { width: 28px; height: 28px; }
+  .orbit3d__in b { font-size: .52rem; }
+}
+
+@media (max-width: 480px) {
+  .lab__foot { justify-content: center; }
+}
+
+/* ==========================================================
+   9) تقليل الحركة: 3D يبقى ثابت وواضح
+   ========================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .hero__floor, .hero3d { display: none; }
+  .hero__text > *, .hero__side .photo, .hero__side .status, .hero-chip {
+    rotate: none !important; translate: none !important;
+  }
+  .orbit3d { animation: none !important; }
+  .orbit3d__item { transform: rotateY(calc(var(--i) * 360deg / var(--n))) translateZ(0); }
+  .section__head .word { opacity: 1 !important; transform: none !important; }
+  .hero__big em, .manifesto__line--em, .section__head--xl h2, .section__head--xl h2 .word { animation: none !important; }
+  .skills-swipe { display: block; margin: 12px 20px 0; text-align: center; font-family: var(--mono); font-size: .72rem; color: var(--muted); }
+}
