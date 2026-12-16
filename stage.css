@@ -40,78 +40,88 @@
 /* ==========================================================
    2) الهيرو 3D: عناصر طالعة من الشاشة بعمق حقيقي
    ========================================================== */
-.hero__pin { perspective: 1600px; perspective-origin: 62% 36%; }
+.hero__pin {
+  perspective: 1250px;
+  perspective-origin: calc(62% - var(--hx, 0) * 9%) calc(36% - var(--hy, 0) * 9%);
+}
 
 /* أرضية شبكية بمنظور 3D تحت الهيرو */
 .hero__floor {
   position: absolute; z-index: 0; left: 50%; bottom: -4%;
-  width: 165%; height: 54%; translate: -50% 0;
+  width: 165%; height: 58%; translate: -50% 0;
   pointer-events: none;
   background-image:
-    linear-gradient(rgba(232, 180, 74, .20) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(16, 185, 129, .16) 1px, transparent 1px);
-  background-size: 58px 58px;
-  transform: perspective(520px) rotateX(70deg);
+    linear-gradient(rgba(232, 180, 74, .26) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16, 185, 129, .20) 1px, transparent 1px);
+  background-size: 54px 54px;
+  transform: perspective(480px) rotateX(72deg);
   transform-origin: 50% 100%;
-  -webkit-mask-image: linear-gradient(to top, #000 6%, transparent 86%);
-          mask-image: linear-gradient(to top, #000 6%, transparent 86%);
-  opacity: .8;
+  -webkit-mask-image: linear-gradient(to top, #000 8%, transparent 88%);
+          mask-image: linear-gradient(to top, #000 8%, transparent 88%);
+  opacity: .9;
 }
 
 @media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
   .hero__inner, .hero__text, .hero__side { transform-style: preserve-3d; }
 
-  /* نصوص الهيرو على أعماق مختلفة */
-  .hero__text > .tag { translate: 0 0 16px; }
-  .hero__text > .hero__name { translate: 0 0 34px; }
-  .hero__text > .hero__bio { translate: 0 0 10px; }
-  .hero__text > .hero__cta { translate: 0 0 26px; }
+  /* المشهد كله بيميل مع حركة الماوس (--hx/--hy من stage.js) */
+  .hero__inner {
+    rotate: y calc(var(--hx, 0) * 5deg) x calc(var(--hy, 0) * -4deg);
+    transition: rotate .55s cubic-bezier(.16, 1, .3, 1);
+  }
 
-  /* محرر الأكواد طالع لقدّام الشاشة بميل 3D */
+  /* نصوص الهيرو على أعماق مختلفة — فرق أوضح بين الطبقات */
+  .hero__text > .tag { translate: 0 0 30px; }
+  .hero__text > .hero__name { translate: 0 0 62px; }
+  .hero__text > .hero__bio { translate: 0 0 20px; }
+  .hero__text > .hero__cta { translate: 0 0 48px; }
+
+  /* محرر الأكواد طالع لقدّام الشاشة بميل 3D واضح */
   .hero__text > .ide {
-    translate: 0 -4px 58px;
-    rotate: y -13deg;
+    translate: 0 -6px 98px;
+    rotate: y -20deg;
     transform-origin: 0 50%;
     transform-style: preserve-3d;
     transition: rotate .45s cubic-bezier(.16, 1, .3, 1), translate .45s cubic-bezier(.16, 1, .3, 1);
+    box-shadow: 0 36px 80px rgba(0, 0, 0, .55), 0 0 0 1px rgba(232, 180, 74, .2), 0 0 60px -12px rgba(232, 180, 74, .5);
   }
-  [dir="rtl"] .hero__text > .ide { rotate: y 13deg; transform-origin: 100% 50%; }
+  [dir="rtl"] .hero__text > .ide { rotate: y 20deg; transform-origin: 100% 50%; }
   @media (hover: hover) {
-    .hero__text > .ide:hover { rotate: y 0deg; translate: 0 -4px 84px; }
+    .hero__text > .ide:hover { rotate: y 0deg; translate: 0 -6px 130px; }
   }
 
   /* جانب الصورة: كارت بعمق + شرائح طايرة قدامه */
-  .hero__side .photo { translate: 0 0 46px; }
-  .hero__side .status  { translate: 0 0 76px; }
+  .hero__side .photo { translate: 0 0 80px; }
+  .hero__side .status  { translate: 0 0 108px; }
 
   .hero3d {
     position: absolute; z-index: 0; top: 0; left: 50%;
-    width: min(100%, 300px); aspect-ratio: 1 / 1;
+    width: min(100%, 316px); aspect-ratio: 1 / 1;
     translate: -50% 0;
     pointer-events: none; transform-style: preserve-3d;
   }
   .hero3d__plate {
     position: absolute; inset: 5% 0;
     border-radius: 28px;
-    border: 1px solid rgba(232, 180, 74, .40);
-    background: linear-gradient(150deg, rgba(246, 210, 122, .20), rgba(16, 185, 129, .12));
+    border: 1px solid rgba(232, 180, 74, .44);
+    background: linear-gradient(150deg, rgba(246, 210, 122, .22), rgba(16, 185, 129, .13));
   }
-  .hero3d__plate--back { translate: 0 0 -96px; rotate: y 16deg; opacity: .5; filter: blur(1px); }
-  .hero3d__plate--mid  { translate: 0 0 -48px; rotate: y 9deg; opacity: .8; border-color: rgba(52, 211, 153, .40); }
+  .hero3d__plate--back { translate: 0 0 -150px; rotate: y 26deg; opacity: .55; filter: blur(1px); }
+  .hero3d__plate--mid  { translate: 0 0 -76px; rotate: y 15deg; opacity: .85; border-color: rgba(52, 211, 153, .44); }
   .hero3d__ring {
-    position: absolute; inset: -7% -11%;
+    position: absolute; inset: -9% -14%;
     border-radius: 50%;
-    border: 1.5px solid rgba(246, 210, 122, .48);
-    translate: 0 0 86px; rotate: x 72deg;
-    box-shadow: 0 0 34px rgba(232, 180, 74, .24), inset 0 0 24px rgba(16, 185, 129, .16);
+    border: 2px solid rgba(246, 210, 122, .56);
+    translate: 0 0 128px; rotate: x 68deg;
+    box-shadow: 0 0 44px rgba(232, 180, 74, .3), inset 0 0 28px rgba(16, 185, 129, .2);
   }
 
   /* شرائح التقنيات: أعماق مختلفة عشان تخرج من الكادر */
   .hero-chip {
-    translate: calc(var(--px, 0) * 26px) calc(var(--py, 0) * 26px) var(--z, 70px);
+    translate: calc(var(--px, 0) * 34px) calc(var(--py, 0) * 34px) var(--z, 70px);
     padding: 9px 13px 9px 9px; font-size: .8rem;
-    border-color: rgba(232, 180, 74, .32);
-    box-shadow: 0 18px 40px rgba(0, 0, 0, .34), 0 0 0 1px rgba(246, 210, 122, .10) inset, 0 0 26px -10px rgba(232, 180, 74, .55);
+    border-color: rgba(232, 180, 74, .36);
+    box-shadow: 0 22px 46px rgba(0, 0, 0, .4), 0 0 0 1px rgba(246, 210, 122, .12) inset, 0 0 30px -10px rgba(232, 180, 74, .6);
   }
   .hero-chip img { width: 24px; height: 24px; }
   .hero-chip--1 { --z: 120px; }
@@ -185,33 +195,33 @@
    4) سكرول 3D: حركة أعمق مع السكرول (من غير أي JS)
    ========================================================== */
 @keyframes hero-main-out {
-  0%, 12% { opacity: 1; transform: perspective(1500px) translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) scale(1); }
-  44% { opacity: 0; transform: perspective(1500px) translate3d(0, -70px, -130px) rotateX(14deg) rotateY(-7deg) scale(.8); }
-  100% { opacity: 0; transform: perspective(1500px) translate3d(0, -110px, -190px) rotateX(18deg) rotateY(-9deg) scale(.74); }
+  0%, 10% { opacity: 1; transform: perspective(1400px) translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) scale(1); }
+  46% { opacity: 0; transform: perspective(1400px) translate3d(0, -90px, -230px) rotateX(22deg) rotateY(-12deg) scale(.78); }
+  100% { opacity: 0; transform: perspective(1400px) translate3d(0, -140px, -300px) rotateX(28deg) rotateY(-16deg) scale(.72); }
 }
 @keyframes hero-statement {
-  0%, 40% { opacity: 0; transform: perspective(1200px) translate3d(0, 90px, -70px) scale(.9) rotateX(-14deg) rotateY(6deg); }
-  56%, 84% { opacity: 1; transform: none; }
-  100% { opacity: 0; transform: perspective(1200px) translate3d(0, -70px, 60px) scale(.93) rotateX(10deg) rotateY(-5deg); }
+  0%, 38% { opacity: 0; transform: perspective(1100px) translate3d(0, 120px, -160px) scale(.86) rotateX(-24deg) rotateY(12deg); }
+  56%, 82% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: perspective(1100px) translate3d(0, -90px, 110px) scale(.92) rotateX(16deg) rotateY(-10deg); }
 }
 @keyframes line-in {
-  from { opacity: 0; translate: 0 84px; transform: perspective(900px) rotateX(-42deg) rotateY(8deg); }
-  to   { opacity: 1; translate: 0 0; transform: perspective(900px) rotateX(0deg) rotateY(0deg); }
+  from { opacity: 0; translate: 0 100px -180px; transform: perspective(800px) rotateX(-62deg) rotateY(14deg) scale(.9); }
+  to   { opacity: 1; translate: 0 0 0; transform: perspective(800px) rotateX(0deg) rotateY(0deg) scale(1); }
 }
 @keyframes pillar-in {
-  from { opacity: 0; translate: 0 90px; scale: .9; transform: perspective(1000px) rotateX(24deg) rotateY(-6deg); }
+  from { opacity: 0; translate: 0 110px -120px; scale: .86; transform: perspective(900px) rotateX(36deg) rotateY(-14deg); }
   55% { opacity: 1; }
-  to   { opacity: 1; translate: 0 0; scale: 1; transform: perspective(1000px) rotateX(0deg) rotateY(0deg); }
+  to   { opacity: 1; translate: 0 0 0; scale: 1; transform: perspective(900px) rotateX(0deg) rotateY(0deg); }
 }
 @keyframes showcase-in {
-  from { opacity: 0; translate: 0 74px; scale: .9; transform: perspective(1400px) rotateY(10deg) rotateX(9deg); }
+  from { opacity: 0; translate: 0 90px -160px; scale: .85; transform: perspective(1200px) rotateY(22deg) rotateX(16deg); }
   55% { opacity: 1; }
-  to   { opacity: 1; translate: 0 0; scale: 1; transform: perspective(1400px) rotateY(0deg) rotateX(0deg); }
+  to   { opacity: 1; translate: 0 0 0; scale: 1; transform: perspective(1200px) rotateY(0deg) rotateX(0deg); }
 }
 @keyframes hl-in {
-  from { opacity: 0; translate: 0 80px; scale: .9; transform: perspective(1100px) rotateX(28deg) rotateY(6deg); }
+  from { opacity: 0; translate: 0 100px -120px; scale: .86; transform: perspective(1000px) rotateX(38deg) rotateY(12deg); }
   55% { opacity: 1; }
-  to   { opacity: 1; translate: 0 0; scale: 1; transform: perspective(1100px) rotateX(0deg) rotateY(0deg); }
+  to   { opacity: 1; translate: 0 0 0; scale: 1; transform: perspective(1000px) rotateX(0deg) rotateY(0deg); }
 }
 
 /* عناوين الأقسام: الكلمات بتتقلب 3D مع السكرول (بدل ظهور JS) */
@@ -222,24 +232,24 @@
     .section__head .word {
       animation: word-in linear both;
       animation-timeline: --mhead;
-      animation-range: entry 18% cover 55%;
+      animation-range: entry 12% cover 50%;
     }
     @keyframes word-in {
-      from { opacity: 0; transform: perspective(700px) translateY(26px) rotateX(-48deg); }
+      from { opacity: 0; transform: perspective(650px) translate3d(0, 40px, -140px) rotateX(-72deg); }
       to   { opacity: 1; transform: none; }
     }
     /* العناوين الكبيرة: حركة الدخول + لمعة الذهبي مع بعض */
     .section__head--xl h2 .word {
       animation: word-in linear both, gold-em-shine 7s ease-in-out infinite alternate;
       animation-timeline: --mhead, auto;
-      animation-range: entry 18% cover 55%, normal;
+      animation-range: entry 12% cover 50%, normal;
     }
   }
 }
 
 /* تراك المهارات المثبت: perspective + ميل 3D مع السكرول */
 @media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
-  .skills-viewport { perspective: 1800px; perspective-origin: 50% 38%; }
+  .skills-viewport { perspective: 1500px; perspective-origin: 50% 34%; }
   .skills-track { transform-style: preserve-3d; }
   @supports (animation-timeline: view()) {
     .skills-track {
@@ -249,26 +259,31 @@
     }
     [dir="rtl"] .skills-track { animation-name: skills-move-rtl, skills-tilt; }
     @keyframes skills-tilt {
-      0%   { rotate: x 15deg; }
+      0%   { rotate: x 22deg; }
       46%  { rotate: x 0deg; }
-      100% { rotate: x -9deg; }
+      100% { rotate: x -13deg; }
     }
+    /* كل كارت مهارة على عمق مختلف عن اللي جنبه = إحساس صف 3D حقيقي */
+    .skill-panel { transform-style: preserve-3d; }
+    .skill-panel:nth-child(odd)  { translate: 0 0 34px; }
+    .skill-panel:nth-child(even) { translate: 0 0 -34px; }
   }
 }
 
 /* كروت الطريقة: دخول 3D + تتراكم على بعضها مع السكرول */
 .step { view-timeline-name: --step; view-timeline-axis: block; transform-origin: 50% 0%; }
+.steps { perspective: 1200px; perspective-origin: 50% 30%; }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .step {
       animation: step-3d linear both;
       animation-timeline: --step;
-      animation-range: entry 0% cover 38%;
+      animation-range: entry 0% cover 40%;
     }
     @keyframes step-3d {
-      from { opacity: .35; translate: 0 72px; scale: .9; rotate: x 20deg; }
+      from { opacity: .28; translate: 0 120px -160px; scale: .86; rotate: x 32deg; }
       60%  { opacity: 1; }
-      to   { opacity: 1; translate: 0 0; scale: 1; rotate: x 0deg; }
+      to   { opacity: 1; translate: 0 0 0; scale: 1; rotate: x 0deg; }
     }
   }
 }
@@ -435,7 +450,6 @@
   position: relative; margin-top: clamp(70px, 10vh, 120px);
   display: flex; flex-direction: column; align-items: center; gap: 6px;
 }
-.stack-orbit__hint { margin-top: 2px; color: var(--muted); font-size: .85rem; text-align: center; }
 .orbit3d-wrap {
   position: relative; width: 100%; height: clamp(300px, 40vh, 380px);
   display: grid; place-items: center; overflow: hidden;
@@ -574,7 +588,7 @@ html.gold-mode .section__head::before {
       animation-range: entry 6% cover 62%;
     }
     @keyframes mstatement {
-      from { opacity: 0; transform: perspective(900px) translateY(64px) rotateX(-24deg) scale(.94); }
+      from { opacity: 0; transform: perspective(900px) translate3d(0, 84px, -140px) rotateX(-34deg) scale(.9); }
       46%, 100% { opacity: 1; transform: none; }
     }
   }
@@ -614,8 +628,8 @@ html.gold-mode .section__head::before {
         animation-range: entry 0% cover 45%;
       }
       @keyframes mpanel-in {
-        from { opacity: .5; scale: .9; rotate: y 18deg; }
-        to   { opacity: 1; scale: 1; rotate: y 0deg; }
+        from { opacity: .45; scale: .86; rotate: y 28deg; translate: 0 0 -70px; }
+        to   { opacity: 1; scale: 1; rotate: y 0deg; translate: 0 0 0; }
       }
     }
   }
@@ -650,7 +664,7 @@ html.gold-mode .section__head::before {
    ========================================================== */
 @media (prefers-reduced-motion: reduce) {
   .hero__floor, .hero3d { display: none; }
-  .hero__text > *, .hero__side .photo, .hero__side .status, .hero-chip {
+  .hero__inner, .hero__text > *, .hero__side .photo, .hero__side .status, .hero-chip {
     rotate: none !important; translate: none !important;
   }
   .orbit3d { animation: none !important; }

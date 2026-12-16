@@ -171,6 +171,32 @@
   })();
 
   /* ==========================================================
+     1b) ميل الهيرو 3D مع حركة الماوس (المشهد كله بيميل ويتحرك بعمق)
+     ========================================================== */
+  (function initHeroTilt() {
+    var hero = doc.querySelector(".hero"), pin = hero && hero.querySelector(".hero__pin");
+    if (!hero || !pin || !hover || reduce || !matchMedia("(min-width: 901px)").matches) return;
+    var tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
+    function tick() {
+      raf = 0;
+      cx += (tx - cx) * 0.12;
+      cy += (ty - cy) * 0.12;
+      pin.style.setProperty("--hx", cx.toFixed(3));
+      pin.style.setProperty("--hy", cy.toFixed(3));
+      if (Math.abs(tx - cx) > 0.002 || Math.abs(ty - cy) > 0.002) raf = requestAnimationFrame(tick);
+    }
+    function kick() { if (!raf) raf = requestAnimationFrame(tick); }
+    hero.addEventListener("pointermove", function (e) {
+      var r = pin.getBoundingClientRect();
+      tx = clamp((e.clientX - (r.left + r.width / 2)) / (r.width / 2), -1, 1);
+      ty = clamp((e.clientY - (r.top + r.height / 2)) / (r.height / 2), -1, 1);
+      kick();
+    }, { passive: true });
+    hero.addEventListener("pointerleave", function () { tx = 0; ty = 0; kick(); });
+    window.addEventListener("blur", function () { tx = 0; ty = 0; kick(); });
+  })();
+
+  /* ==========================================================
      2) المختبر: Playground تفاعلي (CSS tokens → معاينة حية)
      ========================================================== */
   (function initLab() {
