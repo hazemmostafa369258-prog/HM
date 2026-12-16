@@ -175,25 +175,80 @@
      ========================================================== */
   (function initHeroTilt() {
     var hero = doc.querySelector(".hero"), pin = hero && hero.querySelector(".hero__pin");
-    if (!hero || !pin || !hover || reduce || !matchMedia("(min-width: 901px)").matches) return;
-    var tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
+    if (!hero || !pin || reduce) return;
+    var desktop = hover && matchMedia("(min-width: 901px)").matches;
+    var tx = 0, ty = 0, cx = 0, cy = 0, raf = 0, dx = 0, dy = 0;
+
+    /* خاصية rotate في CSS بتقبل محور واحد بس، فبنجمع الميل الأفقي والرأسي
+       في محور واحد + زاوية (axis-angle) عشان المشهد يلف في الاتجاهين مع بعض. */
+    function setRot() {
+      var ry = cx * 5 + dx, rx = -cy * 4 + dy;
+      if (Math.abs(ry) < 0.02 && Math.abs(rx) < 0.02) { pin.style.setProperty("--rot", "none"); return; }
+      var hy = ry * Math.PI / 360, hx = rx * Math.PI / 360;
+      var sy = Math.sin(hy), cyy = Math.cos(hy), sx = Math.sin(hx), cxx = Math.cos(hx);
+      var qx = cyy * sx, qy = sy * cxx, qz = -sy * sx, qw = cyy * cxx;
+      var s = Math.sqrt(Math.max(0, 1 - qw * qw));
+      var ang = 2 * Math.atan2(s, qw) * 180 / Math.PI;
+      var k = s < 1e-6 ? 0 : ang / s;
+      pin.style.setProperty("--rot", (qx * k).toFixed(3) + " " + (qy * k).toFixed(3) + " " + (qz * k).toFixed(3) + " " + ang.toFixed(2) + "deg");
+    }
     function tick() {
       raf = 0;
       cx += (tx - cx) * 0.12;
       cy += (ty - cy) * 0.12;
       pin.style.setProperty("--hx", cx.toFixed(3));
       pin.style.setProperty("--hy", cy.toFixed(3));
+      setRot();
       if (Math.abs(tx - cx) > 0.002 || Math.abs(ty - cy) > 0.002) raf = requestAnimationFrame(tick);
     }
     function kick() { if (!raf) raf = requestAnimationFrame(tick); }
-    hero.addEventListener("pointermove", function (e) {
-      var r = pin.getBoundingClientRect();
-      tx = clamp((e.clientX - (r.left + r.width / 2)) / (r.width / 2), -1, 1);
-      ty = clamp((e.clientY - (r.top + r.height / 2)) / (r.height / 2), -1, 1);
-      kick();
-    }, { passive: true });
-    hero.addEventListener("pointerleave", function () { tx = 0; ty = 0; kick(); });
-    window.addEventListener("blur", function () { tx = 0; ty = 0; kick(); });
+    if (desktop) {
+      /* ميل ناعم مع حركة الماوس */
+      hero.addEventListener("pointermove", function (e) {
+        if (e.pointerType === "touch" || drag.on) return;
+        var r = pin.getBoundingClientRect();
+        tx = clamp((e.clientX - (r.left + r.width / 2)) / (r.width / 2), -1, 1);
+        ty = clamp((e.clientY - (r.top + r.height / 2)) / (r.height / 2), -1, 1);
+        kick();
+      }, { passive: true });
+      hero.addEventListener("pointerleave", function () { if (drag.on) return; tx = 0; ty = 0; kick(); });
+    }
+
+    /* سحب المشهد بالماوس أو الإصبع: لف أفق/رأسي والرجوع بنعومة عند الإفلات */
+    var drag = { on: false, id: -1, sx: 0, sy: 0, bx: 0, by: 0 };
+    function softLerp(deg) { return 26 * Math.tanh(deg / 26); }
+    function applyDrag(ndx, ndy) {
+      dx = ndx; dy = ndy;
+      pin.style.setProperty("--dx", dx.toFixed(2) + "deg");
+      pin.style.setProperty("--dy", dy.toFixed(2) + "deg");
+    }
+    pin.addEventListener("pointerdown", function (e) {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      var t = e.target;
+      if (t && t.closest && t.closest("a, button, input, textarea, select, .ide, .hero-chip")) return;
+      drag.on = true; drag.id = e.pointerId; drag.sx = e.clientX; drag.sy = e.clientY;
+      drag.bx = dx; drag.by = dy;
+      pin.classList.add("is-dragging");
+      try { pin.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    pin.addEventListener("pointermove", function (e) {
+      if (!drag.on || e.pointerId !== drag.id) return;
+      var w = Math.max(360, pin.clientWidth), h = Math.max(360, pin.clientHeight);
+      var ox = (e.clientX - drag.sx) / w, oy = (e.clientY - drag.sy) / h;
+      applyDrag(softLerp(drag.bx + ox * 120), softLerp(drag.by - oy * 70));
+      setRot();
+    });
+    function endDrag(e) {
+      if (!drag.on || (e && e.pointerId !== drag.id)) return;
+      drag.on = false; drag.id = -1;
+      pin.classList.remove("is-dragging");
+      /* الرجوع لوضع الاتزان (الترانزيشن في CSS بيعملها بنعومة) */
+      applyDrag(0, 0);
+      setRot();
+    }
+    pin.addEventListener("pointerup", endDrag);
+    pin.addEventListener("pointercancel", endDrag);
+    window.addEventListener("blur", function () { endDrag(); tx = 0; ty = 0; kick(); });
   })();
 
   /* ==========================================================

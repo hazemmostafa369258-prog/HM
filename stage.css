@@ -43,6 +43,18 @@
 .hero__pin {
   perspective: 1250px;
   perspective-origin: calc(62% - var(--hx, 0) * 9%) calc(36% - var(--hy, 0) * 9%);
+  touch-action: pan-y pinch-zoom; /* السحب الأفقي بيلف المشهد، والسكرول الرأسي والتكبير شغالين طبيعي */
+}
+/* المشهد كله بيلف مع الماوس (--hx/--hy) ومع السحب (--dx/--dy) — من stage.js */
+@media (prefers-reduced-motion: no-preference) {
+  .hero__inner {
+    rotate: var(--rot, none);
+    transition: rotate .55s cubic-bezier(.16, 1, .3, 1);
+    transform-origin: 50% 46%;
+  }
+  .hero__pin.is-dragging .hero__inner { transition: none; }
+  .hero__pin.is-dragging, .hero__pin.is-dragging * { cursor: grabbing !important; }
+  .hero__pin.is-dragging { -webkit-user-select: none; user-select: none; }
 }
 
 /* أرضية شبكية بمنظور 3D تحت الهيرو */
@@ -63,12 +75,8 @@
 
 @media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
   .hero__inner, .hero__text, .hero__side { transform-style: preserve-3d; }
-
-  /* المشهد كله بيميل مع حركة الماوس (--hx/--hy من stage.js) */
-  .hero__inner {
-    rotate: y calc(var(--hx, 0) * 5deg) x calc(var(--hy, 0) * -4deg);
-    transition: rotate .55s cubic-bezier(.16, 1, .3, 1);
-  }
+  .hero__side { cursor: grab; }
+  .hero__side:active { cursor: grabbing; }
 
   /* نصوص الهيرو على أعماق مختلفة — فرق أوضح بين الطبقات */
   .hero__text > .tag { translate: 0 0 30px; }
@@ -571,6 +579,27 @@ html.gold-mode .status__dot { box-shadow: 0 0 14px rgba(232, 180, 74, .85); }
 html.gold-mode .section__head::before {
   -webkit-text-stroke-color: rgba(246, 210, 122, .5);
   filter: drop-shadow(0 0 18px rgba(232, 180, 74, .4));
+}
+
+/* ==========================================================
+   7b) صور معرض المشاريع: أهدى وأقل حدّة، عليها غطاء خفيف
+       (دايرة/مغمّسة شوية لكنها دايمًا ظاهرة — وبتصفّى لما تقف عليها)
+   ========================================================== */
+.showcase__img {
+  filter: brightness(.8) saturate(.84) contrast(.94) blur(.5px);
+  transition: filter .5s ease;
+}
+.showcase__media::before {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(10, 8, 8, .22) 0%, rgba(10, 8, 8, .08) 38%, rgba(10, 8, 8, .44) 100%),
+    radial-gradient(120% 90% at 50% 0%, rgba(232, 180, 74, .07), transparent 62%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .04), inset 0 0 80px rgba(0, 0, 0, .42);
+  transition: opacity .45s ease;
+}
+@media (hover: hover) {
+  .showcase__frame:hover .showcase__img { filter: brightness(.95) saturate(.96) contrast(1) blur(0); }
+  .showcase__frame:hover .showcase__media::before { opacity: .45; }
 }
 
 /* ==========================================================
