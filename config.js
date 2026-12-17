@@ -16,8 +16,8 @@ const CONFIG = {
   },
   "profile": {
     "bio": {
-      "ar": "حازم مصطفى هو مطور برمجيات ومهندس ويب مصري طموح، متخصص في هندسة وبناء تطبيقات الويب الحديثة وحلول المنصات التعليمية وأنظمة الإدارة. يتمتع بخبرة واسعة وقوية في تطوير الواجهات الأمامية والخلفية باستخدام أحدث التقنيات المعاصرة مثل Python، Next.js، TypeScript، JavaScript، PHP، وWordPress.\n\nيسعى دائمًا لتقديم حلول برمجية مبتكرة وعالية الأداء، مع تركيز خاص على تجربة المستخدم، بناء الأنظمة القابلة للتوسع (Scalable Systems)، وربط التطبيقات السحابية. يجمع حازم بين الشغف البرمجي العميق والقدرة على تنفيذ مشاريع متكاملة بكفاءة عالية، مما يجعله الخيار الأمثل لتطوير المشاريع الرقمية والريادية.",
-      "en": "Hazem Mostafa is an ambitious Egyptian software engineer and web developer, specializing in engineering and building modern web applications, educational platform solutions, and management systems. He possesses strong and extensive experience in full-stack development using cutting-edge contemporary technologies such as Python, Next.js, TypeScript, JavaScript, PHP, and WordPress.\n\nHe always strives to deliver innovative, high-performance software solutions, with a special focus on user experience, building scalable systems, and integrating cloud applications. Hazem combines deep programming passion with the ability to efficiently execute integrated projects, making him the ideal choice for developing digital and entrepreneurial ventures."
+      "ar": "مطور Full-Stack يركز على بناء واجهات وتطبيقات ويب باستخدام Next.js وTypeScript، مع خبرة عملية في Python. أعمل على تنظيم واجهات المنتجات ولوحات التحكم وربطها بتجارب استخدام واضحة. أستخدم أيضًا WordPress وPHP عند ملاءمتهما للمشروع.\n\nأعرض هنا نطاق مساهمتي في كل مشروع بوضوح؛ ولا أذكر نتائج أداء أو قابلية توسع إلا عندما تتوفر قياسات أو تفاصيل تنفيذ موثقة.",
+      "en": "Full-stack web developer focused on building web interfaces and applications with Next.js and TypeScript, with hands-on work in Python. I work on product interfaces, dashboards, and clear user flows. I also use WordPress and PHP when they fit the project.\n\nEach project description aims to clarify my contribution. I avoid claiming performance or scalability results unless verified measurements or implementation details are available."
     },
     "name": {
       "ar": "حازم مصطفي ",
@@ -25,38 +25,38 @@ const CONFIG = {
     },
     "photo": "images/me-57fba319.webp",
     "title": {
-      "ar": "مطور ويب | مهندس برمجيات ",
-      "en": "Web Developer | Software Engineer"
+      "ar": "مطور Full-Stack | Next.js وTypeScript",
+      "en": "Full-Stack Developer | Next.js & TypeScript"
     }
   },
   "projects": [
     {
       "description": {
-        "ar": "المشاركة في تصميم وتطوير واجهة المستخدم وتجربة التسوق لمتجر \"تويستد ليلي\" للعطور المستقلة في الولايات المتحدة، مع تحسين الأداء وتسهيل تصفح المنتجات العطرية.",
-        "en": "Participated in the UI/UX design and e-commerce development for Twisted Lily, an independent niche perfumery in the US, focusing on performance optimization and a seamless shopping experience."
+        "ar": "مساهمة في واجهة وتجربة التسوق لمتجر Twisted Lily للعطور: تنظيم تصفح المنتجات وتوضيح مسار الاستكشاف والشراء. لا تتوفر لدي قياسات منشورة لإثبات تحسن الأداء.",
+        "en": "Contributed to the storefront interface and shopping experience for Twisted Lily, organizing product discovery and the path toward purchase. I do not have published measurements to substantiate performance gains."
       },
       "details": {
         "ar": {
           "features": [
-            "واجهة تصفح منتجات عطرية منظمة وواضحة تسهّل الوصول للعطور والتصنيفات.",
-            "تجربة تسوق متجاوبة تعمل بسلاسة على الموبايل والتابلت والديسكتوب.",
-            "تحسين سرعة تحميل الصفحات وأداء الواجهة أثناء التنقل بين المنتجات.",
-            "تبسيط مسار المستخدم من صفحة المنتج وحتى إتمام عملية الشراء."
+            "تنظيم تصفح المنتجات والتصنيفات في متجر للعطور.",
+            "مساهمة في واجهة المتجر لتوضيح استكشاف المنتجات.",
+            "لا تتوفر نتائج Lighthouse أو Core Web Vitals قبل/بعد لعرضها.",
+            "يجب تأكيد نطاق التنفيذ الدقيق وفق العمل المنجز."
           ],
-          "outcome": "تجربة تسوق أكثر وضوحًا وسلاسة تعكس هوية المتجر وتقلل الاحتكاك أثناء البحث واختيار العطر المناسب.",
-          "overview": "مشروع لتطوير واجهة متجر \"تويستد ليلي\" للعطور المستقلة في الولايات المتحدة، بهدف تقديم تجربة تصفح وتسوق سلسة تعكس هوية المتجر وتبرز تشكيلة العطور النيش. اشتغلت على تحسين تنظيم صفحات المنتجات والتصنيفات، وتسهيل الوصول للمنتج المناسب، مع تحسين أداء الواجهة وسرعة التحميل على مختلف الأجهزة.",
-          "role": "تصميم وتطوير واجهة المستخدم وتجربة التسوق"
+          "outcome": "تجربة تصفح المنتجات أوضح تنظيمًا. لا تتوفر نتيجة تجارية أو قياس أداء كمي للإبلاغ عنه.",
+          "overview": "مساهمة في واجهة متجر Twisted Lily تركّز على استكشاف المنتجات والتصنيفات. لا يعرض ملف الأعمال الحالي بنية تقنية أو قياسات أداء موثقة، ولا توجد تفاصيل كافية لنسب التصميم أو التنفيذ الكامل إلى شخص واحد.",
+          "role": "مساهمة في واجهة المتجر وتجربة التسوق؛ نطاق ملكية التصميم والتنفيذ غير محدد."
         },
         "en": {
           "features": [
-            "A clear, well-organized fragrance catalog that makes products and categories easy to explore.",
-            "A responsive shopping experience that works smoothly across mobile, tablet and desktop.",
-            "Faster page loads and improved front-end performance while browsing between products.",
-            "A simpler user journey from the product page through to checkout."
+            "Organized product and category browsing for a fragrance catalog.",
+            "Storefront interface contribution focused on clearer product discovery.",
+            "No before-and-after Lighthouse or Core Web Vitals results are available.",
+            "Exact implementation scope should be confirmed against the delivered work."
           ],
-          "outcome": "A clearer, smoother shopping experience that reflects the store's identity and reduces friction while discovering and choosing a fragrance.",
-          "overview": "A UI/UX and storefront development project for Twisted Lily, an independent niche perfumery in the US, focused on a seamless browsing and shopping experience that reflects the brand and showcases its niche collection. I worked on organizing product and category pages, making it easier to find the right fragrance, and improving front-end performance and load speed across devices.",
-          "role": "UI/UX design and storefront development"
+          "outcome": "A more clearly organized product-browsing experience. No quantified business or performance outcome is available.",
+          "overview": "A storefront contribution for Twisted Lily focused on product and category discovery. The current portfolio does not provide technical architecture or verified performance measurements, and does not contain enough detail to claim ownership of the full design or implementation.",
+          "role": "Storefront UI and shopping-experience contribution; exact design and implementation ownership is unspecified."
         }
       },
       "finishAt": "",
@@ -64,16 +64,6 @@ const CONFIG = {
       "links": {
         "live": "https://twistedlily.com/",
         "repo": ""
-      },
-      "meta": {
-        "ar": [
-          "تجارة إلكترونية",
-          "الولايات المتحدة"
-        ],
-        "en": [
-          "E-Commerce",
-          "United States"
-        ]
       },
       "status": "done",
       "tech": [
@@ -85,6 +75,16 @@ const CONFIG = {
       "title": {
         "ar": "متجر تويستد ليلي للعطور",
         "en": "Twisted Lily Perfumess"
+      },
+      "meta": {
+        "ar": [
+          "تجارة إلكترونية",
+          "الولايات المتحدة"
+        ],
+        "en": [
+          "E-Commerce",
+          "United States"
+        ]
       }
     }
   ],
