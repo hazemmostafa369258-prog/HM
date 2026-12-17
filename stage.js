@@ -441,6 +441,26 @@
   })();
 
   /* ==========================================================
+     4b) مشهد العمق 3D: ميل ناعم مع الماوس (الطبقات تلف معاك)
+     ========================================================== */
+  (function initDepthParallax() {
+    if (!hover || reduce) return;
+    var stage = doc.querySelector(".depth-stage"), orbit = doc.querySelector(".depth-orbit");
+    if (!stage || !orbit) return;
+    stage.addEventListener("pointermove", function (e) {
+      var r = stage.getBoundingClientRect();
+      var x = clamp((e.clientX - (r.left + r.width / 2)) / (r.width / 2), -1, 1);
+      var y = clamp((e.clientY - (r.top + r.height / 2)) / (r.height / 2), -1, 1);
+      orbit.style.setProperty("--mx", x.toFixed(3));
+      orbit.style.setProperty("--my", y.toFixed(3));
+    }, { passive: true });
+    stage.addEventListener("pointerleave", function () {
+      orbit.style.setProperty("--mx", "0");
+      orbit.style.setProperty("--my", "0");
+    });
+  })();
+
+  /* ==========================================================
      5) مفاجأة Gold Neon: اكتب gold في أي مكان (أو Ctrl+Shift+G)
      ========================================================== */
   (function initNeon() {

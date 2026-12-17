@@ -51,6 +51,7 @@
   <link rel="stylesheet" href="features.css">
   <link rel="stylesheet" href="experience.css">
   <link rel="stylesheet" href="stage.css">
+  <link rel="stylesheet" href="premium.css">
 
   <!-- يمنع وميض الوضع/اللغة قبل تحميل الصفحة (ملف خارجي عشان CSP يشتغل بدون unsafe-inline) -->
   <script src="boot.js"></script>
@@ -60,6 +61,7 @@
 
   <!-- ================= الشريط العلوي ================= -->
   <header class="header" id="top">
+    <span class="header__progress" aria-hidden="true"><i id="scrollProgress"></i></span>
     <div class="container header__inner">
       <a href="#home" class="brand" aria-label="حازم مصطفى — الرئيسية">
         <span class="brand__name" data-bind="name">حازم مصطفى</span>
@@ -68,6 +70,7 @@
 
       <nav class="nav" id="nav" aria-label="Main">
         <a href="#home"     data-i18n="nav_home">الرئيسية</a>
+        <a href="#services" data-i18n="nav_services">الخدمات</a>
         <a href="#skills"   data-i18n="nav_skills">المهارات</a>
         <a href="#projects" data-i18n="nav_projects">المشاريع</a>
         <a href="#lab"      data-i18n="nav_lab">المختبر</a>
@@ -156,6 +159,80 @@
       </div>
     </section>
 
+    <!-- ================= الخدمات ================= -->
+    <section class="section services-scene" id="services" aria-labelledby="servicesTitle">
+      <div class="container">
+        <header class="section__head section__head--xl" data-ghost="SERVICES">
+          <span class="chapter" data-i18n="services_chapter">01 — الخدمات</span>
+          <h2 id="servicesTitle" data-i18n="services_title">حلول متكاملة. بمعايير الشركات.</h2>
+          <p data-i18n="services_sub">شريك تقني واحد لكل مراحل المشروع — من أول فكرة لحد الإطلاق والنمو.</p>
+        </header>
+
+        <div class="trustbar" role="list">
+          <div class="trustbar__item" role="listitem">
+            <span class="trustbar__ico" aria-hidden="true">◈</span>
+            <span class="trustbar__txt"><b data-i18n="trust1_t">تسليم متكامل</b><em data-i18n="trust1_s">من الفكرة للإطلاق</em></span>
+          </div>
+          <div class="trustbar__item" role="listitem">
+            <span class="trustbar__ico" aria-hidden="true">⚡</span>
+            <span class="trustbar__txt"><b data-i18n="trust2_t">أداء أولًا</b><em data-i18n="trust2_s">سرعة محسوبة من أول سطر</em></span>
+          </div>
+          <div class="trustbar__item" role="listitem">
+            <span class="trustbar__ico" aria-hidden="true">⬡</span>
+            <span class="trustbar__txt"><b data-i18n="trust3_t">قابل للتوسع</b><em data-i18n="trust3_s">أساس ينمو مع المشروع</em></span>
+          </div>
+          <div class="trustbar__item" role="listitem">
+            <span class="trustbar__ico" aria-hidden="true">✦</span>
+            <span class="trustbar__txt"><b data-i18n="trust4_t">عربي + إنجليزي</b><em data-i18n="trust4_s">تجربة ثنائية اللغة</em></span>
+          </div>
+        </div>
+
+        <div class="services">
+          <article class="service">
+            <span class="service__num" aria-hidden="true">01</span>
+            <div class="service__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l-3 3 3 3M16 9l3 3-3 3M13 5l-2 14"/></svg>
+            </div>
+            <h3 data-i18n="srv1_t">تطبيقات ويب متكاملة</h3>
+            <p data-i18n="srv1_d">تطبيقات سريعة وآمنة من الواجهة لقاعدة البيانات، مبنية بأحدث التقنيات وجاهزة للنمو مع البيزنس.</p>
+            <div class="service__tags"><span>Next.js</span><span>TypeScript</span><span>Python</span></div>
+          </article>
+          <article class="service">
+            <span class="service__num" aria-hidden="true">02</span>
+            <div class="service__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8M12 18v3"/></svg>
+            </div>
+            <h3 data-i18n="srv2_t">منصات تعليمية وأنظمة إدارة</h3>
+            <p data-i18n="srv2_d">منصات تعليمية ولوحات تحكم وأنظمة إدارة مخصصة تنظم العمليات وتوفر وقت الفريق.</p>
+            <div class="service__tags"><span>Dashboards</span><span>APIs</span><span>Roles</span></div>
+          </article>
+          <article class="service">
+            <span class="service__num" aria-hidden="true">03</span>
+            <div class="service__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 4 5.7 4 9s-1.4 6.4-4 9c-2.6-2.6-4-5.7-4-9s1.4-6.4 4-9z"/></svg>
+            </div>
+            <h3 data-i18n="srv3_t">ووردبريس و PHP</h3>
+            <p data-i18n="srv3_d">متاجر ومواقع احترافية سريعة، بتخصيص كامل للتصميم والأداء وسهولة الإدارة.</p>
+            <div class="service__tags"><span>WordPress</span><span>WooCommerce</span><span>PHP</span></div>
+          </article>
+          <article class="service">
+            <span class="service__num" aria-hidden="true">04</span>
+            <div class="service__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+            </div>
+            <h3 data-i18n="srv4_t">تجربة المستخدم والأداء</h3>
+            <p data-i18n="srv4_d">واجهات حديثة متجاوبة مع تحسين حقيقي للسرعة والوصولية ومحركات البحث.</p>
+            <div class="service__tags"><span>UI/UX</span><span>Motion</span><span>SEO</span></div>
+          </article>
+        </div>
+
+        <div class="services__cta">
+          <p data-i18n="services_cta_text">عندك فكرة أو مشروع؟ خلينا نحوّلها لمنتج رقمي متكامل.</p>
+          <a class="btn btn--primary" href="#contact" data-i18n="services_cta_btn">ابدأ مشروعك</a>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= المبدأ ================= -->
     <section class="section manifesto" id="idea">
       <div class="container">
@@ -191,7 +268,7 @@
       <div class="skills-pin">
         <div class="container">
           <header class="section__head" data-ghost="SKILLS">
-            <span class="chapter" data-i18n="skills_chapter">01 — الترسانة</span>
+            <span class="chapter" data-i18n="skills_chapter">02 — الترسانة</span>
             <h2 data-i18n="skills_title">المهارات والتقنيات</h2>
             <p data-i18n="skills_sub">الأدوات واللغات اللي بشتغل بيها.</p>
           </header>
@@ -258,7 +335,7 @@
     <section class="section" id="projects">
       <div class="container">
         <header class="section__head" data-ghost="WORK">
-          <span class="chapter" data-i18n="projects_chapter">02 — مختارات</span>
+          <span class="chapter" data-i18n="projects_chapter">03 — مختارات</span>
           <h2 data-i18n="projects_title">المشاريع والأعمال</h2>
           <p data-i18n="projects_sub">نماذج من اللي اشتغلت عليه.</p>
         </header>
@@ -327,11 +404,69 @@
       </div>
     </section>
 
+    <!-- ================= العمق: طبقات 3D بتطلع من الشاشة مع السكرول ================= -->
+    <section class="section depth-scene" id="depth" aria-labelledby="depthTitle">
+      <div class="depth-pin">
+        <div class="container depth-head">
+          <span class="chapter" data-i18n="depth_chapter">04 — العمق</span>
+          <h2 id="depthTitle" data-i18n="depth_title">شغل بيطلع من الشاشة.</h2>
+          <p data-i18n="depth_sub">كمّل نزول وشوف الطبقات بتتفتح قدامك: فكرة، تصميم، واجهة، خلفية، وإطلاق.</p>
+        </div>
+
+        <div class="depth-stage">
+          <div class="depth-orbit">
+            <span class="depth-grid" aria-hidden="true"></span>
+            <span class="depth-glow" aria-hidden="true"></span>
+            <div class="dlayer dlayer--1">
+              <span class="dlayer__no" aria-hidden="true">01</span>
+              <span class="dlayer__ico" aria-hidden="true">✦</span>
+              <b data-i18n="dl1_t">الفكرة</b>
+              <em data-i18n="dl1_s">Strategy &amp; UX</em>
+            </div>
+            <div class="dlayer dlayer--2">
+              <span class="dlayer__no" aria-hidden="true">02</span>
+              <span class="dlayer__ico" aria-hidden="true">◈</span>
+              <b data-i18n="dl2_t">التصميم</b>
+              <em data-i18n="dl2_s">UI / UX / Motion</em>
+            </div>
+            <div class="dlayer dlayer--3">
+              <span class="dlayer__no" aria-hidden="true">03</span>
+              <span class="dlayer__ico" aria-hidden="true">{ }</span>
+              <b data-i18n="dl3_t">الواجهة</b>
+              <em data-i18n="dl3_s">Next.js · TypeScript</em>
+            </div>
+            <div class="dlayer dlayer--4">
+              <span class="dlayer__no" aria-hidden="true">04</span>
+              <span class="dlayer__ico" aria-hidden="true">⌘</span>
+              <b data-i18n="dl4_t">الخلفية</b>
+              <em data-i18n="dl4_s">Python · APIs · Data</em>
+            </div>
+            <div class="dlayer dlayer--5">
+              <span class="dlayer__no" aria-hidden="true">05</span>
+              <span class="dlayer__ico" aria-hidden="true">▲</span>
+              <b data-i18n="dl5_t">الإطلاق</b>
+              <em data-i18n="dl5_s">Deploy · Speed · SEO</em>
+            </div>
+            <div class="depth-core">
+              <span class="depth-core__kicker" aria-hidden="true">PRODUCT</span>
+              <b data-i18n="dc_t">منتجك الرقمي</b>
+              <em data-i18n="dc_s">Live · Fast · Scalable</em>
+            </div>
+          </div>
+        </div>
+
+        <div class="depth-caption">
+          <span class="depth-caption__line" aria-hidden="true"></span>
+          <span data-i18n="depth_caption">اسكرول لتشوف كل طبقة بتطلع من الشاشة</span>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= الطريقة (كروت بتتراكم مع السكرول) ================= -->
     <section class="section process-scene" id="process">
       <div class="container">
         <header class="section__head" data-ghost="PROCESS">
-          <span class="chapter" data-i18n="process_chapter">03 — الطريقة</span>
+          <span class="chapter" data-i18n="process_chapter">05 — الطريقة</span>
           <h2 data-i18n="process_title">من الفكرة للإطلاق.</h2>
           <p data-i18n="process_sub">أربع خطوات واضحة، من غير تعقيد.</p>
         </header>
@@ -376,7 +511,7 @@
     <section class="section lab" id="lab">
       <div class="container">
         <header class="section__head section__head--xl" data-ghost="PLAYGROUND">
-          <span class="chapter" data-i18n="lab_chapter">04 — المختبر</span>
+          <span class="chapter" data-i18n="lab_chapter">06 — المختبر</span>
           <h2 data-i18n="lab_title">جرّب السحر بنفسك.</h2>
           <p data-i18n="lab_sub">مختبر صغير للواجهة: غيّر قيم التصميم وشوف النتيجة فورًا — من غير ما تسيب الصفحة.</p>
         </header>
@@ -447,7 +582,7 @@
     <section class="section" id="contact">
       <div class="container">
         <header class="section__head section__head--xl" data-ghost="SAY HI">
-          <span class="chapter" data-i18n="contact_chapter">05 — لنبدأ</span>
+          <span class="chapter" data-i18n="contact_chapter">07 — لنبدأ</span>
           <h2 data-i18n="contact_title">خلينا نبني حاجة استثنائية.</h2>
           <p class="contact-status"><span class="status__dot status__dot--on" aria-hidden="true"></span><span id="contactStatusText">متاح للتواصل والاستفسارات</span></p>
         </header>

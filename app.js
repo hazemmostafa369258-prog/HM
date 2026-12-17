@@ -13,8 +13,31 @@
 	/* ---------- نصوص الواجهة ---------- */
 	var T = {
 		ar: {
-			skip: "تخطّي إلى المحتوى", nav_home: "الرئيسية", nav_skills: "المهارات", nav_projects: "المشاريع", nav_lab: "المختبر", nav_contact: "تواصل معي",
+			skip: "تخطّي إلى المحتوى", nav_home: "الرئيسية", nav_services: "الخدمات", nav_skills: "المهارات", nav_projects: "المشاريع", nav_lab: "المختبر", nav_contact: "تواصل معي",
 			cta_contact: "تواصل معي مباشرة", cta_projects: "استعراض المشاريع",
+			services_chapter: "01 — الخدمات",
+			services_title: "حلول متكاملة. بمعايير الشركات.",
+			services_sub: "شريك تقني واحد لكل مراحل المشروع — من أول فكرة لحد الإطلاق والنمو.",
+			trust1_t: "تسليم متكامل", trust1_s: "من الفكرة للإطلاق",
+			trust2_t: "أداء أولًا", trust2_s: "سرعة محسوبة من أول سطر",
+			trust3_t: "قابل للتوسع", trust3_s: "أساس ينمو مع المشروع",
+			trust4_t: "عربي + إنجليزي", trust4_s: "تجربة ثنائية اللغة",
+			srv1_t: "تطبيقات ويب متكاملة", srv1_d: "تطبيقات سريعة وآمنة من الواجهة لقاعدة البيانات، مبنية بأحدث التقنيات وجاهزة للنمو مع البيزنس.",
+			srv2_t: "منصات تعليمية وأنظمة إدارة", srv2_d: "منصات تعليمية ولوحات تحكم وأنظمة إدارة مخصصة تنظم العمليات وتوفر وقت الفريق.",
+			srv3_t: "ووردبريس و PHP", srv3_d: "متاجر ومواقع احترافية سريعة، بتخصيص كامل للتصميم والأداء وسهولة الإدارة.",
+			srv4_t: "تجربة المستخدم والأداء", srv4_d: "واجهات حديثة متجاوبة مع تحسين حقيقي للسرعة والوصولية ومحركات البحث.",
+			services_cta_text: "عندك فكرة أو مشروع؟ خلينا نحوّلها لمنتج رقمي متكامل.",
+			services_cta_btn: "ابدأ مشروعك",
+			depth_chapter: "04 — العمق",
+			depth_title: "شغل بيطلع من الشاشة.",
+			depth_sub: "كمّل نزول وشوف الطبقات بتتفتح قدامك: فكرة، تصميم، واجهة، خلفية، وإطلاق.",
+			depth_caption: "اسكرول لتشوف كل طبقة بتطلع من الشاشة",
+			dl1_t: "الفكرة", dl1_s: "Strategy & UX",
+			dl2_t: "التصميم", dl2_s: "UI / UX / Motion",
+			dl3_t: "الواجهة", dl3_s: "Next.js · TypeScript",
+			dl4_t: "الخلفية", dl4_s: "Python · APIs · Data",
+			dl5_t: "الإطلاق", dl5_s: "Deploy · Speed · SEO",
+			dc_t: "منتجك الرقمي", dc_s: "Live · Fast · Scalable",
 			skills_title: "المهارات والتقنيات", skills_sub: "الأدوات واللغات اللي بشتغل بيها.",
 			projects_title: "المشاريع والأعمال", projects_sub: "نماذج من اللي اشتغلت عليه.", projects_empty: "المشاريع هتتضاف قريباً.",
 			contact_title: "تواصل معي", back_top: "للأعلى ↑",
@@ -23,7 +46,7 @@
 			modal_role: "دوري في المشروع", modal_features: "أبرز ما تم تنفيذه",
 			modal_outcome: "الأثر", modal_tech: "التقنيات المستخدمة", modal_status: "الحالة",
 			whatsapp: "واتساب", email: "البريد الإلكتروني", copy: "نسخ", copied: "تم النسخ",
-			lab_chapter: "04 — المختبر",
+			lab_chapter: "06 — المختبر",
 			lab_title: "جرّب السحر بنفسك.",
 			lab_sub: "مختبر صغير للواجهة: غيّر قيم التصميم وشوف النتيجة فورًا — من غير ما تسيب الصفحة.",
 			lab_live: "مباشر",
@@ -44,28 +67,51 @@
 			p1_title: "تجربة أولًا", p1_desc: "تصميم نظيف وواضح، بيفهم المستخدم من غير ما يفكّر.",
 			p2_title: "أداء محسوب", p2_desc: "سرعة حقيقية وإحساس فوري — مش مجرد أرقام في تقرير.",
 			p3_title: "كود قابل للتوسع", p3_desc: "أساس منظم يسهل تطويره وتوسيعه مع نمو المشروع.",
-			skills_chapter: "01 — الترسانة",
-			projects_chapter: "02 — مختارات",
+			skills_chapter: "02 — الترسانة",
+			projects_chapter: "03 — مختارات",
 			highlights_kicker: "داخل المشروع",
 			highlights_title: "تفاصيل بتفرق.",
 			hl1_title: "تصميم يفهم المستخدم", hl1_desc: "واجهة وتجربة تسوق واضحة بتخلّي اختيار العطر أسهل وأمتع.",
 			hl2_title: "أداء بلا انتظار", hl2_desc: "تحسين السرعة وتجربة التصفح عشان كل نقرة تحس إنها فورية.",
 			hl3_title: "رحلة تسوق متكاملة", hl3_desc: "من استكشاف المنتجات لحد إتمام الشراء — تجربة سلسة على كل المقاسات.",
-			process_chapter: "03 — الطريقة",
+			process_chapter: "05 — الطريقة",
 			process_title: "من الفكرة للإطلاق.",
 			process_sub: "أربع خطوات واضحة، من غير تعقيد.",
 			step1_title: "الفكرة", step1_desc: "أبدأ بفهم المشكلة والهدف: مين المستخدم وإيه اللي محتاجه فعلًا؟ وبعدها برسم خطة واضحة قبل أول سطر كود.",
 			step2_title: "التصميم", step2_desc: "واجهة نظيفة وبديهية وتسلسل بصري مرتاح — تفاصيل صغيرة بتخلي التجربة تحس إنها طبيعية من أول نظرة.",
 			step3_title: "البناء", step3_desc: "كود منظم وقابل للتوسع، مكوّنات قابلة لإعادة الاستخدام، وأداء محسوب من البداية مش حل بعدين.",
 			step4_title: "الإطلاق", step4_desc: "اختبار على كل المقاسات، تحسين سرعة حقيقي، ثم متابعة وتطوير مستمر بعد النشر.",
-			contact_chapter: "05 — لنبدأ",
+			contact_chapter: "07 — لنبدأ",
 			contact_title: "خلينا نبني حاجة استثنائية.",
 			contact_lead: "عندك فكرة أو مشروع؟ ابعت رسالة وهرد عليك في أسرع وقت.",
 			role_frontend: "الواجهة", role_framework: "إطار عمل", role_backend: "الخلفية", role_cms: "إدارة محتوى", role_tech: "تقنية"
 		},
 		en: {
-			skip: "Skip to content", nav_home: "Home", nav_skills: "Skills", nav_projects: "Projects", nav_lab: "Lab", nav_contact: "Contact",
+			skip: "Skip to content", nav_home: "Home", nav_services: "Services", nav_skills: "Skills", nav_projects: "Projects", nav_lab: "Lab", nav_contact: "Contact",
 			cta_contact: "Contact me directly", cta_projects: "View projects",
+			services_chapter: "01 — Services",
+			services_title: "End-to-end solutions. Enterprise standards.",
+			services_sub: "One technical partner across every stage — from the first idea to launch and growth.",
+			trust1_t: "End-to-end delivery", trust1_s: "From idea to launch",
+			trust2_t: "Performance first", trust2_s: "Speed engineered from line one",
+			trust3_t: "Built to scale", trust3_s: "A foundation that grows with the product",
+			trust4_t: "Arabic + English", trust4_s: "Bilingual experience",
+			srv1_t: "Full-stack web applications", srv1_d: "Fast, secure applications from interface to database, built with modern tools and ready to grow with the business.",
+			srv2_t: "Learning platforms & management systems", srv2_d: "Learning platforms, dashboards and custom management systems that organize operations and save the team time.",
+			srv3_t: "WordPress & PHP", srv3_d: "Professional, fast stores and websites with full customization of design, performance and easy editing.",
+			srv4_t: "UX & performance", srv4_d: "Modern responsive interfaces with real improvements in speed, accessibility and search visibility.",
+			services_cta_text: "Have an idea or a project? Let's turn it into a complete digital product.",
+			services_cta_btn: "Start your project",
+			depth_chapter: "04 — Depth",
+			depth_title: "Work that steps out of the screen.",
+			depth_sub: "Keep scrolling to watch the layers open up in front of you: idea, design, interface, backend and launch.",
+			depth_caption: "Scroll to watch every layer pop out of the screen",
+			dl1_t: "The idea", dl1_s: "Strategy & UX",
+			dl2_t: "The design", dl2_s: "UI / UX / Motion",
+			dl3_t: "The interface", dl3_s: "Next.js · TypeScript",
+			dl4_t: "The backend", dl4_s: "Python · APIs · Data",
+			dl5_t: "The launch", dl5_s: "Deploy · Speed · SEO",
+			dc_t: "Your digital product", dc_s: "Live · Fast · Scalable",
 			skills_title: "Skills & Technologies", skills_sub: "The tools and languages I work with.",
 			projects_title: "Projects & Work", projects_sub: "Selected things I've built.", projects_empty: "Projects coming soon.",
 			contact_title: "Contact me", back_top: "Back to top ↑",
@@ -74,7 +120,7 @@
 			modal_role: "My role", modal_features: "Key features",
 			modal_outcome: "Outcome", modal_tech: "Tech stack", modal_status: "Status",
 			whatsapp: "WhatsApp", email: "Email", copy: "Copy", copied: "Copied",
-			lab_chapter: "04 — The Lab",
+			lab_chapter: "06 — The Lab",
 			lab_title: "Try the magic yourself.",
 			lab_sub: "A tiny UI lab: tweak the design tokens and watch the result update live — without leaving the page.",
 			lab_live: "Live",
@@ -95,21 +141,21 @@
 			p1_title: "Experience first", p1_desc: "Clean, clear design that users understand without thinking.",
 			p2_title: "Performance by default", p2_desc: "Real speed and an instant feel — not just numbers in a report.",
 			p3_title: "Built to scale", p3_desc: "A tidy foundation that grows easily with the product.",
-			skills_chapter: "01 — The stack",
-			projects_chapter: "02 — Selected work",
+			skills_chapter: "02 — The stack",
+			projects_chapter: "03 — Selected work",
 			highlights_kicker: "Inside the project",
 			highlights_title: "Details that matter.",
 			hl1_title: "Design that understands", hl1_desc: "A clear shopping UI/UX that makes discovering a fragrance easier and more enjoyable.",
 			hl2_title: "Performance without waiting", hl2_desc: "Speed and browsing optimizations so every click feels instant.",
 			hl3_title: "A seamless journey", hl3_desc: "From product discovery to checkout — smooth across every screen size.",
-			process_chapter: "03 — The process",
+			process_chapter: "05 — The process",
 			process_title: "From idea to launch.",
 			process_sub: "Four clear steps. No noise.",
 			step1_title: "The idea", step1_desc: "I start by understanding the problem and the goal: who is the user, and what do they really need? Then I map a clear plan before the first line of code.",
 			step2_title: "The design", step2_desc: "A clean, intuitive interface and comfortable visual rhythm — small details that make the experience feel natural at first glance.",
 			step3_title: "The build", step3_desc: "Organized, scalable code, reusable components, and performance engineered from day one — not patched later.",
 			step4_title: "The launch", step4_desc: "Testing on every screen, real speed optimization, then ongoing care and iteration after shipping.",
-			contact_chapter: "05 — Let's talk",
+			contact_chapter: "07 — Let's talk",
 			contact_title: "Let's build something extraordinary.",
 			contact_lead: "Have an idea or a project? Send a message and I'll get back to you soon.",
 			role_frontend: "Frontend", role_framework: "Framework", role_backend: "Backend", role_cms: "CMS", role_tech: "Tech"
@@ -257,7 +303,16 @@
 				media.appendChild(img);
 			} else media.classList.add("is-empty");
 			if (!imgSrc) media.appendChild(el("span", "showcase__ph", "< />"));
-			frame.appendChild(media); sticky.appendChild(frame); card.appendChild(sticky);
+			frame.appendChild(media); sticky.appendChild(frame);
+			var pMeta = p.meta && (p.meta[lang] || p.meta.ar || p.meta.en);
+			if (pMeta && pMeta.length) {
+				pMeta.slice(0, 2).forEach(function (m, mi) {
+					var fl = el("span", "showcase__float showcase__float--" + (mi === 0 ? "a" : "b"), m);
+					fl.setAttribute("aria-hidden", "true");
+					sticky.appendChild(fl);
+				});
+			}
+			card.appendChild(sticky);
 
 			var info = el("div", "showcase__info");
 			info.appendChild(el("span", "showcase__index", "FEATURED — " + (idx < 9 ? "0" : "") + (idx + 1)));
@@ -665,8 +720,15 @@
 	function setupHeaderShadow() {
 		var h = document.querySelector(".header"), busy = false;
 		if (!h) return;
-		function upd() { h.classList.toggle("is-scrolled", window.scrollY > 8); busy = false; }
+		function upd() {
+			h.classList.toggle("is-scrolled", window.scrollY > 8);
+			var max = document.documentElement.scrollHeight - window.innerHeight;
+			var p = max > 0 ? Math.max(0, Math.min(1, window.scrollY / max)) : 0;
+			h.style.setProperty("--sp", p.toFixed(4));
+			busy = false;
+		}
 		window.addEventListener("scroll", function () { if (!busy) { busy = true; requestAnimationFrame(upd); } }, { passive: true });
+		window.addEventListener("resize", upd, { passive: true });
 		upd();
 	}
 
@@ -680,7 +742,7 @@
 			raf = requestAnimationFrame(function () {
 				raf = 0;
 				if (!ev.target || !ev.target.closest) return;
-				var card = ev.target.closest(".skill-card, .project-card, .contact-link, .skill-panel, .highlight, .pillar");
+				var card = ev.target.closest(".skill-card, .project-card, .contact-link, .skill-panel, .highlight, .pillar, .service");
 				if (!card) return;
 				var r = card.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top;
 				card.style.setProperty("--mx", x + "px");
@@ -746,7 +808,9 @@
 	/* ---------- لوحة الأوامر (Ctrl + K) ---------- */
 	var PAL = [
 		{ id: "hire", icon: "⚡", cmd: "sudo hire-me", sub: { ar: "تواصل معي عبر واتساب", en: "Message me on WhatsApp" }, keys: "hire whatsapp contact تواصل واتساب" },
+		{ id: "services", icon: "◆", cmd: "open services", sub: { ar: "الخدمات — حلول متكاملة بمعايير الشركات", en: "Services — end-to-end solutions" }, keys: "services solutions offerings حلول خدمات" },
 		{ id: "projects", icon: "▤", cmd: "open projects", sub: { ar: "استعرض المشاريع", en: "Browse projects" }, keys: "projects work open مشاريع أعمال" },
+		{ id: "depth", icon: "◫", cmd: "open depth", sub: { ar: "العمق — طبقات 3D بتطلع من الشاشة", en: "Depth — 3D layers that pop out of the screen" }, keys: "depth 3d layers عمق طبقات" },
 		{ id: "skills", icon: "{ }", cmd: "cat skills.json", sub: { ar: "المهارات والتقنيات", en: "Skills & technologies" }, keys: "skills cat json مهارات تقنيات" },
 		{ id: "process", icon: "◈", cmd: "open process", sub: { ar: "طريقة الشغل — من الفكرة للإطلاق", en: "How I work — idea to launch" }, keys: "process steps how work طريقة خطوات" },
 		{ id: "idea", icon: "✦", cmd: "open mindset", sub: { ar: "المبدأ — ليه التقنية تتحس سحر", en: "The mindset — why it should feel effortless" }, keys: "mindset idea about manifesto مبدأ فلسفة" },
@@ -773,6 +837,8 @@
 			if (wa) window.open(wa, "_blank", "noopener,noreferrer");
 			else scrollToSection("contact");
 		} else if (id === "projects") scrollToSection("projects");
+		else if (id === "services") scrollToSection("services");
+		else if (id === "depth") scrollToSection("depth");
 		else if (id === "skills") scrollToSection("skills");
 		else if (id === "process") scrollToSection("process");
 		else if (id === "idea") scrollToSection("idea");

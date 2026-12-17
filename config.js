@@ -65,6 +65,16 @@ const CONFIG = {
         "live": "https://twistedlily.com/",
         "repo": ""
       },
+      "meta": {
+        "ar": [
+          "تجارة إلكترونية",
+          "الولايات المتحدة"
+        ],
+        "en": [
+          "E-Commerce",
+          "United States"
+        ]
+      },
       "status": "done",
       "tech": [
         "Python",

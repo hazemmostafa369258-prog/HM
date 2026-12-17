@@ -82,6 +82,16 @@
 
 ---
 
+## 3.2 الخدمات / Services
+
+- **تطبيقات ويب متكاملة:** تطبيقات سريعة وآمنة من الواجهة لقاعدة البيانات، مبنية بأحدث التقنيات وجاهزة للنمو مع البيزنس (Next.js، TypeScript، Python).
+- **منصات تعليمية وأنظمة إدارة:** منصات تعليمية ولوحات تحكم وأنظمة إدارة مخصصة تنظم العمليات وتوفر وقت الفريق.
+- **ووردبريس وPHP:** متاجر ومواقع احترافية سريعة بتخصيص كامل للتصميم والأداء وسهولة الإدارة (WordPress، WooCommerce، PHP).
+- **تجربة المستخدم والأداء:** واجهات حديثة متجاوبة مع تحسين حقيقي للسرعة والوصولية ومحركات البحث (UI/UX، Motion، SEO).
+- **معايير التسليم:** تسليم متكامل من الفكرة للإطلاق، أداء أولًا، أساس قابل للتوسع، وتجربة ثنائية اللغة (عربي + إنجليزي).
+
+---
+
 ## 4. المبدأ / Mindset
 
 - **الفكرة الأساسية:** "التقنية لما تتحس إنها بديهية، وقتها بتبقى سحر."
@@ -174,6 +184,14 @@ UI/UX design and storefront development.
 
 **Outcome:**
 A clearer, smoother shopping experience that reflects the store's identity and reduces friction while discovering and choosing a fragrance.
+
+## Services
+
+- **Full-stack web applications:** Fast, secure applications from interface to database, built with modern tools and ready to grow with the business (Next.js, TypeScript, Python).
+- **Learning platforms & management systems:** Learning platforms, dashboards and custom management systems that organize operations and save the team time.
+- **WordPress & PHP:** Professional, fast stores and websites with full customization of design, performance and easy editing (WordPress, WooCommerce, PHP).
+- **UX & performance:** Modern responsive interfaces with real improvements in speed, accessibility and search visibility (UI/UX, Motion, SEO).
+- **Delivery standards:** End-to-end delivery from idea to launch, performance first, a foundation built to scale, and a bilingual Arabic + English experience with full RTL/LTR support.
 
 ## Mindset & Process
 
