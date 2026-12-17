@@ -1,0 +1,364 @@
+{
+  "lastUpdated": "2026-12-17",
+  "language": "ar+en",
+  "website": "https://hazemmostafa.vercel.app/",
+  "site": {
+    "defaultLang": "ar",
+    "defaultTheme": "dark",
+    "description": {
+      "ar": "الموقع الرسمي والمعرض الشخصي للمهندس حازم مصطفى، مبرمج ومطور ويب ومهندس برمجة محترف. تصفح أحدث مشاريع البرمجة والحلول الرقمية وتواصل معي مباشرة.",
+      "en": "Official portfolio of Hazem Mostafa, professional Software Engineer and Web Developer. Explore my latest programming projects, digital solutions, and get in touch."
+    },
+    "domain": "https://hazemmostafa.vercel.app",
+    "title": {
+      "ar": "حازم مصطفى | مهندس برمجيات",
+      "en": "Hazem Mostafa | Software Engineer"
+    }
+  },
+  "profile": {
+    "name": {
+      "ar": "حازم مصطفي ",
+      "en": "Hazem Mostafa"
+    },
+    "title": {
+      "ar": "مطور ويب | مهندس برمجيات ",
+      "en": "Web Developer | Software Engineer"
+    },
+    "bio": {
+      "ar": "حازم مصطفى هو مطور برمجيات ومهندس ويب مصري طموح، متخصص في هندسة وبناء تطبيقات الويب الحديثة وحلول المنصات التعليمية وأنظمة الإدارة. يتمتع بخبرة واسعة وقوية في تطوير الواجهات الأمامية والخلفية باستخدام أحدث التقنيات المعاصرة مثل Python، Next.js، TypeScript، JavaScript، PHP، وWordPress.\n\nيسعى دائمًا لتقديم حلول برمجية مبتكرة وعالية الأداء، مع تركيز خاص على تجربة المستخدم، بناء الأنظمة القابلة للتوسع (Scalable Systems)، وربط التطبيقات السحابية. يجمع حازم بين الشغف البرمجي العميق والقدرة على تنفيذ مشاريع متكاملة بكفاءة عالية، مما يجعله الخيار الأمثل لتطوير المشاريع الرقمية والريادية.",
+      "en": "Hazem Mostafa is an ambitious Egyptian software engineer and web developer, specializing in engineering and building modern web applications, educational platform solutions, and management systems. He possesses strong and extensive experience in full-stack development using cutting-edge contemporary technologies such as Python, Next.js, TypeScript, JavaScript, PHP, and WordPress.\n\nHe always strives to deliver innovative, high-performance software solutions, with a special focus on user experience, building scalable systems, and integrating cloud applications. Hazem combines deep programming passion with the ability to efficiently execute integrated projects, making him the ideal choice for developing digital and entrepreneurial ventures."
+    },
+    "photo": "https://hazemmostafa.vercel.app/images/me-57fba319.webp",
+    "location": {
+      "ar": "مصر",
+      "en": "Egypt"
+    }
+  },
+  "links": {
+    "email": "mailto:HAZEM.MOSTAFA369258@GMAIL.COM",
+    "github": "",
+    "linkedin": "https://www.linkedin.com/in/hazem-mustafa-mahmod/",
+    "whatsapp": "https://wa.me/201559042340"
+  },
+  "status": {
+    "state": "available",
+    "text": {
+      "available": {
+        "ar": "متاح للتطوير الآن",
+        "en": "Available for development"
+      },
+      "busy": {
+        "ar": "غير متاح حالياً",
+        "en": "Currently unavailable"
+      }
+    },
+    "contactText": {
+      "ar": "متاح للتواصل والاستفسارات",
+      "en": "Open for contact & inquiries"
+    }
+  },
+  "skills": [
+    {
+      "name": "HTML",
+      "desc": {
+        "ar": "هيكلة الصفحات",
+        "en": "Page structure"
+      },
+      "category": "tech"
+    },
+    {
+      "name": "JavaScript",
+      "desc": {
+        "ar": "برمجة الواجهات",
+        "en": "Interactive front-end"
+      },
+      "category": "tech"
+    },
+    {
+      "name": "TypeScript",
+      "desc": {
+        "ar": "أمان الأنواع",
+        "en": "Type safety"
+      },
+      "category": "tech"
+    },
+    {
+      "name": "Next.js",
+      "desc": {
+        "ar": "تطبيقات ويب حديثة",
+        "en": "Modern web apps"
+      },
+      "category": "framework"
+    },
+    {
+      "name": "Python",
+      "desc": {
+        "ar": "الخلفية والمنطق البرمجي",
+        "en": "Backend & core logic"
+      },
+      "category": "tech"
+    },
+    {
+      "name": "WordPress",
+      "desc": {
+        "ar": "تطوير وتخصيص مواقع ووردبريس",
+        "en": "WordPress development & customization."
+      },
+      "category": "tech"
+    },
+    {
+      "name": "PHP",
+      "desc": {
+        "ar": "أساسيات PHP لتخصيص ووردبريس",
+        "en": "PHP basics for WordPress work"
+      },
+      "category": "tech"
+    }
+  ],
+  "projects": [
+    {
+      "description": {
+        "ar": "المشاركة في تصميم وتطوير واجهة المستخدم وتجربة التسوق لمتجر \"تويستد ليلي\" للعطور المستقلة في الولايات المتحدة، مع تحسين الأداء وتسهيل تصفح المنتجات العطرية.",
+        "en": "Participated in the UI/UX design and e-commerce development for Twisted Lily, an independent niche perfumery in the US, focusing on performance optimization and a seamless shopping experience."
+      },
+      "details": {
+        "ar": {
+          "features": [
+            "واجهة تصفح منتجات عطرية منظمة وواضحة تسهّل الوصول للعطور والتصنيفات.",
+            "تجربة تسوق متجاوبة تعمل بسلاسة على الموبايل والتابلت والديسكتوب.",
+            "تحسين سرعة تحميل الصفحات وأداء الواجهة أثناء التنقل بين المنتجات.",
+            "تبسيط مسار المستخدم من صفحة المنتج وحتى إتمام عملية الشراء."
+          ],
+          "outcome": "تجربة تسوق أكثر وضوحًا وسلاسة تعكس هوية المتجر وتقلل الاحتكاك أثناء البحث واختيار العطر المناسب.",
+          "overview": "مشروع لتطوير واجهة متجر \"تويستد ليلي\" للعطور المستقلة في الولايات المتحدة، بهدف تقديم تجربة تصفح وتسوق سلسة تعكس هوية المتجر وتبرز تشكيلة العطور النيش. اشتغلت على تحسين تنظيم صفحات المنتجات والتصنيفات، وتسهيل الوصول للمنتج المناسب، مع تحسين أداء الواجهة وسرعة التحميل على مختلف الأجهزة.",
+          "role": "تصميم وتطوير واجهة المستخدم وتجربة التسوق"
+        },
+        "en": {
+          "features": [
+            "A clear, well-organized fragrance catalog that makes products and categories easy to explore.",
+            "A responsive shopping experience that works smoothly across mobile, tablet and desktop.",
+            "Faster page loads and improved front-end performance while browsing between products.",
+            "A simpler user journey from the product page through to checkout."
+          ],
+          "outcome": "A clearer, smoother shopping experience that reflects the store's identity and reduces friction while discovering and choosing a fragrance.",
+          "overview": "A UI/UX and storefront development project for Twisted Lily, an independent niche perfumery in the US, focused on a seamless browsing and shopping experience that reflects the brand and showcases its niche collection. I worked on organizing product and category pages, making it easier to find the right fragrance, and improving front-end performance and load speed across devices.",
+          "role": "UI/UX design and storefront development"
+        }
+      },
+      "finishAt": "",
+      "image": "images/projects/p-e3b83bb1.webp",
+      "links": {
+        "live": "https://twistedlily.com/",
+        "repo": ""
+      },
+      "status": "done",
+      "tech": [
+        "Python",
+        "JavaScript",
+        "TypeScript",
+        "HTML"
+      ],
+      "title": {
+        "ar": "متجر تويستد ليلي للعطور",
+        "en": "Twisted Lily Perfumess"
+      }
+    }
+  ],
+  "principles": [
+    {
+      "title": {
+        "ar": "تجربة أولًا",
+        "en": "Experience first"
+      },
+      "description": {
+        "ar": "تصميم نظيف وواضح، بيفهم المستخدم من غير ما يفكّر.",
+        "en": "Clean, clear design that users understand without thinking."
+      }
+    },
+    {
+      "title": {
+        "ar": "أداء محسوب",
+        "en": "Performance by default"
+      },
+      "description": {
+        "ar": "سرعة حقيقية وإحساس فوري — مش مجرد أرقام في تقرير.",
+        "en": "Real speed and an instant feel — not just numbers in a report."
+      }
+    },
+    {
+      "title": {
+        "ar": "كود قابل للتوسع",
+        "en": "Built to scale"
+      },
+      "description": {
+        "ar": "أساس منظم يسهل تطويره وتوسيعه مع نمو المشروع.",
+        "en": "A tidy foundation that grows easily with the product."
+      }
+    }
+  ],
+  "highlights": [
+    {
+      "title": {
+        "ar": "تصميم يفهم المستخدم",
+        "en": "Design that understands"
+      },
+      "description": {
+        "ar": "واجهة وتجربة تسوق واضحة بتخلّي اختيار العطر أسهل وأمتع.",
+        "en": "A clear shopping UI/UX that makes discovering a fragrance easier and more enjoyable."
+      }
+    },
+    {
+      "title": {
+        "ar": "أداء بلا انتظار",
+        "en": "Performance without waiting"
+      },
+      "description": {
+        "ar": "تحسين السرعة وتجربة التصفح عشان كل نقرة تحس إنها فورية.",
+        "en": "Speed and browsing optimizations so every click feels instant."
+      }
+    },
+    {
+      "title": {
+        "ar": "رحلة تسوق متكاملة",
+        "en": "A seamless journey"
+      },
+      "description": {
+        "ar": "من استكشاف المنتجات لحد إتمام الشراء — تجربة سلسة على كل المقاسات.",
+        "en": "From product discovery to checkout — smooth across every screen size."
+      }
+    }
+  ],
+  "process": [
+    {
+      "step": 1,
+      "title": {
+        "ar": "الفكرة",
+        "en": "The idea"
+      },
+      "description": {
+        "ar": "أبدأ بفهم المشكلة والهدف: مين المستخدم وإيه اللي محتاجه فعلًا؟ وبعدها برسم خطة واضحة قبل أول سطر كود.",
+        "en": "I start by understanding the problem and the goal: who is the user, and what do they really need? Then I map a clear plan before the first line of code."
+      }
+    },
+    {
+      "step": 2,
+      "title": {
+        "ar": "التصميم",
+        "en": "The design"
+      },
+      "description": {
+        "ar": "واجهة نظيفة وبديهية وتسلسل بصري مرتاح — تفاصيل صغيرة بتخلي التجربة تحس إنها طبيعية من أول نظرة.",
+        "en": "A clean, intuitive interface and comfortable visual rhythm — small details that make the experience feel natural at first glance."
+      }
+    },
+    {
+      "step": 3,
+      "title": {
+        "ar": "البناء",
+        "en": "The build"
+      },
+      "description": {
+        "ar": "كود منظم وقابل للتوسع، مكوّنات قابلة لإعادة الاستخدام، وأداء محسوب من البداية مش حل بعدين.",
+        "en": "Organized, scalable code, reusable components, and performance engineered from day one — not patched later."
+      }
+    },
+    {
+      "step": 4,
+      "title": {
+        "ar": "الإطلاق",
+        "en": "The launch"
+      },
+      "description": {
+        "ar": "اختبار على كل المقاسات، تحسين سرعة حقيقي، ثم متابعة وتطوير مستمر بعد النشر.",
+        "en": "Testing on every screen, real speed optimization, then ongoing care and iteration after shipping."
+      }
+    }
+  ],
+  "services": [
+    {
+      "ar": "تطوير مواقع وتطبيقات ويب متكاملة (Full-Stack)",
+      "en": "Full-stack web application development"
+    },
+    {
+      "ar": "بناء منصات تعليمية وأنظمة إدارة قابلة للتوسع",
+      "en": "Educational platforms and scalable management systems"
+    },
+    {
+      "ar": "تطوير وتخصيص مواقع WordPress وPHP",
+      "en": "WordPress and PHP development & customization"
+    },
+    {
+      "ar": "تحسين الأداء وتجربة المستخدم وتصميم متجاوب",
+      "en": "Performance optimization, UX and responsive design"
+    }
+  ],
+  "faq": [
+    {
+      "q": {
+        "ar": "من هو حازم مصطفى؟",
+        "en": "Who is Hazem Mostafa?"
+      },
+      "a": {
+        "ar": "حازم مصطفى مهندس برمجيات ومطور ويب متكامل من مصر، متخصص في بناء تطبيقات الويب الحديثة والمنصات التعليمية وأنظمة الإدارة باستخدام Python وNext.js وTypeScript وJavaScript وPHP وWordPress.",
+        "en": "Hazem Mostafa is an Egyptian software engineer and full-stack web developer who builds modern web applications, educational platforms and management systems with Python, Next.js, TypeScript, JavaScript, PHP and WordPress."
+      }
+    },
+    {
+      "q": {
+        "ar": "إيه التقنيات اللي بيشتغل بيها حازم؟",
+        "en": "What technologies does Hazem work with?"
+      },
+      "a": {
+        "ar": "HTML، JavaScript، TypeScript، Next.js، Python، WordPress، وPHP.",
+        "en": "HTML, JavaScript, TypeScript, Next.js, Python, WordPress and PHP."
+      }
+    },
+    {
+      "q": {
+        "ar": "إيه المشاريع اللي عملها؟",
+        "en": "What projects has Hazem worked on?"
+      },
+      "a": {
+        "ar": "من أبرز أعماله تطوير واجهة وتجربة تسوق متجر \"تويستد ليلي\" للعطور المستقلة في الولايات المتحدة (https://twistedlily.com/)، مع تحسين الأداء وتنظيم صفحات المنتجات وتجربة الشراء.",
+        "en": "His featured work is the UI/UX and storefront development for Twisted Lily, an independent niche perfumery in the US (https://twistedlily.com/), including performance optimization and a smoother shopping journey."
+      }
+    },
+    {
+      "q": {
+        "ar": "هل حازم متاح للعمل؟",
+        "en": "Is Hazem available for work?"
+      },
+      "a": {
+        "ar": "نعم، حالته المعروضة على الموقع \"متاح للتطوير الآن\" ومتاح للتواصل والاستفسارات.",
+        "en": "Yes — his current status on the website is \"Available for development\" and open for contact and inquiries."
+      }
+    },
+    {
+      "q": {
+        "ar": "إزاي أتواصل مع حازم؟",
+        "en": "How can I contact Hazem?"
+      },
+      "a": {
+        "ar": "عن طريق واتساب https://wa.me/201559042340 أو البريد الإلكتروني HAZEM.MOSTAFA369258@GMAIL.COM أو لينكدإن https://www.linkedin.com/in/hazem-mustafa-mahmod/.",
+        "en": "Via WhatsApp (https://wa.me/201559042340), email (HAZEM.MOSTAFA369258@GMAIL.COM) or LinkedIn (https://www.linkedin.com/in/hazem-mustafa-mahmod/)."
+      }
+    },
+    {
+      "q": {
+        "ar": "فين مكان حازم؟",
+        "en": "Where is Hazem based?"
+      },
+      "a": {
+        "ar": "مصر.",
+        "en": "Egypt."
+      }
+    }
+  ],
+  "resources": {
+    "homepage": "https://hazemmostafa.vercel.app/",
+    "llmsTxt": "https://hazemmostafa.vercel.app/llms.txt",
+    "llmsFullTxt": "https://hazemmostafa.vercel.app/llms-full.txt",
+    "sitemap": "https://hazemmostafa.vercel.app/sitemap.xml",
+    "ogImage": "https://hazemmostafa.vercel.app/images/og-cover.jpg"
+  }
+}

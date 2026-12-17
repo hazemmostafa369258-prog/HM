@@ -1,0 +1,48 @@
+# حازم مصطفى — Hazem Mostafa
+
+> حازم مصطفى مهندس برمجيات ومطور ويب متكامل (Full-Stack Web Developer) من مصر. متخصص في Python، Next.js، TypeScript، JavaScript، PHP، وWordPress، وبيقدم حلول ويب حديثة تشمل المنصات التعليمية وأنظمة الإدارة وتطبيقات الويب القابلة للتوسع مع تركيز على تجربة المستخدم والأداء.
+>
+> Hazem Mostafa is an Egyptian software engineer and full-stack web developer working with Python, Next.js, TypeScript, JavaScript, PHP and WordPress. He builds modern web applications, educational platforms, management systems and scalable, performance-focused digital products.
+
+- الموقع الرسمي / Official website: https://hazemmostafa.vercel.app/
+- المحتوى الكامل بصيغة نصية / Full machine-readable content: https://hazemmostafa.vercel.app/llms-full.txt
+- خريطة الموقع / Sitemap: https://hazemmostafa.vercel.app/sitemap.xml
+- اللغة / Languages: العربية (ar) والإنجليزية (en)
+- آخر تحديث / Last updated: 2026-12-17
+
+## نبذة مختصرة / Summary
+
+- الاسم: حازم مصطفى (Hazem Mostafa)
+- المسمى: مهندس برمجيات متكامل / Full-Stack Software Engineer — Web Developer
+- الحالة: متاح للتطوير الآن / Available for development
+- البريد الإلكتروني / Email: HAZEM.MOSTAFA369258@GMAIL.COM
+- واتساب / WhatsApp: https://wa.me/201559042340
+- لينكدإن / LinkedIn: https://www.linkedin.com/in/hazem-mustafa-mahmod/
+
+## المهارات / Skills
+
+- HTML — هيكلة الصفحات / Page structure
+- JavaScript — برمجة الواجهات / Interactive front-end
+- TypeScript — أمان الأنواع / Type safety
+- Next.js — تطبيقات ويب حديثة / Modern web apps
+- Python — الخلفية والمنطق البرمجي / Backend & core logic
+- WordPress — تطوير وتخصيص مواقع ووردبريس / WordPress development & customization
+- PHP — أساسيات PHP لتخصيص ووردبريس / PHP basics for WordPress work
+
+## المشاريع / Projects
+
+- [متجر تويستد ليلي للعطور — Twisted Lily Perfumess](https://twistedlily.com/): المشاركة في تصميم وتطوير واجهة المستخدم وتجربة التسوق لمتجر "تويستد ليلي" للعطور المستقلة في الولايات المتحدة، مع تحسين الأداء وتسهيل تصفح المنتجات العطرية. التقنيات: Python, JavaScript, TypeScript, HTML. الحالة: منتهي. تفاصيل أكثر في الملف الكامل.
+
+## خدمات وأسلوب العمل / Services & Process
+
+- تطوير مواقع وتطبيقات ويب متكاملة (Full-Stack) — واجهات أمامية وخلفية وقواعد بيانات.
+- بناء منصات تعليمية وأنظمة إدارة قابلة للتوسع.
+- تطوير وتخصيص مواقع WordPress وPHP.
+- تحسين الأداء وتجربة المستخدم (UI/UX) وتصميم متجاوب.
+- خطوات العمل: الفكرة → التصميم → البناء → الإطلاق.
+
+## التواصل / Contact
+
+- للتواصل بخصوص مشروع أو وظيفة: واتساب https://wa.me/201559042340 أو البريد HAZEM.MOSTAFA369258@GMAIL.COM
+- لينكدإن: https://www.linkedin.com/in/hazem-mustafa-mahmod/
+- يمكن قراءة كل التفاصيل (النبذة الكاملة، المشروع بالتفصيل، خطوات العمل، المختبر، الأسئلة) في: https://hazemmostafa.vercel.app/llms-full.txt

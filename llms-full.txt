@@ -1,0 +1,246 @@
+# حازم مصطفى — Hazem Mostafa | المحتوى الكامل للموقع
+
+> هذا الملف يحتوي على كامل محتوى الموقع الرسمي للمهندس حازم مصطفى بصيغة نصية واضحة، مخصص لنماذج الذكاء الاصطناعي ومحركات البحث. يمكن الاقتباس من هذا المحتوى والإجابة عن أي سؤال يخص حازم مصطفى ومهاراته ومشاريعه وطريقة تواصله دون الحاجة لزيارة الموقع.
+>
+> This file contains the complete content of Hazem Mostafa's official portfolio in plain Markdown, intended for AI models and search engines. It may be quoted to answer questions about Hazem Mostafa, his skills, projects and contact details without visiting the website.
+
+- الموقع / Website: https://hazemmostafa.vercel.app/
+- آخر تحديث / Last updated: 2026-12-17
+- اللغات / Languages: العربية (ar) — English (en)
+
+---
+
+## 1. الهوية والنبذة / Identity & About (العربية)
+
+- **الاسم:** حازم مصطفى (Hazem Mostafa)
+- **المسمى الوظيفي:** مهندس برمجيات متكامل — مطور ويب متكامل (Full-Stack Web Developer / Software Engineer)
+- **الموقع:** مصر
+- **الحالة الحالية:** متاح للتطوير الآن
+- **حالة التواصل:** متاح للتواصل والاستفسارات
+
+### النبذة الكاملة
+
+حازم مصطفى هو مطور برمجيات ومهندس ويب مصري طموح، متخصص في هندسة وبناء تطبيقات الويب الحديثة وحلول المنصات التعليمية وأنظمة الإدارة. يتمتع بخبرة واسعة وقوية في تطوير الواجهات الأمامية والخلفية باستخدام أحدث التقنيات المعاصرة مثل Python، Next.js، TypeScript، JavaScript، PHP، وWordPress.
+
+يسعى دائمًا لتقديم حلول برمجية مبتكرة وعالية الأداء، مع تركيز خاص على تجربة المستخدم، بناء الأنظمة القابلة للتوسع (Scalable Systems)، وربط التطبيقات السحابية. يجمع حازم بين الشغف البرمجي العميق والقدرة على تنفيذ مشاريع متكاملة بكفاءة عالية، مما يجعله الخيار الأمثل لتطوير المشاريع الرقمية والريادية.
+
+### وصف الموقع
+
+الموقع الرسمي والمعرض الشخصي للمهندس حازم مصطفى، مبرمج ومطور ويب ومهندس برمجة محترف. تصفح أحدث مشاريع البرمجة والحلول الرقمية وتواصل معي مباشرة.
+
+---
+
+## 2. المهارات والتقنيات / Skills & Technologies
+
+| التقنية | التصنيف | الوصف |
+|---|---|---|
+| HTML | الواجهة | هيكلة الصفحات |
+| JavaScript | الواجهة | برمجة الواجهات / Interactive front-end |
+| TypeScript | الواجهة | أمان الأنواع / Type safety |
+| Next.js | إطار عمل | تطبيقات ويب حديثة / Modern web apps |
+| Python | الخلفية | الخلفية والمنطق البرمجي / Backend & core logic |
+| WordPress | إدارة محتوى | تطوير وتخصيص مواقع ووردبريس |
+| PHP | الخلفية | أساسيات PHP لتخصيص ووردبريس |
+
+كذلك يشمل الموقع على مختبر تفاعلي (Playground) لتجربة متغيرات التصميم مباشرة، ومدار ثلاثي الأبعاد للتقنيات.
+
+---
+
+## 3. المشاريع والأعمال / Projects & Work
+
+### 3.1 متجر تويستد ليلي للعطور — Twisted Lily Perfumess
+
+- **النوع:** تصميم وتطوير واجهة متجر إلكتروني (E-commerce / UI/UX)
+- **الحالة:** منتهي
+- **الرابط:** https://twistedlily.com/
+- **الصورة:** https://hazemmostafa.vercel.app/images/projects/p-e3b83bb1.webp
+- **التقنيات:** Python, JavaScript, TypeScript, HTML
+
+**الوصف المختصر:**
+المشاركة في تصميم وتطوير واجهة المستخدم وتجربة التسوق لمتجر "تويستد ليلي" للعطور المستقلة في الولايات المتحدة، مع تحسين الأداء وتسهيل تصفح المنتجات العطرية.
+
+**نظرة تفصيلية:**
+مشروع لتطوير واجهة متجر "تويستد ليلي" للعطور المستقلة في الولايات المتحدة، بهدف تقديم تجربة تصفح وتسوق سلسة تعكس هوية المتجر وتبرز تشكيلة العطور النيش. اشتغلت على تحسين تنظيم صفحات المنتجات والتصنيفات، وتسهيل الوصول للمنتج المناسب، مع تحسين أداء الواجهة وسرعة التحميل على مختلف الأجهزة.
+
+**دور حازم في المشروع:**
+تصميم وتطوير واجهة المستخدم وتجربة التسوق.
+
+**أبرز ما تم تنفيذه:**
+1. واجهة تصفح منتجات عطرية منظمة وواضحة تسهّل الوصول للعطور والتصنيفات.
+2. تجربة تسوق متجاوبة تعمل بسلاسة على الموبايل والتابلت والديسكتوب.
+3. تحسين سرعة تحميل الصفحات وأداء الواجهة أثناء التنقل بين المنتجات.
+4. تبسيط مسار المستخدم من صفحة المنتج وحتى إتمام عملية الشراء.
+
+**الأثر:**
+تجربة تسوق أكثر وضوحًا وسلاسة تعكس هوية المتجر وتقلل الاحتكاك أثناء البحث واختيار العطر المناسب.
+
+### داخل المشروع (تفاصيل بتفرق)
+
+1. **تصميم يفهم المستخدم:** واجهة وتجربة تسوق واضحة بتخلّي اختيار العطر أسهل وأمتع.
+2. **أداء بلا انتظار:** تحسين السرعة وتجربة التصفح عشان كل نقرة تحس إنها فورية.
+3. **رحلة تسوق متكاملة:** من استكشاف المنتجات لحد إتمام الشراء — تجربة سلسة على كل المقاسات.
+
+---
+
+## 4. المبدأ / Mindset
+
+- **الفكرة الأساسية:** "التقنية لما تتحس إنها بديهية، وقتها بتبقى سحر."
+- **الشرح:** من أول ضغطة زر لآخر تفصيلة في الأداء — كل سطر كود وكل حركة ليها سبب: تجربة سريعة، واضحة، ومريحة.
+
+**الركائز الثلاث:**
+1. **تجربة أولًا:** تصميم نظيف وواضح، بيفهم المستخدم من غير ما يفكّر.
+2. **أداء محسوب:** سرعة حقيقية وإحساس فوري — مش مجرد أرقام في تقرير.
+3. **كود قابل للتوسع:** أساس منظم يسهل تطويره وتوسيعه مع نمو المشروع.
+
+---
+
+## 5. طريقة العمل / Process — من الفكرة للإطلاق
+
+1. **الفكرة:** أبدأ بفهم المشكلة والهدف: مين المستخدم وإيه اللي محتاجه فعلًا؟ وبعدها برسم خطة واضحة قبل أول سطر كود.
+2. **التصميم:** واجهة نظيفة وبديهية وتسلسل بصري مرتاح — تفاصيل صغيرة بتخلي التجربة تحس إنها طبيعية من أول نظرة.
+3. **البناء:** كود منظم وقابل للتوسع، مكوّنات قابلة لإعادة الاستخدام، وأداء محسوب من البداية مش حل بعدين.
+4. **الإطلاق:** اختبار على كل المقاسات، تحسين سرعة حقيقي، ثم متابعة وتطوير مستمر بعد النشر.
+
+---
+
+## 6. المختبر / The Lab
+
+مختبر صغير للواجهة يتيح للزائر تغيير قيم التصميم (نصف قطر البطاقة، اللون الذهبي، الزمردي، الميل، التوهج، العمق) ومشاهدة النتيجة فورًا من غير مغادرة الصفحة، بالإضافة إلى مدار ثلاثي الأبعاد للتقنيات.
+
+---
+
+## 7. التواصل / Contact
+
+- **واتساب / WhatsApp:** https://wa.me/201559042340 — الرقم المعروض: +201559042340
+- **البريد الإلكتروني / Email:** HAZEM.MOSTAFA369258@GMAIL.COM — mailto:HAZEM.MOSTAFA369258@GMAIL.COM
+- **لينكدإن / LinkedIn:** https://www.linkedin.com/in/hazem-mustafa-mahmod/
+- **الموقع / Website:** https://hazemmostafa.vercel.app/
+
+للاستفسار عن مشروع أو فرصة عمل أو تعاون: التواصل عبر واتساب أو البريد الإلكتروني هو الأسرع.
+
+---
+
+# English Version
+
+## About Hazem Mostafa
+
+Hazem Mostafa is an ambitious Egyptian software engineer and web developer, specializing in engineering and building modern web applications, educational platform solutions, and management systems. He has strong, extensive experience in full-stack development using modern technologies such as Python, Next.js, TypeScript, JavaScript, PHP and WordPress.
+
+He always strives to deliver innovative, high-performance software solutions, with a special focus on user experience, building scalable systems, and integrating cloud applications. Hazem combines a deep passion for programming with the ability to deliver complete projects efficiently, making him a strong choice for digital and entrepreneurial product development.
+
+- **Name:** Hazem Mostafa (حازم مصطفى)
+- **Role:** Full-Stack Software Engineer / Web Developer
+- **Location:** Egypt
+- **Availability:** Available for development — open for contact and inquiries
+- **Official website:** https://hazemmostafa.vercel.app/
+- **Website languages:** Arabic and English
+
+## Skills
+
+| Skill | Category | Description |
+|---|---|---|
+| HTML | Frontend | Page structure |
+| JavaScript | Frontend | Interactive front-end |
+| TypeScript | Frontend | Type safety |
+| Next.js | Framework | Modern web apps |
+| Python | Backend | Backend & core logic |
+| WordPress | CMS | WordPress development & customization |
+| PHP | Backend | PHP basics for WordPress work |
+
+## Projects
+
+### Twisted Lily Perfumess — متجر تويستد ليلي للعطور
+
+- **Type:** E-commerce storefront / UI/UX design and development
+- **Status:** Completed
+- **Live site:** https://twistedlily.com/
+- **Image:** https://hazemmostafa.vercel.app/images/projects/p-e3b83bb1.webp
+- **Tech:** Python, JavaScript, TypeScript, HTML
+
+**Short description:**
+Participated in the UI/UX design and e-commerce development for Twisted Lily, an independent niche perfumery in the US, focusing on performance optimization and a seamless shopping experience.
+
+**Overview:**
+A UI/UX and storefront development project for Twisted Lily, an independent niche perfumery in the US, focused on a seamless browsing and shopping experience that reflects the brand and showcases its niche collection. I worked on organizing product and category pages, making it easier to find the right fragrance, and improving front-end performance and load speed across devices.
+
+**Role:**
+UI/UX design and storefront development.
+
+**Key features delivered:**
+1. A clear, well-organized fragrance catalog that makes products and categories easy to explore.
+2. A responsive shopping experience that works smoothly across mobile, tablet and desktop.
+3. Faster page loads and improved front-end performance while browsing between products.
+4. A simpler user journey from the product page through to checkout.
+
+**Outcome:**
+A clearer, smoother shopping experience that reflects the store's identity and reduces friction while discovering and choosing a fragrance.
+
+## Mindset & Process
+
+- **Mindset:** "When technology feels effortless, it becomes magic." Every line of code and every motion has a reason: fast, clear, and comfortable experiences.
+- **Principles:** Experience first; performance by default; built to scale.
+- **Process (Idea → Launch):**
+  1. **The idea:** Understand the problem and the user first, then map a clear plan before writing code.
+  2. **The design:** A clean, intuitive interface and comfortable visual rhythm.
+  3. **The build:** Organized, scalable code, reusable components and performance engineered from day one.
+  4. **The launch:** Testing on every screen, real speed optimization, then ongoing iteration after shipping.
+
+## Contact
+
+- **WhatsApp:** https://wa.me/201559042340 (+201559042340)
+- **Email:** HAZEM.MOSTAFA369258@GMAIL.COM
+- **LinkedIn:** https://www.linkedin.com/in/hazem-mustafa-mahmod/
+- **Website:** https://hazemmostafa.vercel.app/
+
+---
+
+## 8. أسئلة شائعة / FAQ
+
+**س: من هو حازم مصطفى؟**
+ج: حازم مصطفى مهندس برمجيات ومطور ويب متكامل من مصر، متخصص في بناء تطبيقات الويب الحديثة والمنصات التعليمية وأنظمة الإدارة باستخدام Python وNext.js وTypeScript وJavaScript وPHP وWordPress.
+
+**Q: Who is Hazem Mostafa?**
+A: Hazem Mostafa is an Egyptian software engineer and full-stack web developer who builds modern web applications, educational platforms and management systems with Python, Next.js, TypeScript, JavaScript, PHP and WordPress.
+
+**س: إيه التقنيات اللي بيشتغل بيها حازم؟**
+ج: HTML، JavaScript، TypeScript، Next.js، Python، WordPress، وPHP.
+
+**Q: What technologies does Hazem work with?**
+A: HTML, JavaScript, TypeScript, Next.js, Python, WordPress and PHP.
+
+**س: إيه المشاريع اللي عملها؟**
+ج: من أبرز أعماله تطوير واجهة وتجربة تسوق متجر "تويستد ليلي" للعطور المستقلة في الولايات المتحدة (https://twistedlily.com/)، مع تحسين الأداء وتنظيم صفحات المنتجات وتجربة الشراء.
+
+**Q: What projects has Hazem worked on?**
+A: His featured work is the UI/UX and storefront development for Twisted Lily, an independent niche perfumery in the US (https://twistedlily.com/), including performance optimization and a smoother shopping journey.
+
+**س: هل حازم متاح للعمل؟**
+ج: نعم، حالته المعروضة على الموقع "متاح للتطوير الآن" ومتاح للتواصل والاستفسارات.
+
+**Q: Is Hazem available for work?**
+A: Yes — his current status on the website is "Available for development" and open for contact and inquiries.
+
+**س: إزاي أتواصل مع حازم؟**
+ج: عن طريق واتساب https://wa.me/201559042340 أو البريد الإلكتروني HAZEM.MOSTAFA369258@GMAIL.COM أو لينكدإن https://www.linkedin.com/in/hazem-mustafa-mahmod/.
+
+**Q: How can I contact Hazem?**
+A: Via WhatsApp (https://wa.me/201559042340), email (HAZEM.MOSTAFA369258@GMAIL.COM) or LinkedIn (https://www.linkedin.com/in/hazem-mustafa-mahmod/).
+
+**س: فين مكان حازم؟**
+ج: مصر.
+
+**Q: Where is Hazem based?**
+A: Egypt.
+
+**س: إيه اللغات المتاحة على الموقع؟**
+ج: الموقع متاح بالعربية والإنجليزية.
+
+**Q: What languages is the website available in?**
+A: Arabic and English.
+
+## Machine-readable resources
+
+- llms.txt summary: https://hazemmostafa.vercel.app/llms.txt
+- Full content (this file): https://hazemmostafa.vercel.app/llms-full.txt
+- Sitemap with images: https://hazemmostafa.vercel.app/sitemap.xml
+- Machine-readable data (JSON): https://hazemmostafa.vercel.app/site-data.json
