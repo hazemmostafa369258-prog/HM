@@ -236,13 +236,7 @@
 			var card = el("article", "showcase");
 			var imgSrc = safeUrl(p.image, "image");
 			var liveUrl = p.links && safeUrl(p.links.live, "link");
-			var host = "";
-			if (liveUrl) {
-				try {
-					var lu = new URL(liveUrl, location.href);
-					host = lu.origin === location.origin ? lu.host + lu.pathname.replace(/\/$/, "") : lu.host.replace(/^www\./i, "");
-				} catch (e) { host = ""; }
-			}
+			var host = liveUrl ? liveUrl.replace(/^https?:\/\/(www\.)?/i, "").replace(/\/.*$/, "") : "";
 			var sticky = el("div", "showcase__sticky"), frame = el("div", "showcase__frame");
 			var chrome = el("div", "showcase__chrome"), dots = el("span", "ide__dots");
 			for (var d = 0; d < 3; d++) dots.appendChild(el("i"));
