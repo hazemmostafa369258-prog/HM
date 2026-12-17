@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FBF7EF">
+  <title>زيتون — متجر المنتجات البلدية الطبيعية</title>
+  <meta name="description" content="زيتون: متجر إلكتروني لمنتجات الريف الطبيعية — زيت زيتون بكر، عسل جبلي، مخللات وتمور، توصيل لكل المحافظات.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Tajawal:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#shop">تخطَّ إلى المتجر</a>
+
+  <div class="ticker"><div class="tinker"><span>توصيل مجاني للطلبات فوق 500 ج.م 🌿</span><span>•</span><span>حصاد هذا الأسبوع — معصور على البارد</span><span>•</span><span>خصم 15% على عسل السدر</span><span>•</span><span>توصيل مجاني للطلبات فوق 500 ج.م 🌿</span></div></div>
+
+  <header class="hdr" id="top">
+    <div class="wrap hdr__in">
+      <a class="brand" href="#top" aria-label="زيتون — الصفحة الرئيسية">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="34" height="34"><circle cx="18" cy="18" r="18" fill="#3F5B2A"/><path d="M10 24c6-1 11-5 15-12" fill="none" stroke="#F6EEDC" stroke-width="2" stroke-linecap="round"/><ellipse cx="14" cy="18" rx="3.6" ry="2.2" fill="#C9D87A" transform="rotate(-35 14 18)"/><ellipse cx="22" cy="14" rx="3.6" ry="2.2" fill="#C9D87A" transform="rotate(-45 22 14)"/><circle cx="13" cy="25" r="2.4" fill="#C9892B"/></svg>
+        </span>
+        <span class="brand__name">زيتون<small>من الريف</small></span>
+      </a>
+      <nav class="nav" aria-label="التنقل الرئيسي">
+        <a href="#shop">المتجر</a>
+        <a href="#story">قصتنا</a>
+        <a href="#why">لماذا زيتون؟</a>
+        <a href="#contact">تواصل معنا</a>
+      </nav>
+      <div class="hdr__tools">
+        <button class="icon-btn" aria-label="بحث">
+          <svg viewBox="0 0 24 24" width="20" height="20"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button class="icon-btn cart-btn" id="cartBtn" aria-label="سلة المشتريات">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 7h12l-1.2 12.2a1.5 1.5 0 01-1.5 1.3H8.7a1.5 1.5 0 01-1.5-1.3L6 7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 7a3 3 0 016 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero__pattern" aria-hidden="true"></div>
+      <div class="wrap hero__in">
+        <div class="hero__copy">
+          <span class="kicker">🌿 من قلب الأرض الطيبة</span>
+          <h1>من أرضنا… <em>إلى مائدتك</em></h1>
+          <p>زيت زيتون بكر معصور على البارد، عسل جبلي أصلي، ومخللات بلديّة — نوصّلها لباب بيتك وهي لسه ريحة الحصاد فيها.</p>
+          <div class="hero__cta">
+            <a class="btn btn--olive" href="#shop">تسوّق الآن</a>
+            <a class="btn btn--line" href="#story">اكتشف قصتنا</a>
+          </div>
+          <ul class="hero__facts">
+            <li><b>100%</b><span>طبيعي بدون إضافات</span></li>
+            <li><b>48 ساعة</b><span>توصيل لباب بيتك</span></li>
+            <li><b>0 ج.م</b><span>دفع عند الاستلام</span></li>
+          </ul>
+        </div>
+        <div class="hero__art" aria-hidden="true">
+          <div class="plate">
+            <span class="leaf leaf--1"></span><span class="leaf leaf--2"></span><span class="leaf leaf--3"></span>
+            <svg class="bottle" viewBox="0 0 240 340" width="240" height="340">
+              <defs>
+                <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7A9A3A"/><stop offset=".55" stop-color="#3F5B2A"/><stop offset="1" stop-color="#233A17"/></linearGradient>
+                <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+                <linearGradient id="cap" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C9892B"/><stop offset=".5" stop-color="#E9B95A"/><stop offset="1" stop-color="#9A6420"/></linearGradient>
+              </defs>
+              <rect x="104" y="0" width="32" height="34" rx="6" fill="#233A17"/>
+              <rect x="97" y="30" width="46" height="30" rx="8" fill="url(#cap)"/>
+              <path d="M112 60h16c0 18 34 30 34 66v170c0 18-14 30-32 30h-20c-18 0-32-12-32-30V126c0-36 34-48 34-66z" fill="url(#glass)"/>
+              <path d="M88 140c0-20 10-34 18-42v190c-10-4-18-12-18-26z" fill="url(#shine)"/>
+              <rect x="80" y="168" width="80" height="112" rx="10" fill="#F6EEDC"/>
+              <rect x="80" y="168" width="80" height="112" rx="10" fill="none" stroke="#C9892B" stroke-width="2" stroke-dasharray="1 0"/>
+              <ellipse cx="120" cy="198" rx="14" ry="8" fill="#3F5B2A" transform="rotate(-30 120 198)"/>
+              <text x="120" y="232" text-anchor="middle" font-family="El Messiri, Tajawal, sans-serif" font-size="24" font-weight="700" fill="#3F5B2A">زيتون</text>
+              <line x1="96" y1="244" x2="144" y2="244" stroke="#C9892B" stroke-width="1.6"/>
+              <text x="120" y="262" text-anchor="middle" font-family="Tajawal, sans-serif" font-size="10" fill="#7A6A4A">بكر ممتاز · 750مل</text>
+            </svg>
+            <span class="jarcut jarcut--1"></span><span class="jarcut jarcut--2"></span>
+          </div>
+          <div class="stamp"><b>حصاد</b><span>2026</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why band -->
+    <section class="why" id="why">
+      <div class="wrap why__in">
+        <div class="why__item"><span class="why__ic">🚚</span><div><b>توصيل سريع</b><small>خلال 24–48 ساعة لكل المحافظات</small></div></div>
+        <div class="why__item"><span class="why__ic">🌿</span><div><b>طبيعي 100%</b><small>بدون مواد حافظة أو ألوان صناعية</small></div></div>
+        <div class="why__item"><span class="why__ic">🔒</span><div><b>دفع آمن</b><small>عند الاستلام أو أونلاين</small></div></div>
+        <div class="why__item"><span class="why__ic">↩️</span><div><b>ضمان الجودة</b><small>استرجاع مجاني خلال 7 أيام</small></div></div>
+      </div>
+    </section>
+
+    <!-- Shop -->
+    <section class="shop" id="shop">
+      <div class="wrap">
+        <div class="shop__head">
+          <div>
+            <span class="kicker">تسوّق من الحصاد</span>
+            <h2>منتجاتنا <em>الطازجة</em></h2>
+          </div>
+          <div class="chips" id="chips" role="group" aria-label="تصنيفات المنتجات">
+            <button class="chip is-on" data-cat="all">الكل</button>
+            <button class="chip" data-cat="oil">زيوت</button>
+            <button class="chip" data-cat="honey">عسل</button>
+            <button class="chip" data-cat="pickles">مخللات</button>
+            <button class="chip" data-cat="dates">تمور</button>
+          </div>
+        </div>
+        <div class="grid" id="grid" aria-live="polite"></div>
+        <p class="empty" id="empty" hidden>لا توجد منتجات في هذا التصنيف حاليًا.</p>
+      </div>
+    </section>
+
+    <!-- Story -->
+    <section class="story" id="story">
+      <div class="wrap story__in">
+        <div class="story__art" aria-hidden="true">
+          <div class="story__card story__card--a"><span class="olive-big"></span></div>
+          <div class="story__card story__card--b"><b>+35</b><span>سنة خبرة في الأرض</span></div>
+          <div class="story__card story__card--c"><b>+4,800</b><span>عميل سعيد</span></div>
+        </div>
+        <div class="story__copy">
+          <span class="kicker">قصتنا</span>
+          <h2>من بيتنا… <em>إلى بيتك</em></h2>
+          <p>بدأت الحكاية في بيت عيلة صغير، بأشجار زيتون عمرها أكتر من 35 سنة. كل موسم بنقطف الثمر بإيدينا، ونعصره في نفس اليوم على البارد عشان يفضل طعمه وريحته وفوايده زي ما هي.</p>
+          <ul class="checks">
+            <li>معصور على البارد خلال 6 ساعات من القطف</li>
+            <li>تعبئة في عبوات زجاجية معقّمة تحفظ الطعم</li>
+            <li>أكثر من 12 منتجًا بلديًا من مزارع مختارة</li>
+            <li>أسعار مباشرة من المصدر بدون وسطاء</li>
+          </ul>
+          <a class="btn btn--olive" href="#shop">اطلب من الحصاد الجديد</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonial / newsletter -->
+    <section class="love">
+      <div class="wrap love__in">
+        <div class="love__quote">
+          <div class="stars" aria-label="5 من 5">★★★★★</div>
+          <blockquote>«الزيت طعمه رجعني لأيام زمان، والتوصيل كان أسرع من المتوقع. بقيت أطلب كل شهر.»</blockquote>
+          <span>— منى سامي، القاهرة</span>
+        </div>
+        <form class="news" id="news" novalidate>
+          <h3>خصم 10% على أول طلب</h3>
+          <p>اشترك في نشرة الحصاد الشهرية واستقبل كود الخصم فورًا.</p>
+          <div class="news__row">
+            <input type="email" id="newsEmail" placeholder="بريدك الإلكتروني" aria-label="البريد الإلكتروني" required>
+            <button class="btn btn--olive" type="submit">اشترك</button>
+          </div>
+          <small id="newsMsg" role="status"></small>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ftr" id="contact">
+    <div class="wrap ftr__in">
+      <div>
+        <a class="brand brand--light" href="#top"><span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 36 36" width="30" height="30"><circle cx="18" cy="18" r="18" fill="#F6EEDC"/><path d="M10 24c6-1 11-5 15-12" fill="none" stroke="#3F5B2A" stroke-width="2" stroke-linecap="round"/><ellipse cx="14" cy="18" rx="3.6" ry="2.2" fill="#3F5B2A" transform="rotate(-35 14 18)"/><circle cx="13" cy="25" r="2.4" fill="#C9892B"/></svg></span><span class="brand__name">زيتون<small>من الريف</small></span></a>
+        <p>منتجات بلدية طبيعية من قلب الريف المصري — من أرضنا إلى مائدتك.</p>
+      </div>
+      <div class="ftr__col"><b>تسوّق</b><a href="#shop">الزيوت</a><a href="#shop">العسل</a><a href="#shop">المخللات</a><a href="#shop">التمور</a></div>
+      <div class="ftr__col"><b>المساعدة</b><a href="#why">الشحن والتوصيل</a><a href="#why">سياسة الاستبدال</a><a href="#contact">الأسئلة الشائعة</a></div>
+      <div class="ftr__col"><b>تواصل</b><span>القاهرة، مصر</span><span>0100 000 0000</span><span>hello@zaytoun.shop</span></div>
+    </div>
+    <div class="wrap ftr__base"><span>© 2026 زيتون — جميع الحقوق محفوظة</span><a class="back" href="/" target="_blank" rel="noopener">صفحة تجريبية ضمن معرض أعمال حازم مصطفى ↗</a></div>
+  </footer>
+
+  <!-- Cart drawer -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart" id="cart" aria-label="سلة المشتريات" aria-hidden="true">
+    <div class="cart__head"><h3>سلة المشتريات</h3><button class="icon-btn" id="cartClose" aria-label="إغلاق السلة">✕</button></div>
+    <div class="cart__body" id="cartBody"></div>
+    <div class="cart__foot">
+      <div class="cart__row"><span>المجموع الفرعي</span><b id="sub">0 ج.م</b></div>
+      <div class="cart__row"><span>الشحن</span><b id="ship">—</b></div>
+      <div class="cart__row cart__row--total"><span>الإجمالي</span><b id="total">0 ج.م</b></div>
+      <button class="btn btn--olive btn--full" id="checkout">إتمام الطلب</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
