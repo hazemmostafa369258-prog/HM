@@ -257,6 +257,15 @@ h1, h2, h3, p { margin: 0; }
   text-align: center; color: var(--muted); padding: 40px 20px;
   border: 1px dashed var(--border); border-radius: var(--radius);
 }
+.noscript-projects { display: grid; gap: 16px; margin-top: 24px; }
+.noscript-project {
+  padding: 22px 24px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); color: var(--text);
+}
+.noscript-project h3 { margin: 0 0 8px; font-size: 1.2rem; }
+.noscript-project p { color: var(--muted); line-height: 1.9; margin: 0 0 10px; }
+.noscript-project__meta { font-size: .9rem; }
+.noscript-project a { color: var(--accent-text); font-weight: 600; }
 
 /* ---------- التواصل ---------- */
 .contact-status { display: inline-flex; align-items: center; gap: 10px; }

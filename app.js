@@ -246,7 +246,7 @@
 			frame.appendChild(chrome);
 			var media = el("div", "showcase__media");
 			if (imgSrc) {
-				var img = el("img", "showcase__img"); img.src = imgSrc; img.alt = L(p.title); img.loading = "lazy";
+				var img = el("img", "showcase__img"); img.src = imgSrc; img.alt = L(p.title); img.loading = "lazy"; img.width = 720; img.height = 450; img.decoding = "async";
 				img.onerror = function () { img.remove(); media.classList.add("is-empty"); };
 				media.appendChild(img);
 			} else media.classList.add("is-empty");
@@ -334,21 +334,80 @@
 		var title = L(C.site.title), desc = L(C.site.description) || L(C.profile.bio);
 		var dom = safeUrl(C.site.domain, "link").replace(/\/$/, "");
 		var photo = safeUrl(C.profile.photo, "image");
+		var ogImage = dom ? dom + "/images/og-cover.jpg" : "images/og-cover.jpg";
+		function abs(u) {
+			u = safeUrl(u, "image") || safeUrl(u, "link");
+			if (!u) return "";
+			if (/^https?:\/\//i.test(u)) return u;
+			return dom ? dom + "/" + u.replace(/^\/+/, "") : u;
+		}
 		document.title = title;
 		meta('meta[name="description"]', "content", desc);
 		meta('meta[property="og:title"]', "content", title);
 		meta('meta[property="og:description"]', "content", desc);
+		meta('meta[name="twitter:title"]', "content", title);
+		meta('meta[name="twitter:description"]', "content", desc);
+		meta('meta[property="og:locale"]', "content", lang === "ar" ? "ar_EG" : "en_US");
+		meta('meta[property="og:locale:alternate"]', "content", lang === "ar" ? "en_US" : "ar_EG");
 		if (dom) {
 			meta('link[rel="canonical"]', "href", dom + "/");
 			meta('meta[property="og:url"]', "content", dom + "/");
-			if (photo) meta('meta[property="og:image"]', "content", dom + "/" + photo.replace(/^\//, ""));
 		}
+		meta('meta[property="og:image"]', "content", ogImage);
+		meta('meta[property="og:image:secure_url"]', "content", ogImage);
+		meta('meta[name="twitter:image"]', "content", ogImage);
+
 		var same = [C.links.github, C.links.linkedin].filter(Boolean);
-		$("jsonld").textContent = JSON.stringify({
-			"@context": "https://schema.org", "@type": "Person",
-			name: L(C.profile.name), jobTitle: L(C.profile.title), url: dom || undefined,
-			image: dom && photo ? dom + "/" + photo.replace(/^\//, "") : undefined, sameAs: same
-		});
+		var personId = dom + "/#person", siteId = dom + "/#website";
+		var graph = [
+			{
+				"@type": "Person", "@id": personId,
+				name: L(C.profile.name), alternateName: "Hazem Mostafa",
+				jobTitle: L(C.profile.title), description: L(C.profile.bio),
+				url: dom ? dom + "/" : undefined,
+				image: photo ? abs(photo) : undefined,
+				sameAs: same,
+				knowsAbout: (C.skills || []).map(function (s) { return s.name; })
+			},
+			{
+				"@type": "WebSite", "@id": siteId,
+				url: dom ? dom + "/" : undefined,
+				name: title, description: desc,
+				inLanguage: ["ar", "en"],
+				publisher: { "@id": personId }
+			},
+			{
+				"@type": "ProfilePage", "@id": (dom || "") + "/#page",
+				url: dom ? dom + "/" : undefined,
+				name: title, description: desc,
+				isPartOf: { "@id": siteId },
+				mainEntity: { "@id": personId },
+				primaryImageOfPage: { "@type": "ImageObject", url: ogImage, width: 1200, height: 630 },
+				inLanguage: lang
+			}
+		];
+		if (C.projects && C.projects.length) {
+			graph.push({
+				"@type": "ItemList", "@id": (dom || "") + "/#projects",
+				name: lang === "ar" ? "المشاريع والأعمال" : "Projects & Work",
+				numberOfItems: C.projects.length,
+				itemListElement: C.projects.map(function (p, i) {
+					var live = p.links && safeUrl(p.links.live, "link");
+					var img = p.image && abs(p.image);
+					return {
+						"@type": "ListItem", position: i + 1,
+						item: {
+							"@type": "CreativeWork",
+							name: L(p.title), description: L(p.description),
+							url: live || undefined, image: img || undefined,
+							keywords: (p.tech || []).join(", ") || undefined,
+							creator: { "@id": personId }
+						}
+					};
+				})
+			});
+		}
+		$("jsonld").textContent = JSON.stringify({ "@context": "https://schema.org", "@graph": graph });
 	}
 
 	/* ---------- تطبيق اللغة والوضع ---------- */

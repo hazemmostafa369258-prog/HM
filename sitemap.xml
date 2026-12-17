@@ -1,9 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://hazemmostafa.vercel.app/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://hazemmostafa.vercel.app/images/og-cover.jpg</image:loc>
+      <image:title>حازم مصطفى — مهندس برمجيات ومطور ويب متكامل</image:title>
+      <image:caption>الغلاف الرسمي لموقع حازم مصطفى: مهندس برمجيات ومطور ويب متكامل (Next.js, TypeScript, Python, WordPress).</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://hazemmostafa.vercel.app/images/me-57fba319.webp</image:loc>
+      <image:title>حازم مصطفى — Hazem Mostafa</image:title>
+      <image:caption>الصورة الشخصية للمهندس حازم مصطفى، مطور ويب ومهندس برمجيات.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://hazemmostafa.vercel.app/images/projects/p-e3b83bb1.webp</image:loc>
+      <image:title>متجر تويستد ليلي للعطور — Twisted Lily Perfumess</image:title>
+      <image:caption>لقطة من مشروع تصميم وتطوير متجر تويستد ليلي للعطور المستقلة في الولايات المتحدة.</image:caption>
+    </image:image>
   </url>
 </urlset>
