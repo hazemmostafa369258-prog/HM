@@ -19,6 +19,9 @@
 			projects_title: "المشاريع والأعمال", projects_sub: "نماذج من اللي اشتغلت عليه.", projects_empty: "المشاريع هتتضاف قريباً.",
 			contact_title: "تواصل معي", back_top: "للأعلى ↑",
 			done: "منتهي", progress: "قيد التنفيذ", live: "المعاينة", repo: "الكود", unit: "ي",
+			more: "المزيد من التفاصيل", modal_close: "إغلاق", modal_project: "مشروع",
+			modal_role: "دوري في المشروع", modal_features: "أبرز ما تم تنفيذه",
+			modal_outcome: "الأثر", modal_tech: "التقنيات المستخدمة", modal_status: "الحالة",
 			whatsapp: "واتساب", email: "البريد الإلكتروني", copy: "نسخ", copied: "تم النسخ",
 			lab_chapter: "04 — المختبر",
 			lab_title: "جرّب السحر بنفسك.",
@@ -67,6 +70,9 @@
 			projects_title: "Projects & Work", projects_sub: "Selected things I've built.", projects_empty: "Projects coming soon.",
 			contact_title: "Contact me", back_top: "Back to top ↑",
 			done: "Completed", progress: "In progress", live: "Live demo", repo: "Source", unit: "d",
+			more: "More details", modal_close: "Close", modal_project: "Project",
+			modal_role: "My role", modal_features: "Key features",
+			modal_outcome: "Outcome", modal_tech: "Tech stack", modal_status: "Status",
 			whatsapp: "WhatsApp", email: "Email", copy: "Copy", copied: "Copied",
 			lab_chapter: "04 — The Lab",
 			lab_title: "Try the magic yourself.",
@@ -272,9 +278,138 @@
 			}
 			var ls = el("div", "showcase__links");
 			var live = p.links && link(p.links.live, t("live"), "showcase__link showcase__link--live"); if (live) ls.appendChild(live);
+			var more = el("button", "showcase__link showcase__link--more", t("more"));
+			more.type = "button"; more.dataset.projectIdx = String(idx);
+			more.setAttribute("aria-haspopup", "dialog");
+			ls.appendChild(more);
 			var repo = p.links && link(p.links.repo, t("repo"), "showcase__link"); if (repo) ls.appendChild(repo);
 			if (ls.children.length) info.appendChild(ls);
 			card.appendChild(info); g.appendChild(card);
+		});
+	}
+
+	/* ---------- نافذة تفاصيل المشروع ---------- */
+	var pmEl = $("projectModal"), pmContent = $("projectModalContent"), pmClose = $("projectClose");
+	var pmDialog = pmEl ? pmEl.querySelector(".project-modal__dialog") : null;
+	var pmLastFocus = null, pmTimer = 0;
+	function closeProjectModal() {
+		if (!pmEl || pmEl.hidden) return;
+		pmEl.classList.remove("is-open");
+		document.body.classList.remove("modal-open");
+		clearTimeout(pmTimer);
+		pmTimer = setTimeout(function () { pmEl.hidden = true; }, 220);
+		if (pmLastFocus && pmLastFocus.focus) {
+			try { pmLastFocus.focus({ preventScroll: true }); } catch (e) { pmLastFocus.focus(); }
+		}
+		pmLastFocus = null;
+	}
+	function pmSection(title) {
+		var s = el("section", "pm-section");
+		s.appendChild(el("h4", "pm-section__title", title));
+		return s;
+	}
+	function renderProjectModal(p, idx, imgSrc, liveUrl) {
+		pmContent.textContent = "";
+		var d = (p.details && (p.details[lang] || p.details.ar || p.details.en)) || {};
+		var hero = el("div", "pm-hero");
+		if (imgSrc) {
+			var img = el("img", "pm-hero__img");
+			img.src = imgSrc; img.alt = L(p.title); img.decoding = "async";
+			hero.appendChild(img);
+		}
+		var head = el("div", "pm-hero__head");
+		head.appendChild(el("span", "pm-hero__kicker", t("modal_project") + " — " + (idx < 9 ? "0" : "") + (idx + 1)));
+		var row = el("div", "pm-hero__row");
+		var h3 = el("h3", "pm-title", L(p.title)); h3.id = "pmTitle";
+		var prog = p.status === "in-progress";
+		var badge = el("span", "showcase__status", prog ? t("progress") : t("done"));
+		badge.dataset.state = prog ? "in-progress" : "done";
+		row.appendChild(h3); row.appendChild(badge);
+		head.appendChild(row);
+		hero.appendChild(head);
+		pmContent.appendChild(hero);
+
+		var body = el("div", "pm-body");
+		body.appendChild(el("p", "pm-lead", d.overview || L(p.description)));
+
+		var facts = el("div", "pm-facts");
+		if (d.role) {
+			var f1 = el("div", "pm-fact");
+			f1.appendChild(el("span", "pm-fact__lbl", t("modal_role")));
+			f1.appendChild(el("b", "pm-fact__val", d.role));
+			facts.appendChild(f1);
+		}
+		var f2 = el("div", "pm-fact");
+		f2.appendChild(el("span", "pm-fact__lbl", t("modal_status")));
+		f2.appendChild(el("b", "pm-fact__val", prog ? t("progress") : t("done")));
+		facts.appendChild(f2);
+		body.appendChild(facts);
+
+		if (d.features && d.features.length) {
+			var sf = pmSection(t("modal_features"));
+			var ul = el("ul", "pm-list");
+			d.features.forEach(function (f) { ul.appendChild(el("li", "", f)); });
+			sf.appendChild(ul); body.appendChild(sf);
+		}
+		if (d.outcome) {
+			var so = pmSection(t("modal_outcome"));
+			so.appendChild(el("p", "pm-text", d.outcome));
+			body.appendChild(so);
+		}
+		if (p.tech && p.tech.length) {
+			var st = pmSection(t("modal_tech"));
+			var chips = el("div", "showcase__tech");
+			p.tech.forEach(function (x) { chips.appendChild(el("span", "chip", x)); });
+			st.appendChild(chips); body.appendChild(st);
+		}
+
+		var links = el("div", "pm-links");
+		if (liveUrl) {
+			var a = link(p.links.live, t("live"), "showcase__link showcase__link--live");
+			if (a) links.appendChild(a);
+		}
+		var repo = p.links && link(p.links.repo, t("repo"), "showcase__link");
+		if (repo) links.appendChild(repo);
+		if (links.children.length) body.appendChild(links);
+		pmContent.appendChild(body);
+	}
+	function openProjectModal(idx) {
+		var p = C.projects[idx];
+		if (!p || !pmEl) return;
+		pmLastFocus = document.activeElement;
+		var imgSrc = safeUrl(p.image, "image");
+		var liveUrl = p.links && safeUrl(p.links.live, "link");
+		renderProjectModal(p, idx, imgSrc, liveUrl);
+		if (pmClose) pmClose.setAttribute("aria-label", t("modal_close"));
+		pmContent.scrollTop = 0;
+		clearTimeout(pmTimer);
+		pmEl.hidden = false;
+		document.body.classList.add("modal-open");
+		setTimeout(function () {
+			pmEl.classList.add("is-open");
+			if (pmClose) pmClose.focus();
+		}, 20);
+	}
+	if ($("projectsGrid")) {
+		$("projectsGrid").addEventListener("click", function (e) {
+			var b = e.target.closest ? e.target.closest("[data-project-idx]") : null;
+			if (b) openProjectModal(parseInt(b.dataset.projectIdx, 10));
+		});
+	}
+	if (pmEl) {
+		pmEl.addEventListener("click", function (e) {
+			if (e.target.closest && e.target.closest("[data-project-close]")) closeProjectModal();
+		});
+		document.addEventListener("keydown", function (e) {
+			if (pmEl.hidden) return;
+			if (e.key === "Escape") { e.preventDefault(); closeProjectModal(); return; }
+			if (e.key === "Tab") {
+				var f = pmEl.querySelectorAll('a[href], button:not([disabled])');
+				if (!f.length) return;
+				var first = f[0], last = f[f.length - 1];
+				if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+				else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+			}
 		});
 	}
 
@@ -412,6 +547,7 @@
 
 	/* ---------- تطبيق اللغة والوضع ---------- */
 	function applyLang() {
+		closeProjectModal();
 		root.lang = lang; root.dir = lang === "ar" ? "rtl" : "ltr";
 		$("langBtn").textContent = lang === "ar" ? "EN" : "AR";
 		$("langBtn").setAttribute("aria-label", lang === "ar" ? "Switch to English (EN)" : "التبديل إلى العربية (AR)");

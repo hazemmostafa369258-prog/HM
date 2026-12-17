@@ -218,6 +218,14 @@
             <article class="noscript-project">
               <h3>متجر تويستد ليلي للعطور — Twisted Lily Perfumess</h3>
               <p>المشاركة في تصميم وتطوير واجهة المستخدم وتجربة التسوق لمتجر "تويستد ليلي" للعطور المستقلة في الولايات المتحدة، مع تحسين الأداء وتسهيل تصفح المنتجات العطرية.</p>
+              <p>مشروع لتطوير واجهة متجر "تويستد ليلي" للعطور المستقلة في الولايات المتحدة، بهدف تقديم تجربة تصفح وتسوق سلسة تعكس هوية المتجر وتبرز تشكيلة العطور النيش. اشتغلت على تحسين تنظيم صفحات المنتجات والتصنيفات، وتسهيل الوصول للمنتج المناسب، مع تحسين أداء الواجهة وسرعة التحميل على مختلف الأجهزة.</p>
+              <p class="noscript-project__meta">دوري في المشروع: تصميم وتطوير واجهة المستخدم وتجربة التسوق</p>
+              <ul>
+                <li>واجهة تصفح منتجات عطرية منظمة وواضحة تسهّل الوصول للعطور والتصنيفات.</li>
+                <li>تجربة تسوق متجاوبة تعمل بسلاسة على الموبايل والتابلت والديسكتوب.</li>
+                <li>تحسين سرعة تحميل الصفحات وأداء الواجهة أثناء التنقل بين المنتجات.</li>
+                <li>تبسيط مسار المستخدم من صفحة المنتج وحتى إتمام عملية الشراء.</li>
+              </ul>
               <p class="noscript-project__meta">التقنيات: Python · JavaScript · TypeScript · HTML — الحالة: منتهي</p>
               <p><a href="https://twistedlily.com/" target="_blank" rel="noopener noreferrer">زيارة الموقع: twistedlily.com</a></p>
             </article>
@@ -410,6 +418,15 @@
         <span><kbd>Esc</kbd> <span data-i18n="cmd_close">إغلاق</span></span>
         <span class="cmdk__foot-end"><kbd>Ctrl K</kbd> <span data-i18n="cmd_open">فتح</span></span>
       </div>
+    </div>
+  </div>
+
+  <!-- ================= نافذة تفاصيل المشروع ================= -->
+  <div class="project-modal" id="projectModal" hidden>
+    <div class="project-modal__backdrop" data-project-close></div>
+    <div class="project-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="pmTitle" tabindex="-1">
+      <button class="project-modal__close" id="projectClose" type="button" aria-label="إغلاق" data-project-close>✕</button>
+      <div class="project-modal__scroll" id="projectModalContent"></div>
     </div>
   </div>
 

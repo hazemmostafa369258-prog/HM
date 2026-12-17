@@ -35,6 +35,30 @@ const CONFIG = {
         "ar": "المشاركة في تصميم وتطوير واجهة المستخدم وتجربة التسوق لمتجر \"تويستد ليلي\" للعطور المستقلة في الولايات المتحدة، مع تحسين الأداء وتسهيل تصفح المنتجات العطرية.",
         "en": "Participated in the UI/UX design and e-commerce development for Twisted Lily, an independent niche perfumery in the US, focusing on performance optimization and a seamless shopping experience."
       },
+      "details": {
+        "ar": {
+          "features": [
+            "واجهة تصفح منتجات عطرية منظمة وواضحة تسهّل الوصول للعطور والتصنيفات.",
+            "تجربة تسوق متجاوبة تعمل بسلاسة على الموبايل والتابلت والديسكتوب.",
+            "تحسين سرعة تحميل الصفحات وأداء الواجهة أثناء التنقل بين المنتجات.",
+            "تبسيط مسار المستخدم من صفحة المنتج وحتى إتمام عملية الشراء."
+          ],
+          "outcome": "تجربة تسوق أكثر وضوحًا وسلاسة تعكس هوية المتجر وتقلل الاحتكاك أثناء البحث واختيار العطر المناسب.",
+          "overview": "مشروع لتطوير واجهة متجر \"تويستد ليلي\" للعطور المستقلة في الولايات المتحدة، بهدف تقديم تجربة تصفح وتسوق سلسة تعكس هوية المتجر وتبرز تشكيلة العطور النيش. اشتغلت على تحسين تنظيم صفحات المنتجات والتصنيفات، وتسهيل الوصول للمنتج المناسب، مع تحسين أداء الواجهة وسرعة التحميل على مختلف الأجهزة.",
+          "role": "تصميم وتطوير واجهة المستخدم وتجربة التسوق"
+        },
+        "en": {
+          "features": [
+            "A clear, well-organized fragrance catalog that makes products and categories easy to explore.",
+            "A responsive shopping experience that works smoothly across mobile, tablet and desktop.",
+            "Faster page loads and improved front-end performance while browsing between products.",
+            "A simpler user journey from the product page through to checkout."
+          ],
+          "outcome": "A clearer, smoother shopping experience that reflects the store's identity and reduces friction while discovering and choosing a fragrance.",
+          "overview": "A UI/UX and storefront development project for Twisted Lily, an independent niche perfumery in the US, focused on a seamless browsing and shopping experience that reflects the brand and showcases its niche collection. I worked on organizing product and category pages, making it easier to find the right fragrance, and improving front-end performance and load speed across devices.",
+          "role": "UI/UX design and storefront development"
+        }
+      },
       "finishAt": "",
       "image": "images/projects/p-e3b83bb1.webp",
       "links": {
